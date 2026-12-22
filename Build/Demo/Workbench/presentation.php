@@ -22,6 +22,12 @@ function studioIntroduction(string $markup): string
 // Keep the QA component links, category filter and hierarchy on both surfaces.
 function decorateWorkbench(string $html): string
 {
+    // The four visible labels already identify the filter. Keep the native values.
+    $html = preg_replace(
+        '~(<select id="(?:library|category|lifecycle|tag)Filter"><option value="(?:workspace|all)">)[^<]*(</option>)~',
+        '${1}Alle${2}',
+        $html,
+    );
     return strtr($html, [
         "button.className = 'component-button';" =>
             "button.className = 'component-button'; button.dataset.qaComponent = component.identifier;",
