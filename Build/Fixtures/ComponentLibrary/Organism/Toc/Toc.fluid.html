@@ -1,0 +1,12 @@
+<f:argument name="id" type="string" optional="{true}" default="t3f-toc" description="Unique table-of-contents identifier" />
+<f:argument name="title" type="string" optional="{true}" default="On this page" description="Table of contents heading" />
+<f:argument name="items" type="array" optional="{true}" description="JSON array with label and href values" />
+<f:argument name="layout" type="string" optional="{true}" default="normal" description="normal, narrow, or fullwidth content layout" />
+<f:argument name="includeStyles" type="boolean" optional="{true}" default="{true}" description="Include shared design system styles" />
+
+<f:if condition="{includeStyles}"><fr:atom.designSystem /></f:if>
+
+<nav class="t3f-component t3f-toc" data-layout="{layout}" aria-labelledby="{id}-title">
+    <h2 class="t3f-toc__title" id="{id}-title" data-t3f-context="title">{title}</h2>
+    <ol><f:if condition="{items}"><f:then><f:for each="{items}" as="item"><li><a href="{item.href}">{item.label}</a></li></f:for></f:then><f:else><li><a href="#overview">Overview</a></li><li><a href="#implementation">Implementation</a></li><li><a href="#accessibility">Accessibility</a></li></f:else></f:if></ol>
+</nav>

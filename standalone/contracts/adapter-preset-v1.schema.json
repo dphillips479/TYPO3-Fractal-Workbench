@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dphillips.org/typo3-fractal/contracts/adapter-preset-v1.schema.json",
+  "title": "TYPO3 Fractal adapter preset v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "label", "description", "package", "compatibility", "options", "configuration", "limitations", "syntheticOnly"],
+  "properties": {
+    "$schema": {"type": "string", "minLength": 1, "maxLength": 512},
+    "schemaVersion": {"const": 1},
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$", "maxLength": 120},
+    "label": {"type": "string", "minLength": 1, "maxLength": 120},
+    "description": {"type": "string", "minLength": 1, "maxLength": 500},
+    "package": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": {"type": "string", "pattern": "^[a-z0-9_.-]+/[a-z0-9_.-]+$"},
+        "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$"}
+      }
+    },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["php", "typo3"],
+      "properties": {
+        "php": {"type": "string", "minLength": 1},
+        "typo3": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "pattern": "^(13\\.4|14)$"}}
+      }
+    },
+    "options": {
+      "type": "object",
+      "propertyNames": {"pattern": "^[a-z][A-Za-z0-9]*$"},
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "required"],
+        "properties": {
+          "type": {"type": "string", "pattern": "^(string|boolean|integer|stableId|relativePath|stringList|pathList|namespaceMap)$"},
+          "required": {"type": "boolean"},
+          "default": {},
+          "description": {"type": "string", "maxLength": 500}
+        }
+      }
+    },
+    "configuration": {"type": "object"},
+    "limitations": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 500}},
+    "syntheticOnly": {"type": "boolean"}
+  }
+}

@@ -1,0 +1,14 @@
+<f:argument name="heading" type="string" optional="{true}" default="Questions before you begin" description="Section heading" />
+<f:argument name="introduction" type="string" optional="{true}" default="Short, direct answers help readers resolve common concerns without leaving the page." description="Section introduction" />
+<f:argument name="items" type="array" optional="{true}" description="JSON array with title and body values" />
+<f:argument name="openFirst" type="boolean" optional="{true}" default="{true}" description="Open the first answer initially" />
+<f:argument name="layout" type="string" optional="{true}" default="normal" description="normal, narrow, or fullwidth content layout" />
+<f:argument name="includeStyles" type="boolean" optional="{true}" default="{true}" description="Include shared design system styles" />
+
+<f:if condition="{includeStyles}"><fr:atom.designSystem /></f:if>
+
+<section class="t3f-component t3f-faq" data-layout="{layout}">
+    <div class="t3f-section-shell">
+        <fr:organism.accordion heading="{heading}" introduction="{introduction}" items="{items}" openFirst="{openFirst}" layout="fullwidth" includeStyles="{false}" />
+    </div>
+</section>

@@ -1,0 +1,4 @@
+<f:argument name="title" type="string" />
+<f:argument name="options" type="array" />
+<f:argument name="image" type="object" />
+<section class="shared-media-card"><demo:atom.presentation title="{title}" options="{options}" /><figure><f:image image="{image}" width="64" alt="Shared geometric illustration" class="shared-hero" /><figcaption><f:translate key="LLL:EXT:fractal_shared_authoring/Resources/Private/Language/locallang.xlf:mediaCaption" languageKey="de" /></figcaption></figure><picture><source class="shared-srcset" srcset="{f:image.srcset(image: image, srcset: '64w')}" /><img class="shared-uri-image" src="{f:uri.image(image: image)}" alt="Shared resource URI" /></picture><div class="shared-media"><f:media file="{image}" width="64" height="40" alt="Shared geometric illustration" /></div><div class="shared-nested-media"><f:media file="{options.previewImage}" width="64" height="40" alt="Nested marker image" /></div></section>

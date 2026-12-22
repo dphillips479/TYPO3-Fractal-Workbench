@@ -1,0 +1,14 @@
+services:
+  Example\Typo3Fractal\ExampleAssetProvider:
+    autowire: true
+    autoconfigure: true
+    public: false
+    tags:
+      - name: 'typo3_fractal.adapter'
+
+  Example\Typo3Fractal\ExampleValueProvider:
+    autowire: true
+    autoconfigure: true
+    public: false
+    tags:
+      - name: 'typo3_fractal.adapter'

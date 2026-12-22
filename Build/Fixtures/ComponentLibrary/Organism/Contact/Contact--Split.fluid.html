@@ -1,0 +1,23 @@
+<f:argument name="heading" type="string" optional="{true}" default="Start a conversation" description="Section heading" />
+<f:argument name="introduction" type="string" optional="{true}" default="Tell us what you are working on and where the current component system needs support." description="Section introduction" />
+<f:argument name="email" type="string" optional="{true}" default="hello@example.org" description="Published contact email" />
+<f:argument name="submitLabel" type="string" optional="{true}" default="Send project note" description="Form submit label" />
+<f:argument name="id" type="string" optional="{true}" default="contact" description="Unique section identifier and embedded form prefix" />
+<f:argument name="layout" type="string" optional="{true}" default="normal" description="normal, narrow, or fullwidth content layout" />
+<f:argument name="includeStyles" type="boolean" optional="{true}" default="{true}" description="Include shared design system styles" />
+
+<f:if condition="{includeStyles}"><fr:atom.designSystem /></f:if>
+
+<section class="t3f-component t3f-contact t3f-contact--split" data-layout="{layout}" id="{id}">
+    <div class="t3f-section-shell">
+        <div class="t3f-contact__layout">
+            <aside class="t3f-contact__details">
+                <p class="t3f-eyebrow">Contact</p>
+                <h2 class="t3f-heading t3f-heading--section" data-t3f-context="heading">{heading}</h2>
+                <p class="t3f-copy" data-t3f-context="introduction">{introduction}</p>
+                <address><a href="mailto:{email}" data-t3f-context="email">{email}</a><br />Monday to Friday<br />09:00 to 17:00 CET</address>
+            </aside>
+            <fr:organism.form id="{id}-form" title="Project details" introduction="Required fields are marked with an asterisk." submitLabel="{submitLabel}" layout="fullwidth" includeStyles="{false}" />
+        </div>
+    </div>
+</section>

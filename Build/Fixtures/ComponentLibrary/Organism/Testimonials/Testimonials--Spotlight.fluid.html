@@ -1,0 +1,19 @@
+<f:argument name="heading" type="string" optional="{true}" default="What teams can communicate" description="Section heading" />
+<f:argument name="introduction" type="string" optional="{true}" default="Use verified, attributable quotations in production. The defaults are explicitly labelled demonstration content." description="Section introduction" />
+<f:argument name="items" type="array" optional="{true}" description="JSON array with quote, author, and role values" />
+<f:argument name="layout" type="string" optional="{true}" default="normal" description="normal, narrow, or fullwidth content layout" />
+<f:argument name="includeStyles" type="boolean" optional="{true}" default="{true}" description="Include shared design system styles" />
+
+<f:if condition="{includeStyles}"><fr:atom.designSystem /></f:if>
+
+<section class="t3f-component t3f-testimonials t3f-testimonials--spotlight" data-layout="{layout}">
+    <div class="t3f-section-shell">
+        <header class="t3f-section-header"><p class="t3f-eyebrow">Example content</p><h2 class="t3f-heading t3f-heading--section" data-t3f-context="heading">{heading}</h2><p class="t3f-copy" data-t3f-context="introduction">{introduction}</p></header>
+        <div class="t3f-testimonials__items">
+            <f:if condition="{items}"><f:then><f:for each="{items}" as="item"><figure class="t3f-testimonial"><blockquote>“{item.quote}”</blockquote><figcaption><strong>{item.author}</strong><span>{item.role}</span></figcaption></figure></f:for></f:then><f:else>
+                <figure class="t3f-testimonial"><blockquote>“This highlighted demonstration makes the visual distinction of the spotlight variant clear.”</blockquote><figcaption><strong>Example author</strong><span>Demonstration content</span></figcaption></figure>
+                <figure class="t3f-testimonial"><blockquote>“Supporting quotations retain a quieter surface and the same readable structure.”</blockquote><figcaption><strong>Sample editor</strong><span>Demonstration content</span></figcaption></figure>
+            </f:else></f:if>
+        </div>
+    </div>
+</section>

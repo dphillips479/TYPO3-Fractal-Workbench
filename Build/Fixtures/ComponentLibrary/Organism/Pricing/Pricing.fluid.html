@@ -1,0 +1,20 @@
+<f:argument name="heading" type="string" optional="{true}" default="Example support tiers" description="Section heading" />
+<f:argument name="introduction" type="string" optional="{true}" default="Demonstration values show the plan hierarchy. Replace them with verified product information before publication." description="Section introduction" />
+<f:argument name="plans" type="array" optional="{true}" description="JSON array with name, price, period, description, features, actionLabel, actionHref, and featured values" />
+<f:argument name="layout" type="string" optional="{true}" default="normal" description="normal, narrow, or fullwidth content layout" />
+<f:argument name="includeStyles" type="boolean" optional="{true}" default="{true}" description="Include shared design system styles" />
+
+<f:if condition="{includeStyles}"><fr:atom.designSystem /></f:if>
+
+<section class="t3f-component t3f-pricing" data-layout="{layout}">
+    <div class="t3f-section-shell">
+        <header class="t3f-section-header"><p class="t3f-eyebrow">Demonstration pricing</p><h2 class="t3f-heading t3f-heading--section" data-t3f-context="heading">{heading}</h2><p class="t3f-copy" data-t3f-context="introduction">{introduction}</p></header>
+        <div class="t3f-pricing__items">
+            <f:if condition="{plans}"><f:then><f:for each="{plans}" as="plan"><f:if condition="{plan.featured}"><f:then><article class="t3f-price-card" data-featured="true"><h3>{plan.name}</h3><p class="t3f-price-card__price">{plan.price}</p><p>{plan.period}</p><p class="t3f-copy">{plan.description}</p><ul><f:for each="{plan.features}" as="feature"><li>{feature}</li></f:for></ul><fr:atom.button label="{plan.actionLabel}" href="{plan.actionHref}" includeStyles="{false}" /></article></f:then><f:else><article class="t3f-price-card" data-featured="false"><h3>{plan.name}</h3><p class="t3f-price-card__price">{plan.price}</p><p>{plan.period}</p><p class="t3f-copy">{plan.description}</p><ul><f:for each="{plan.features}" as="feature"><li>{feature}</li></f:for></ul><fr:atom.button label="{plan.actionLabel}" href="{plan.actionHref}" tone="secondary" includeStyles="{false}" /></article></f:else></f:if></f:for></f:then><f:else>
+                <article class="t3f-price-card"><h3>Starter</h3><p class="t3f-price-card__price">€0</p><p>per month</p><p class="t3f-copy">For evaluating the component workflow.</p><ul><li>Core components</li><li>Theme tokens</li></ul><fr:atom.button label="Start evaluating" href="#starter" tone="secondary" includeStyles="{false}" /></article>
+                <article class="t3f-price-card" data-featured="true"><h3>Team</h3><p class="t3f-price-card__price">€49</p><p>per month</p><p class="t3f-copy">For teams maintaining a shared publishing system.</p><ul><li>All components</li><li>Review workflow</li><li>Migration guidance</li></ul><fr:atom.button label="Choose Team" href="#team" includeStyles="{false}" /></article>
+                <article class="t3f-price-card"><h3>Custom</h3><p class="t3f-price-card__price">Let’s talk</p><p>scoped engagement</p><p class="t3f-copy">For tailored implementation and integration support.</p><ul><li>Architecture review</li><li>Custom composition</li></ul><fr:atom.button label="Contact us" href="#contact" tone="secondary" includeStyles="{false}" /></article>
+            </f:else></f:if>
+        </div>
+    </div>
+</section>

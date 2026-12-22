@@ -1,0 +1,35 @@
+<f:argument name="src" type="string" optional="{true}" default="" description="Image URL; an abstract inline illustration is used when empty" />
+<f:argument name="alt" type="string" optional="{true}" default="Abstract layered landscape illustration" description="Alternative text; leave empty for decorative media" />
+<f:argument name="aspect" type="string" optional="{true}" default="landscape" description="landscape, portrait, square, or wide" />
+<f:argument name="loading" type="string" optional="{true}" default="lazy" description="lazy or eager" />
+<f:argument name="includeStyles" type="boolean" optional="{true}" default="{true}" description="Include shared design system styles" />
+
+<f:if condition="{includeStyles}"><fr:atom.designSystem /></f:if>
+
+<figure class="t3f-component t3f-media" data-aspect="{aspect}">
+    <f:if condition="{src}">
+        <f:then><img class="t3f-media__image" src="{src}" alt="{alt}" loading="{loading}" decoding="async" /></f:then>
+        <f:else>
+            <f:if condition="{alt}">
+                <f:then>
+                    <svg class="t3f-media__fallback" viewBox="0 0 800 600" role="img" aria-label="{alt}" preserveAspectRatio="xMidYMid slice">
+                        <rect width="800" height="600" fill="currentColor" opacity=".08" />
+                        <path d="M-40 430C110 330 205 540 360 390S620 260 850 410" fill="none" stroke="currentColor" stroke-width="90" opacity=".3" />
+                        <path d="M-50 515C125 380 260 590 430 445S680 345 850 470" fill="none" stroke="currentColor" stroke-width="58" opacity=".58" />
+                        <circle cx="605" cy="165" r="74" fill="currentColor" opacity=".78" />
+                        <path d="M130 80v210M85 175h210" fill="none" stroke="currentColor" stroke-width="2" opacity=".42" />
+                    </svg>
+                </f:then>
+                <f:else>
+                    <svg class="t3f-media__fallback" viewBox="0 0 800 600" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+                        <rect width="800" height="600" fill="currentColor" opacity=".08" />
+                        <path d="M-40 430C110 330 205 540 360 390S620 260 850 410" fill="none" stroke="currentColor" stroke-width="90" opacity=".3" />
+                        <path d="M-50 515C125 380 260 590 430 445S680 345 850 470" fill="none" stroke="currentColor" stroke-width="58" opacity=".58" />
+                        <circle cx="605" cy="165" r="74" fill="currentColor" opacity=".78" />
+                        <path d="M130 80v210M85 175h210" fill="none" stroke="currentColor" stroke-width="2" opacity=".42" />
+                    </svg>
+                </f:else>
+            </f:if>
+        </f:else>
+    </f:if>
+</figure>

@@ -1,0 +1,11 @@
+{
+  "name": "dphillips/typo3-fractal-preset-vite",
+  "description": "TYPO3 Fractal Vite - Declarative Vite and Praetorius manifest registration.",
+  "type": "typo3-cms-extension",
+  "license": "GPL-2.0-or-later",
+  "require": {"php": ">=8.2 <8.6", "dphillips/typo3-fractal": "^1.2", "dphillips/typo3-fractal-typo3": "^1.2", "typo3/cms-core": "^13.4 || ^14.0"},
+  "suggest": {"praetorius/vite-asset-collector": "Registers Vite assets through TYPO3's public AssetCollector."},
+  "autoload": {"psr-4": {"DPhillips\\Typo3FractalVite\\": "Classes/"}},
+  "extra": {"typo3/cms": {"extension-key": "typo3_fractal_vite", "version": "1.2.0", "Package": {"providesPackages": {}}}},
+  "config": {"sort-packages": true}
+}

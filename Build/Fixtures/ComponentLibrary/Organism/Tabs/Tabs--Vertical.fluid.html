@@ -1,0 +1,37 @@
+<f:argument name="id" type="string" optional="{true}" default="t3f-tabs" description="Unique tab-set identifier" />
+<f:argument name="heading" type="string" optional="{true}" default="Explore the system by layer." description="Section heading" />
+<f:argument name="introduction" type="string" optional="{true}" default="A native radio group switches the visible panel and keeps arrow-key behavior without custom scripting." description="Section introduction" />
+<f:argument name="items" type="array" optional="{true}" description="JSON array of up to six label and body items" />
+<f:argument name="selected" type="integer" optional="{true}" default="{1}" description="Initially selected item position" />
+<f:argument name="layout" type="string" optional="{true}" default="normal" description="normal, narrow, or fullwidth content layout" />
+<f:argument name="includeStyles" type="boolean" optional="{true}" default="{true}" description="Include shared design system styles" />
+
+<f:if condition="{includeStyles}"><fr:atom.designSystem /></f:if>
+
+<section class="t3f-component t3f-tabs t3f-tabs--vertical" data-layout="{layout}">
+    <div class="t3f-section-shell">
+        <header class="t3f-section-header">
+            <h2 class="t3f-heading t3f-heading--section" data-t3f-context="heading">{heading}</h2>
+            <p class="t3f-copy" data-t3f-context="introduction">{introduction}</p>
+        </header>
+        <fieldset class="t3f-tabs__switcher">
+            <legend class="t3f-tabs__legend t3f-visually-hidden">Choose a section</legend>
+            <div class="t3f-tabs__labels">
+                <f:if condition="{items}">
+                    <f:then><f:for each="{items}" as="item" iteration="iterator"><f:if condition="{selected} == {iterator.cycle}"><f:then><input class="t3f-visually-hidden t3f-tabs__radio" id="{id}-{iterator.cycle}" name="{id}" type="radio" value="{iterator.cycle}" checked /></f:then><f:else><input class="t3f-visually-hidden t3f-tabs__radio" id="{id}-{iterator.cycle}" name="{id}" type="radio" value="{iterator.cycle}" /></f:else></f:if><label class="t3f-tabs__label" for="{id}-{iterator.cycle}">{item.label}</label></f:for></f:then>
+                    <f:else>
+                        <f:if condition="{selected} == 1"><f:then><input class="t3f-visually-hidden t3f-tabs__radio" id="{id}-1" name="{id}" type="radio" value="1" checked /></f:then><f:else><input class="t3f-visually-hidden t3f-tabs__radio" id="{id}-1" name="{id}" type="radio" value="1" /></f:else></f:if><label class="t3f-tabs__label" for="{id}-1">Atoms</label>
+                        <f:if condition="{selected} == 2"><f:then><input class="t3f-visually-hidden t3f-tabs__radio" id="{id}-2" name="{id}" type="radio" value="2" checked /></f:then><f:else><input class="t3f-visually-hidden t3f-tabs__radio" id="{id}-2" name="{id}" type="radio" value="2" /></f:else></f:if><label class="t3f-tabs__label" for="{id}-2">Organisms</label>
+                        <f:if condition="{selected} == 3"><f:then><input class="t3f-visually-hidden t3f-tabs__radio" id="{id}-3" name="{id}" type="radio" value="3" checked /></f:then><f:else><input class="t3f-visually-hidden t3f-tabs__radio" id="{id}-3" name="{id}" type="radio" value="3" /></f:else></f:if><label class="t3f-tabs__label" for="{id}-3">Pages</label>
+                    </f:else>
+                </f:if>
+            </div>
+            <div class="t3f-tabs__panels">
+                <f:if condition="{items}">
+                    <f:then><f:for each="{items}" as="item" iteration="iterator"><section class="t3f-tabs__panel" data-panel="{iterator.cycle}"><h3>{item.label}</h3><p>{item.body}</p></section></f:for></f:then>
+                    <f:else><section class="t3f-tabs__panel" data-panel="1"><h3>Atoms</h3><p>Buttons, icons, media, and tokens provide the smallest reusable UI decisions.</p></section><section class="t3f-tabs__panel" data-panel="2"><h3>Organisms</h3><p>Navigation, heroes, features, forms, and collections combine atoms and molecules around a clear task.</p></section><section class="t3f-tabs__panel" data-panel="3"><h3>Pages</h3><p>Homepage, product, and contact compositions demonstrate hierarchy, rhythm, and reuse without introducing page-only styling.</p></section></f:else>
+                </f:if>
+            </div>
+        </fieldset>
+    </div>
+</section>

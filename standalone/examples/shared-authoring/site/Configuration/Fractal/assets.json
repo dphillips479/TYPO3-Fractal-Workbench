@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "assets": [
+    {"id": "shared.authoring.css", "type": "style", "uri": "/shared-assets/components.css", "localSource": "Resources/Public/Css/components.css"},
+    {"id": "shared.authoring.hero", "type": "image", "uri": "/shared-assets/hero.svg", "localSource": "Resources/Public/Images/hero.svg", "mimeType": "image/svg+xml", "inject": false}
+  ]
+}

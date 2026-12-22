@@ -1,0 +1,20 @@
+<f:argument name="active" type="string" default="studio" optional="{true}" />
+<a class="skip" href="#studio">Zum Instrument</a>
+<header>
+    <a class="brand" href="#start">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M1 1h30l-7 8H1zM1 12h21l-7 8H1zM1 23h12l-7 8H1z"/>
+        </svg>
+        TYPO3 Fractal
+    </a>
+    <nav aria-label="Hauptnavigation">
+        <a href="#studio" aria-current="{f:if(condition: '{active} == studio', then: 'location', else: 'false')}">Studio</a>
+        <a href="#vorlagen" aria-current="{f:if(condition: '{active} == vorlagen', then: 'location', else: 'false')}">Vorlagen</a>
+        <a class="fractal-link" href="review/index.html#sequencer">Fractal Styleguide</a>
+        <a href="#doku" aria-current="{f:if(condition: '{active} == doku', then: 'location', else: 'false')}">Anleitung</a>
+    </nav>
+    <span class="private">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        Private Vorschau
+    </span>
+</header>

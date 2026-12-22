@@ -1,0 +1,13 @@
+{
+  "$schema": "../../../../../standalone/contracts/adapter-preset-v1.schema.json",
+  "schemaVersion": 1,
+  "id": "typo3.fal-fixtures",
+  "label": "Local synthetic FAL image fixtures",
+  "description": "Enables bounded package-local image metadata for explicit synthetic preview arguments.",
+  "package": {"name": "dphillips/typo3-fractal-preset-fal-fixtures", "version": "1.2.0"},
+  "compatibility": {"php": "^8.2", "typo3": ["13.4", "14"]},
+  "options": {},
+  "configuration": {"adapters": {"selection": {"value": "typo3.fal.synthetic-image"}, "enabled": ["typo3.fal.synthetic-image"]}},
+  "limitations": ["The fixture is metadata plus an EXT: package resource, not a sys_file or sys_file_reference record.", "No storage, database, metadata, processing, or DataHandler operation is performed."],
+  "syntheticOnly": true
+}

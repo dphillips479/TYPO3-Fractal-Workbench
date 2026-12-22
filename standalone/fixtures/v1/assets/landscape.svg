@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-labelledby="title description">
+  <title id="title">Synthetic geometric landscape</title>
+  <desc id="description">Simple local shapes for deterministic image layout tests.</desc>
+  <rect width="640" height="360" fill="#dff3ef"/>
+  <circle cx="500" cy="88" r="42" fill="#f4b942"/>
+  <path d="M0 300 180 130l120 110 90-76 250 196H0Z" fill="#0f766e"/>
+</svg>

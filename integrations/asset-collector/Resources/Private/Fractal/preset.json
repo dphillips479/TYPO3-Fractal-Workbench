@@ -1,0 +1,13 @@
+{
+  "$schema": "../../../../../standalone/contracts/adapter-preset-v1.schema.json",
+  "schemaVersion": 1,
+  "id": "typo3.asset-collector",
+  "label": "TYPO3 AssetCollector",
+  "description": "Selects the native TYPO3 renderer so public AssetCollector registrations are captured for isolated previews.",
+  "package": {"name": "dphillips/typo3-fractal-preset-asset-collector", "version": "1.2.0"},
+  "compatibility": {"php": "^8.2", "typo3": ["13.4", "14"]},
+  "options": {},
+  "configuration": {"renderer": {"adapter": "typo3.native"}},
+  "limitations": ["Available only in native TYPO3 execution.", "Only assets registered during the isolated component render are captured."],
+  "syntheticOnly": false
+}

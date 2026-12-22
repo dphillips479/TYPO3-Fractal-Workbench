@@ -1,0 +1,139 @@
+categories:
+  typo3FractalLibrary:
+    label: TYPO3 Fractal — Library
+  typo3FractalPreview:
+    label: TYPO3 Fractal — Preview
+  typo3FractalAssets:
+    label: TYPO3 Fractal — Assets
+  typo3FractalAdapters:
+    label: TYPO3 Fractal — Advanced adapters
+  typo3FractalPresets:
+    label: TYPO3 Fractal — Integration presets
+
+settings:
+  typo3Fractal.componentRoot:
+    label: Component root
+    description: 'EXT: resource identifier or absolute path of the project-owned Fluid component directory.'
+    category: typo3FractalLibrary
+    type: string
+    default: 'EXT:typo3_fractal/Resources/Private/Components'
+  typo3Fractal.renderer.adapter:
+    label: Preview renderer
+    description: 'Trusted built-in renderer ID: typo3.native for Core fidelity or standalone for explicit recovery mode.'
+    category: typo3FractalPreview
+    type: string
+    default: 'typo3.native'
+  typo3Fractal.preview.mode:
+    label: Preview mode
+    description: 'Static is the safe default. Interactive mode also requires explicit origin and asset allowlists.'
+    category: typo3FractalPreview
+    type: string
+    default: 'static'
+  typo3Fractal.preview.profile:
+    label: Preview profile
+    description: 'Optional stable ID of a configured preview profile.'
+    category: typo3FractalPreview
+    type: string
+    default: ''
+  typo3Fractal.preview.interactiveEnabled:
+    label: Enable interactive preview
+    description: 'Explicit development-only gate. Mode, profile, provider, and origin allowlists are also enforced.'
+    category: typo3FractalPreview
+    type: bool
+    default: false
+  typo3Fractal.preview.allowedAssetProviders:
+    label: Interactive asset-provider allowlist
+    description: 'Comma-separated stable provider IDs. Include typo3.asset-collector to permit component-rendered Core assets.'
+    category: typo3FractalPreview
+    type: string
+    default: ''
+  typo3Fractal.preview.allowedOrigins:
+    label: Interactive asset-origin allowlist
+    description: 'Comma-separated exact HTTPS origins (HTTP is limited to loopback development). Relative assets use the opaque preview boundary.'
+    category: typo3FractalPreview
+    type: string
+    default: ''
+  typo3Fractal.preview.assetOrigin:
+    label: Interactive asset origin
+    description: 'Separate cookie-free HTTPS hostname serving the declared public assets, also present in the origin allowlist. Required for interactive media.'
+    category: typo3FractalPreview
+    type: string
+    default: ''
+  typo3Fractal.preview.allowedProfiles:
+    label: Interactive profile allowlist
+    description: 'Comma-separated preview profile IDs that may execute declared assets.'
+    category: typo3FractalPreview
+    type: string
+    default: ''
+  typo3Fractal.assets.manifests:
+    label: Preview asset manifests
+    description: 'Optional comma-separated project-relative manifests. Build tools are never executed.'
+    category: typo3FractalAssets
+    type: string
+    default: ''
+  typo3Fractal.assets.viteBase:
+    label: Vite public base path
+    description: 'Root-relative Vite build base, such as /assets/. Blank retains project configuration or the default /.'
+    category: typo3FractalAssets
+    type: string
+    default: ''
+  typo3Fractal.adapters.profile:
+    label: Adapter profile
+    description: 'Named integration profile. Use typo3-core for the built-in common case.'
+    category: typo3FractalAdapters
+    type: string
+    default: 'typo3-core'
+  typo3Fractal.adapters.library:
+    label: Component library adapter ID
+    description: 'Optional stable ID of the selected component library adapter.'
+    category: typo3FractalAdapters
+    type: string
+    default: ''
+  typo3Fractal.adapters.asset:
+    label: Preview asset adapter ID
+    description: 'Optional stable ID of the selected preview asset adapter.'
+    category: typo3FractalAdapters
+    type: string
+    default: ''
+  typo3Fractal.adapters.context:
+    label: Preview context adapter ID
+    description: 'Optional stable ID of the selected preview context adapter.'
+    category: typo3FractalAdapters
+    type: string
+    default: ''
+  typo3Fractal.adapters.value:
+    label: Preview value adapter ID
+    description: 'Optional stable ID of the selected preview value adapter.'
+    category: typo3FractalAdapters
+    type: string
+    default: ''
+  typo3Fractal.adapters.control:
+    label: Inspector control adapter ID
+    description: 'Optional stable ID of the selected inspector control adapter.'
+    category: typo3FractalAdapters
+    type: string
+    default: ''
+  typo3Fractal.adapters.audit:
+    label: Scenario audit adapter ID
+    description: 'Optional stable ID of the selected scenario audit adapter.'
+    category: typo3FractalAdapters
+    type: string
+    default: ''
+  typo3Fractal.adapters.export:
+    label: Export contribution adapter ID
+    description: 'Optional stable ID of the selected export contribution adapter.'
+    category: typo3FractalAdapters
+    type: string
+    default: ''
+  typo3Fractal.presets.enabled:
+    label: Enabled integration presets
+    description: 'Comma-separated installed preset IDs. Standalone never discovers these implicitly.'
+    category: typo3FractalPresets
+    type: string
+    default: ''
+  typo3Fractal.presets.options:
+    label: Integration preset options
+    description: 'JSON object mapping selected preset IDs to their strict option objects. Unknown options fail closed.'
+    category: typo3FractalPresets
+    type: string
+    default: '{}'

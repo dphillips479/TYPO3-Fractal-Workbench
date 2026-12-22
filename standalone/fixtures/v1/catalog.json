@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "package": "dphillips/fractal-synthetic-fixtures",
+  "version": "1.0.0",
+  "fixtures": [
+    {"id":"text.short","qualifier":"positive","capabilities":[],"data":{"text":"A concise synthetic heading."}},
+    {"id":"text.long","qualifier":"boundary","capabilities":[],"data":{"text":"A deliberately long but bounded synthetic paragraph used to exercise wrapping, truncation, responsive layout, and content-length guidance without copying production content."}},
+    {"id":"state.empty","qualifier":"empty","capabilities":[],"data":{"items":[],"message":"No synthetic results."}},
+    {"id":"link.local","qualifier":"positive","capabilities":[],"data":{"href":"#fixture-content","label":"Skip to fixture content"}},
+    {"id":"image.local","qualifier":"positive","capabilities":[],"data":{"src":"assets/landscape.svg","alt":"Synthetic geometric landscape"}},
+    {"id":"language.english","qualifier":"positive","capabilities":[],"data":{"locale":"en","text":"Synthetic English guidance"}},
+    {"id":"language.german","qualifier":"positive","capabilities":[],"data":{"locale":"de","text":"Synthetischer deutscher Hinweis"}},
+    {"id":"keyboard.focus-order","qualifier":"boundary","capabilities":[],"data":{"sequence":["primary-action","secondary-action","details"]}},
+    {"id":"motion.reduced","qualifier":"boundary","capabilities":[],"data":{"prefersReducedMotion":true,"durationMs":0}},
+    {"id":"accessibility.missing-alt","qualifier":"invalid","capabilities":[],"data":{"src":"assets/landscape.svg","alt":null}},
+    {"id":"typo3.link","qualifier":"positive","capabilities":["runtime.typo3","typo3.request"],"data":{"target":"t3://page?uid=1","label":"Synthetic TYPO3 page"}}
+  ]
+}

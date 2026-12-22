@@ -1,0 +1,22 @@
+{
+  "$schema": "../../../../../standalone/contracts/adapter-preset-v1.schema.json",
+  "schemaVersion": 1,
+  "id": "typo3.content-blocks",
+  "label": "TYPO3 Content Blocks",
+  "description": "Adds Content Block template roots and a non-persistent synthetic Content Area value provider.",
+  "package": {"name": "dphillips/typo3-fractal-preset-content-blocks", "version": "1.2.0"},
+  "compatibility": {"php": "^8.2", "typo3": ["13.4", "14"]},
+  "options": {
+    "library": {"type": "stableId", "required": false, "default": "content-blocks"},
+    "alias": {"type": "stableId", "required": false, "default": "cb"},
+    "templatePaths": {"type": "pathList", "required": true}
+  },
+  "configuration": {
+    "libraries": {
+      "{{option.library}}": {"alias": "{{option.alias}}", "paths": {"templates": "{{option.templatePaths}}", "partials": [], "layouts": []}, "namespaces": {}}
+    },
+    "adapters": {"selection": {"value": "typo3.content-blocks.synthetic-content-area"}, "enabled": ["typo3.content-blocks.synthetic-content-area"]}
+  },
+  "limitations": ["The package does not inspect generated TCA or SQL.", "Values are synthetic, empty Content Areas and are never persisted or mapped to database records."],
+  "syntheticOnly": true
+}

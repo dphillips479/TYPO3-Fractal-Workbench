@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dphillips.org/typo3-fractal/contracts/diagnostic-v1.schema.json",
+  "title": "TYPO3 Fractal diagnostic v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "code",
+    "severity",
+    "scope",
+    "message",
+    "detail",
+    "location",
+    "remediation",
+    "backendId",
+    "adapterId"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "code": { "$ref": "#/$defs/stableId" },
+    "severity": { "enum": ["info", "warning", "error"] },
+    "scope": { "$ref": "#/$defs/stableId" },
+    "phase": {
+      "enum": ["discovery", "parsing", "argument_contract", "renderer_construction", "runtime_rendering", "asset_resolution", "adapter_resolution", "export"]
+    },
+    "supportState": {
+      "type": ["string", "null"],
+      "enum": [null, "cannot_be_analyzed", "discoverable_not_renderable_standalone", "not_renderable_native_typo3", "renderable_degraded_evidence", "fully_supported_selected_renderer"]
+    },
+    "message": { "type": "string", "minLength": 1 },
+    "detail": { "type": ["string", "null"], "minLength": 1 },
+    "location": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["source", "line", "column", "jsonPointer"],
+          "properties": {
+            "source": { "type": ["string", "null"], "minLength": 1 },
+            "line": { "type": ["integer", "null"], "minimum": 1 },
+            "column": { "type": ["integer", "null"], "minimum": 1 },
+            "jsonPointer": { "type": ["string", "null"] }
+          }
+        }
+      ]
+    },
+    "remediation": { "type": ["string", "null"], "minLength": 1 },
+    "backendId": {
+      "oneOf": [{ "$ref": "#/$defs/stableId" }, { "type": "null" }]
+    },
+    "adapterId": {
+      "oneOf": [{ "$ref": "#/$defs/stableId" }, { "type": "null" }]
+    }
+  },
+  "$defs": {
+    "stableId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+<f:argument name="heading" type="string" optional="{true}" default="Example support tiers" description="Section heading" />
+<f:argument name="introduction" type="string" optional="{true}" default="Demonstration values show the plan hierarchy. Replace them with verified product information before publication." description="Section introduction" />
+<f:argument name="plans" type="array" optional="{true}" description="JSON array with name, price, period, description, features, actionLabel, actionHref, and featured values" />
+<f:argument name="layout" type="string" optional="{true}" default="normal" description="normal, narrow, or fullwidth content layout" />
+<f:argument name="includeStyles" type="boolean" optional="{true}" default="{true}" description="Include shared design system styles" />
+
+<f:if condition="{includeStyles}"><fr:atom.designSystem /></f:if>
+
+<section class="t3f-component t3f-pricing t3f-pricing--comparison" data-layout="{layout}">
+    <div class="t3f-section-shell">
+        <header class="t3f-section-header"><p class="t3f-eyebrow">Demonstration pricing</p><h2 class="t3f-heading t3f-heading--section" data-t3f-context="heading">{heading}</h2><p class="t3f-copy" data-t3f-context="introduction">{introduction}</p></header>
+        <div class="t3f-pricing__items">
+            <f:if condition="{plans}"><f:then><f:for each="{plans}" as="plan"><article class="t3f-price-card"><h3>{plan.name}</h3><p class="t3f-price-card__price">{plan.price}</p><p>{plan.period}</p><p>{plan.description}</p><fr:atom.button label="{plan.actionLabel}" href="{plan.actionHref}" tone="secondary" includeStyles="{false}" /></article></f:for></f:then><f:else>
+                <article class="t3f-price-card"><h3>Starter</h3><p class="t3f-price-card__price">€0</p><p>per month</p><p>Core components and tokens for evaluation.</p><fr:atom.button label="Start evaluating" href="#starter" tone="secondary" includeStyles="{false}" /></article>
+                <article class="t3f-price-card"><h3>Team</h3><p class="t3f-price-card__price">€49</p><p>per month</p><p>Shared components, review workflow, and migration guidance.</p><fr:atom.button label="Choose Team" href="#team" tone="secondary" includeStyles="{false}" /></article>
+            </f:else></f:if>
+        </div>
+    </div>
+</section>

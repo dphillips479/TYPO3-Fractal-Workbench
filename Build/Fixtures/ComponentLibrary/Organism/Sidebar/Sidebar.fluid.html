@@ -1,0 +1,21 @@
+<f:argument name="id" type="string" optional="{true}" default="t3f-sidebar" description="Unique sidebar identifier for labelled relationships" />
+<f:argument name="title" type="string" optional="{true}" default="Explore this section" description="Sidebar heading" />
+<f:argument name="introduction" type="string" optional="{true}" default="Move between related resources without leaving the current content area." description="Sidebar introduction" />
+<f:argument name="items" type="array" optional="{true}" description="JSON array with label, href, and current values" />
+<f:argument name="layout" type="string" optional="{true}" default="normal" description="normal, narrow, or fullwidth content layout" />
+<f:argument name="includeStyles" type="boolean" optional="{true}" default="{true}" description="Include shared design system styles" />
+
+<f:if condition="{includeStyles}"><fr:atom.designSystem /></f:if>
+
+<aside class="t3f-component t3f-sidebar" data-layout="{layout}" aria-labelledby="{id}-title">
+    <header class="t3f-sidebar__header">
+        <h2 class="t3f-sidebar__title" id="{id}-title" data-t3f-context="title">{title}</h2>
+        <p class="t3f-copy" data-t3f-context="introduction">{introduction}</p>
+    </header>
+    <nav class="t3f-sidebar__nav" aria-label="{title}">
+        <f:if condition="{items}">
+            <f:then><f:for each="{items}" as="item"><f:if condition="{item.current}"><f:then><a href="{item.href}" aria-current="page"><span>{item.label}</span><span aria-hidden="true">›</span></a></f:then><f:else><a href="{item.href}"><span>{item.label}</span><span aria-hidden="true">›</span></a></f:else></f:if></f:for></f:then>
+            <f:else><a href="#overview" aria-current="page"><span>Overview</span><span aria-hidden="true">›</span></a><a href="#patterns"><span>Patterns</span><span aria-hidden="true">›</span></a><a href="#examples"><span>Examples</span><span aria-hidden="true">›</span></a></f:else>
+        </f:if>
+    </nav>
+</aside>

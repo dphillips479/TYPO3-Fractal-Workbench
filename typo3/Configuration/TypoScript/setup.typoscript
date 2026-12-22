@@ -1,0 +1,58 @@
+plugin.tx_typo3_fractal_fractalpreview = USER_INT
+plugin.tx_typo3_fractal_fractalpreview {
+    userFunc = DPhillips\Typo3Fractal\Controller\FractalFrontendPluginController->render
+    previewPath = ?type=1739001
+    exportPath = ?type=1739002
+    exportTarget = /tmp/dphillips-export
+}
+
+plugin.tx_typo3_fractal_fractalpreview_preview = USER_INT
+plugin.tx_typo3_fractal_fractalpreview_preview {
+    userFunc = DPhillips\Typo3Fractal\Controller\FractalFrontendPluginController->preview
+}
+
+plugin.tx_typo3_fractal_fractalpreview_export = USER_INT
+plugin.tx_typo3_fractal_fractalpreview_export {
+    userFunc = DPhillips\Typo3Fractal\Controller\FractalFrontendPluginController->export
+    exportTarget = /tmp/dphillips-export
+}
+
+tx_typo3_fractal_fractalpreview_preview_page = PAGE
+tx_typo3_fractal_fractalpreview_preview_page {
+    typeNum = 1739001
+    config {
+        disableAllHeaderCode = 1
+        admPanel = 0
+        no_cache = 1
+        additionalHeaders.10.header = Content-Type: application/json; charset=utf-8
+    }
+    10 < plugin.tx_typo3_fractal_fractalpreview_preview
+}
+
+tx_typo3_fractal_fractalpreview_export_page = PAGE
+tx_typo3_fractal_fractalpreview_export_page {
+    typeNum = 1739002
+    config {
+        disableAllHeaderCode = 1
+        admPanel = 0
+        no_cache = 1
+        additionalHeaders.10.header = Content-Type: application/json; charset=utf-8
+    }
+    10 < plugin.tx_typo3_fractal_fractalpreview_export
+}
+
+tx_typo3_fractal_fractalpreview_workbench_page = PAGE
+tx_typo3_fractal_fractalpreview_workbench_page {
+    typeNum = 1739003
+    config {
+        disableAllHeaderCode = 1
+        admPanel = 0
+        no_cache = 1
+        additionalHeaders.10.header = Content-Security-Policy: frame-src 'none'
+        additionalHeaders.20.header = Cache-Control: private, no-store
+    }
+    10 = USER_INT
+    10.userFunc = DPhillips\Typo3Fractal\Controller\FractalFrontendPluginController->workbench
+}
+
+tt_content.typo3_fractal_preview < plugin.tx_typo3_fractal_fractalpreview

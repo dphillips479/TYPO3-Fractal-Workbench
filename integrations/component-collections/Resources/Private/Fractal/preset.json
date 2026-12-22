@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../../../standalone/contracts/adapter-preset-v1.schema.json",
+  "schemaVersion": 1,
+  "id": "typo3.component-collections",
+  "label": "TYPO3 Component Collections",
+  "description": "Adds project-confined Fluid component paths, aliases, and ViewHelper namespaces without project PHP.",
+  "package": {"name": "dphillips/typo3-fractal-preset-component-collections", "version": "1.2.0"},
+  "compatibility": {"php": "^8.2", "typo3": ["13.4", "14"]},
+  "options": {
+    "library": {"type": "stableId", "required": false, "default": "components", "description": "Stable component library ID."},
+    "alias": {"type": "stableId", "required": false, "default": "c", "description": "Fluid component alias."},
+    "templatePaths": {"type": "pathList", "required": true, "description": "Project-relative component template roots."},
+    "partialPaths": {"type": "pathList", "required": false, "default": [], "description": "Project-relative Fluid partial roots."},
+    "layoutPaths": {"type": "pathList", "required": false, "default": [], "description": "Project-relative Fluid layout roots."},
+    "namespaces": {"type": "namespaceMap", "required": false, "default": {}, "description": "Fluid namespace aliases mapped to public PHP namespaces."}
+  },
+  "configuration": {
+    "libraries": {
+      "{{option.library}}": {
+        "alias": "{{option.alias}}",
+        "paths": {"templates": "{{option.templatePaths}}", "partials": "{{option.partialPaths}}", "layouts": "{{option.layoutPaths}}"},
+        "namespaces": "{{option.namespaces}}"
+      }
+    }
+  },
+  "limitations": ["Paths must already exist below the resolved project component root.", "Project-specific namespace rules remain project-adapter responsibilities."],
+  "syntheticOnly": false
+}

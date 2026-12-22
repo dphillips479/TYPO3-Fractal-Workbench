@@ -1,0 +1,30 @@
+<f:argument name="shape" type="string" optional="{true}" default="Sinus" />
+<f:argument name="volume" type="int" optional="{true}" default="35" />
+<section class="synth" aria-labelledby="synth-title">
+    <h2 id="synth-title">Klangfarbe</h2>
+    <div class="scope" aria-hidden="true">
+        <div class="mono"><span id="shape">{shape}</span><span id="pitch"></span></div>
+        <f:switch expression="{shape}">
+            <f:case value="Dreieck"><f:variable name="curve" value="M0 92 80 8 160 92 240 8 320 92 400 8" /></f:case>
+            <f:case value="Sägezahn"><f:variable name="curve" value="M0 92 160 8 160 92 320 8 320 92 400 50" /></f:case>
+            <f:defaultCase><f:variable name="curve" value="M0 50 Q40 -34 80 50 T160 50 240 50 320 50 400 50" /></f:defaultCase>
+        </f:switch>
+        <svg viewBox="0 0 400 100" preserveAspectRatio="none">
+            <path id="signal" d="{curve}" fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+        </svg>
+    </div>
+    <fieldset>
+        <legend class="sr">Wellenform</legend>
+        <f:for each="{0:'Sinus',1:'Dreieck',2:'Sägezahn'}" as="wave">
+            <label>
+                <f:if condition="{wave} == {shape}">
+                    <f:then><input type="radio" name="wave" value="{wave}" checked="checked"/></f:then>
+                    <f:else><input type="radio" name="wave" value="{wave}"/></f:else>
+                </f:if>
+                <span>{wave}</span></label>
+        </f:for>
+    </fieldset>
+    <label class="meter" for="volume">Lautstärke <output id="level" for="volume">{volume} %</output></label>
+    <input type="range" min="0" max="100" value="{volume}" id="volume" />
+    <a class="inspect" href="review/index.html#synth">Klangfarbe in Fractal ↗</a>
+</section>

@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://typo3-fractal.test/contracts/preview-assets-v1.schema.json",
+  "title": "TYPO3 Fractal preview asset descriptor list v1",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "schemaVersion",
+      "id",
+      "type",
+      "uri",
+      "integrity",
+      "media",
+      "mimeType",
+      "crossOrigin",
+      "dependencies",
+      "order",
+      "attributes",
+      "inlineContent",
+      "localSource",
+      "provenance"
+    ],
+    "properties": {
+      "schemaVersion": { "const": 1 },
+      "id": { "type": "string", "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$" },
+      "type": { "enum": ["stylesheet", "script", "module", "preload", "font", "inline-style", "image", "media"] },
+      "uri": { "type": ["string", "null"] },
+      "integrity": { "type": ["string", "null"], "pattern": "^(?:sha256|sha384|sha512)-[A-Za-z0-9+/=]+$" },
+      "media": { "type": ["string", "null"] },
+      "mimeType": { "type": ["string", "null"] },
+      "crossOrigin": { "enum": ["anonymous", "use-credentials", null] },
+      "dependencies": {
+        "type": "array",
+        "uniqueItems": true,
+        "items": { "type": "string", "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$" }
+      },
+      "order": { "type": "integer", "minimum": -1000, "maximum": 1000 },
+      "attributes": {
+        "type": ["object", "array"],
+        "maxItems": 0,
+        "additionalProperties": false,
+        "properties": {
+          "async": { "type": "boolean" },
+          "defer": { "type": "boolean" },
+          "fetchpriority": { "enum": ["high", "low", "auto"] },
+          "media": { "type": "string" },
+          "nomodule": { "type": "boolean" },
+          "referrerpolicy": {
+            "enum": [
+              "no-referrer",
+              "no-referrer-when-downgrade",
+              "origin",
+              "origin-when-cross-origin",
+              "same-origin",
+              "strict-origin",
+              "strict-origin-when-cross-origin",
+              "unsafe-url"
+            ]
+          }
+        }
+      },
+      "inlineContent": { "type": ["string", "null"], "maxLength": 65536 },
+      "localSource": { "type": ["string", "null"] },
+      "inject": { "type": "boolean", "default": true },
+      "provenance": {
+        "oneOf": [
+          { "type": "null" },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["providerId", "sourceType", "sourceId"],
+            "properties": {
+              "providerId": { "type": "string" },
+              "sourceType": { "enum": ["direct", "manifest", "native"] },
+              "sourceId": { "type": "string" }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

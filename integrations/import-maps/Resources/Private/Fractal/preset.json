@@ -1,0 +1,13 @@
+{
+  "$schema": "../../../../../standalone/contracts/adapter-preset-v1.schema.json",
+  "schemaVersion": 1,
+  "id": "typo3.import-maps",
+  "label": "TYPO3 Import Maps",
+  "description": "Selects TYPO3-native rendering for public Core import-map registrations.",
+  "package": {"name": "dphillips/typo3-fractal-preset-import-maps", "version": "1.2.0"},
+  "compatibility": {"php": "^8.2", "typo3": ["13.4", "14"]},
+  "options": {},
+  "configuration": {"renderer": {"adapter": "typo3.native"}},
+  "limitations": ["Only import-map entries registered through public TYPO3 APIs during the isolated render are eligible.", "No backend module import map is copied into preview content implicitly."],
+  "syntheticOnly": false
+}

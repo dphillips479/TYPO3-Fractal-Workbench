@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dphillips.org/typo3-fractal/contracts/fractal-snapshot-v1.schema.json",
+  "title": "TYPO3 Fractal Site configuration snapshot v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "kind",
+    "sourceSite",
+    "settingsFingerprint",
+    "configuration",
+    "capabilityRequirements",
+    "unavailableCapabilities"
+  ],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "kind": {"const": "typo3-fractal-site-snapshot"},
+    "sourceSite": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "settingsFingerprint": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "configuration": {"$ref": "fractal-project-v1.schema.json"},
+    "capabilityRequirements": {
+      "type": "array",
+      "uniqueItems": true,
+      "maxItems": 256,
+      "items": {"type": "string", "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"}
+    },
+    "unavailableCapabilities": {
+      "type": "array",
+      "uniqueItems": true,
+      "maxItems": 256,
+      "items": {"type": "string", "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"}
+    }
+  }
+}

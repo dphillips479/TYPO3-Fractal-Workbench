@@ -1,0 +1,1 @@
+{"schemaVersion":1,"component":"molecule.mediaCard","scenarios":[{"id":"default","label":"Shared media fixture","arguments":{"title":"Marco <script>alert(1)</script>","options":{"badge":"Ready <now>","items":[{"label":"First & second"},{"label":"Nested <value>"}],"previewImage":{"__fractalFile":"hero"}},"image":{"__fractalFile":"hero"}},"slots":{}}]}

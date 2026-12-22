@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "component": "organism.layout--sidebar",
+  "scenarios": [
+    {
+      "id": "editorial-sidebar",
+      "label": "Editorial sidebar",
+      "arguments": {
+        "label": "Editorial composition",
+        "showPlaceholder": false,
+        "includeStyles": false
+      },
+      "slots": {
+        "sidebar": [
+          {
+            "type": "text",
+            "text": "Supporting plain text remains allowed by the no-policy default."
+          }
+        ],
+        "default": [
+          {
+            "type": "component",
+            "component": "molecule.teaser",
+            "arguments": {
+              "title": "Composed feature",
+              "linkHref": "#fixture-story",
+              "includeStyles": false
+            },
+            "slots": {}
+          }
+        ]
+      }
+    }
+  ]
+}

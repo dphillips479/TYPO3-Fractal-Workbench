@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "slots": {
+    "content": {
+      "text": true,
+      "components": [
+        "atom.button"
+      ],
+      "categories": [
+        "molecule"
+      ]
+    }
+  }
+}

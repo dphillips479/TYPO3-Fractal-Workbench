@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dphillips.dev/typo3-fractal/adapter-manifest-v1.schema.json",
+  "title": "TYPO3 Fractal adapter manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "bundle"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "bundle": { "$ref": "#/$defs/bundle" },
+    "providers": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/provider" }
+    }
+  },
+  "$defs": {
+    "stableId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+      "maxLength": 128
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "description", "packageVersion", "requiredOptions", "trust", "compatibility"],
+      "properties": {
+        "label": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "packageVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][A-Za-z0-9.-]+)?$" },
+        "requiredOptions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/stableId" }
+        },
+        "trust": { "enum": ["builtin", "project", "package", "typo3"] },
+        "compatibility": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["php", "typo3"],
+          "properties": {
+            "php": { "type": "string", "minLength": 1, "maxLength": 80 },
+            "typo3": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": { "type": "string", "pattern": "^(?:13\\.4|14(?:\\.[0-9]+)?)$" }
+            }
+          }
+        }
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/stableId" }
+    },
+    "capabilityRequirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["allOf", "anyOf"],
+      "properties": {
+        "allOf": { "$ref": "#/$defs/capabilities" },
+        "anyOf": { "$ref": "#/$defs/capabilities" }
+      }
+    },
+    "bundle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "apiVersion", "metadata", "requirements", "provides"],
+      "properties": {
+        "id": { "$ref": "#/$defs/stableId" },
+        "apiVersion": { "const": 1 },
+        "metadata": { "$ref": "#/$defs/metadata" },
+        "requirements": { "$ref": "#/$defs/capabilityRequirement" },
+        "provides": { "$ref": "#/$defs/capabilities" }
+      }
+    },
+    "provider": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "apiVersion", "metadata", "requirements", "provides", "multiple"],
+      "properties": {
+        "id": { "$ref": "#/$defs/stableId" },
+        "kind": { "$ref": "#/$defs/stableId" },
+        "apiVersion": { "const": 1 },
+        "metadata": { "$ref": "#/$defs/metadata" },
+        "requirements": { "$ref": "#/$defs/capabilityRequirement" },
+        "provides": { "$ref": "#/$defs/capabilities" },
+        "multiple": { "type": "boolean" }
+      }
+    }
+  }
+}

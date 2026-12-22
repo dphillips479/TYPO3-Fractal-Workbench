@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "viewHelpers": {
+    "locale": "de",
+    "timeZone": "UTC",
+    "dateFormat": "Y-m-d",
+    "referenceTime": 1600000000,
+    "resources": {
+      "fractal_shared_authoring": "/shared-assets/"
+    },
+    "translationFiles": [
+      {
+        "path": "Resources/Private/Language/locallang.xlf",
+        "reference": "LLL:EXT:fractal_shared_authoring/Resources/Private/Language/locallang.xlf",
+        "extensionName": "FractalSharedAuthoring",
+        "language": "default"
+      },
+      {
+        "path": "Resources/Private/Language/de.locallang.xlf",
+        "reference": "LLL:EXT:fractal_shared_authoring/Resources/Private/Language/locallang.xlf",
+        "extensionName": "FractalSharedAuthoring",
+        "language": "de"
+      }
+    ],
+    "files": {
+      "hero": {
+        "url": "/shared-assets/hero.svg",
+        "resourceIdentifier": "EXT:fractal_shared_authoring/Resources/Public/Images/hero.svg",
+        "width": 64,
+        "height": 40,
+        "alternative": "Shared geometric illustration",
+        "mimeType": "image/svg+xml"
+      }
+    }
+  }
+}

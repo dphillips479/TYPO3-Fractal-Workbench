@@ -1,0 +1,38 @@
+<f:argument name="label" type="string" optional="{true}" default="Email address" description="Visible field label" />
+<f:argument name="name" type="string" optional="{true}" default="email" description="Form field name and identifier" />
+<f:argument name="type" type="string" optional="{true}" default="email" description="text, email, tel, textarea, or select" />
+<f:argument name="placeholder" type="string" optional="{true}" default="you@example.org" description="Example input value" />
+<f:argument name="value" type="string" optional="{true}" default="" description="Current field value" />
+<f:argument name="helpText" type="string" optional="{true}" default="We will only use this to reply." description="Persistent helper text" />
+<f:argument name="error" type="string" optional="{true}" default="" description="Validation error and recovery guidance" />
+<f:argument name="required" type="boolean" optional="{true}" default="{true}" description="Mark the field as required" />
+<f:argument name="options" type="array" optional="{true}" description="JSON array with label values for select fields" />
+<f:argument name="includeStyles" type="boolean" optional="{true}" default="{true}" description="Include shared design system styles" />
+
+<f:if condition="{includeStyles}"><fr:atom.designSystem /></f:if>
+
+<div class="t3f-component t3f-field {f:if(condition: type == 'textarea', then: 't3f-field--wide')}" data-invalid="{f:if(condition: error, then: 'true', else: 'false')}">
+    <label for="t3f-field-{name}" data-t3f-context="label">{label}<f:if condition="{required}"> <span class="t3f-field__required" aria-hidden="true">*</span></f:if></label>
+    <f:switch expression="{type}">
+        <f:case value="textarea">
+            <f:if condition="{required}">
+                <f:then><textarea id="t3f-field-{name}" name="{name}" placeholder="{placeholder}" aria-describedby="t3f-field-{name}-help t3f-field-{name}-error" aria-invalid="{f:if(condition: error, then: 'true', else: 'false')}" required>{value}</textarea></f:then>
+                <f:else><textarea id="t3f-field-{name}" name="{name}" placeholder="{placeholder}" aria-describedby="t3f-field-{name}-help t3f-field-{name}-error" aria-invalid="{f:if(condition: error, then: 'true', else: 'false')}">{value}</textarea></f:else>
+            </f:if>
+        </f:case>
+        <f:case value="select">
+            <f:if condition="{required}">
+                <f:then><select id="t3f-field-{name}" name="{name}" aria-describedby="t3f-field-{name}-help t3f-field-{name}-error" aria-invalid="{f:if(condition: error, then: 'true', else: 'false')}" required><option value="">Choose an option</option><f:if condition="{options}"><f:then><f:for each="{options}" as="option"><option>{option.label}</option></f:for></f:then><f:else><option>Component planning</option><option>Design-system review</option><option>Implementation support</option></f:else></f:if></select></f:then>
+                <f:else><select id="t3f-field-{name}" name="{name}" aria-describedby="t3f-field-{name}-help t3f-field-{name}-error" aria-invalid="{f:if(condition: error, then: 'true', else: 'false')}"><option value="">Choose an option</option><f:if condition="{options}"><f:then><f:for each="{options}" as="option"><option>{option.label}</option></f:for></f:then><f:else><option>Component planning</option><option>Design-system review</option><option>Implementation support</option></f:else></f:if></select></f:else>
+            </f:if>
+        </f:case>
+        <f:defaultCase>
+            <f:if condition="{required}">
+                <f:then><input id="t3f-field-{name}" name="{name}" type="{type}" value="{value}" placeholder="{placeholder}" aria-describedby="t3f-field-{name}-help t3f-field-{name}-error" aria-invalid="{f:if(condition: error, then: 'true', else: 'false')}" required /></f:then>
+                <f:else><input id="t3f-field-{name}" name="{name}" type="{type}" value="{value}" placeholder="{placeholder}" aria-describedby="t3f-field-{name}-help t3f-field-{name}-error" aria-invalid="{f:if(condition: error, then: 'true', else: 'false')}" /></f:else>
+            </f:if>
+        </f:defaultCase>
+    </f:switch>
+    <p class="t3f-field__help" id="t3f-field-{name}-help" data-t3f-context="helpText">{helpText}</p>
+    <p class="t3f-field__error" id="t3f-field-{name}-error" aria-live="polite" data-t3f-context="error">{error}</p>
+</div>

@@ -1,0 +1,19 @@
+{
+  "autoload": {
+    "psr-4": {
+      "Example\\Typo3Fractal\\": "src/Fractal/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Example\\Typo3Fractal\\Tests\\": "tests/Fractal/"
+    }
+  },
+  "extra": {
+    "typo3-fractal": {
+      "adapters": {
+        "example.bundle": "Example\\Typo3Fractal\\ExampleStandaloneAdapterFactory"
+      }
+    }
+  }
+}

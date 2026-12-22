@@ -1,0 +1,45 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  DPhillips\Typo3Fractal\:
+    resource: '../Classes/*'
+    exclude:
+      - '../Classes/DependencyInjection/AsTypo3FractalAdapter.php'
+      - '../Classes/DependencyInjection/AsTypo3FractalAdapterBundle.php'
+      - '../Classes/DependencyInjection/AsTypo3FractalPreset.php'
+      - '../Classes/Renderer/PreparedTypo3Preview.php'
+      - '../Classes/Content/NativeContentCapture.php'
+      - '../Classes/Renderer/NativeAliasedComponentCollection.php'
+      - '../Classes/Renderer/NativeComponentRenderer.php'
+
+  DPhillips\Typo3Fractal\Adapter\Typo3AdapterRegistry:
+    public: true
+    arguments:
+      $providers: !tagged_iterator typo3_fractal.adapter
+      $bundles: !tagged_iterator typo3_fractal.adapter_bundle
+
+  Typo3Fractal\Registry\AdapterRegistryCompiler: ~
+  Typo3Fractal\Configuration\ProjectConfigurationLoader: ~
+  Typo3Fractal\Preset\PresetResolver: ~
+  Typo3Fractal\Preset\PresetDocumentParser: ~
+  Typo3Fractal\Preset\PresetRegistry:
+    arguments:
+      $presets: !tagged_iterator typo3_fractal.preset
+  Typo3Fractal\Cli\ConfigurationSnapshotCommand: ~
+
+  DPhillips\Typo3Fractal\Adapter\Typo3AdapterRuntimeInterface:
+    alias: DPhillips\Typo3Fractal\Adapter\Typo3AdapterRuntime
+
+  DPhillips\Typo3Fractal\Controller\FractalFrontendPluginController:
+    public: true
+
+  DPhillips\Typo3Fractal\Configuration\Typo3FractalConfigurationResolver:
+    arguments:
+      $compiledFluidConfiguration: '@DPhillips\Typo3Fractal\Configuration\Typo3CompiledFluidConfiguration'
+
+  DPhillips\Typo3Fractal\Renderer\Typo3NativePreviewRendererFactory:
+    arguments:
+      $projectArgumentResolvers: '@?typo3_fractal.preview_argument_resolver_factory'

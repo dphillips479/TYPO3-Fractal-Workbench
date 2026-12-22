@@ -1,0 +1,29 @@
+<f:argument name="heading" type="string" optional="{true}" default="Common questions, clear answers." description="Section heading" />
+<f:argument name="introduction" type="string" optional="{true}" default="Native disclosure controls keep the interaction familiar, keyboard operable, and useful without client-side code." description="Section introduction" />
+<f:argument name="items" type="array" optional="{true}" description="JSON array with title and body values" />
+<f:argument name="openFirst" type="boolean" optional="{true}" default="{true}" description="Open the first item initially" />
+<f:argument name="layout" type="string" optional="{true}" default="normal" description="normal, narrow, or fullwidth content layout" />
+<f:argument name="includeStyles" type="boolean" optional="{true}" default="{true}" description="Include shared design system styles" />
+
+<f:if condition="{includeStyles}"><fr:atom.designSystem /></f:if>
+
+<section class="t3f-component t3f-accordion t3f-accordion--split" data-layout="{layout}">
+    <div class="t3f-section-shell">
+        <div class="t3f-accordion__layout">
+            <header class="t3f-section-header">
+                <h2 class="t3f-heading t3f-heading--section" data-t3f-context="heading">{heading}</h2>
+                <p class="t3f-copy" data-t3f-context="introduction">{introduction}</p>
+            </header>
+            <div class="t3f-accordion__items">
+                <f:if condition="{items}">
+                    <f:then><f:for each="{items}" as="item" iteration="iterator"><fr:molecule.accordionItem title="{item.title}" body="{item.body}" open="{openFirst && iterator.isFirst}" includeStyles="{false}" /></f:for></f:then>
+                    <f:else>
+                        <fr:molecule.accordionItem open="{openFirst}" includeStyles="{false}" />
+                        <fr:molecule.accordionItem title="What makes the components responsive?" body="Mobile-first Grid and Flexbox rules establish the base composition, then container queries enhance it when the component itself has enough room." includeStyles="{false}" />
+                        <fr:molecule.accordionItem title="How is theming handled?" body="Semantic CSS custom properties map colors, typography, spacing, radii, elevation, and motion to light and dark themes." includeStyles="{false}" />
+                    </f:else>
+                </f:if>
+            </div>
+        </div>
+    </div>
+</section>

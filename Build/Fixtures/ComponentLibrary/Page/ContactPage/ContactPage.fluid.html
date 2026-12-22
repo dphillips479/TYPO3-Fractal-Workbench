@@ -1,0 +1,25 @@
+<f:argument name="brand" type="string" optional="{true}" default="Fieldnote" description="Page brand" />
+<f:argument name="heading" type="string" optional="{true}" default="Bring the difficult content. We will shape the system around it." description="Page heading" />
+<f:argument name="body" type="string" optional="{true}" default="Tell us about the pages, editors, and constraints your component library needs to support." description="Hero copy" />
+<f:argument name="primaryLabel" type="string" optional="{true}" default="Start your project note" description="Primary action label" />
+<f:argument name="primaryHref" type="string" optional="{true}" default="#contact-form" description="Primary action target" />
+<f:argument name="copyright" type="string" optional="{true}" default="© 2026 Fieldnote" description="Footer copyright" />
+<f:argument name="includeStyles" type="boolean" optional="{true}" default="{true}" description="Include shared design system styles" />
+
+<f:if condition="{includeStyles}"><fr:atom.designSystem /></f:if>
+
+<div class="t3f-page-shell">
+    <a class="t3f-skip-link" href="#main-content">Skip to main content</a>
+    <fr:organism.navigation brand="{brand}" currentPage="contact" includeStyles="{false}" />
+    <main id="main-content">
+        <fr:organism.hero eyebrow="Contact" heading="{heading}" body="{body}" primaryLabel="{primaryLabel}" primaryHref="{primaryHref}" secondaryLabel="Review the product" secondaryHref="/product" includeStyles="{false}" />
+        <section class="t3f-page-section t3f-page-section--surface" id="contact-form">
+            <div class="t3f-section-shell"><fr:organism.form id="t3f-contact-page-form" title="Start with the project shape." introduction="A short note about audience, content, and technical constraints gives us the right place to begin." includeStyles="{false}" /></div>
+        </section>
+        <section class="t3f-page-section">
+            <div class="t3f-section-shell"><fr:molecule.teaser eyebrow="Prefer another route?" title="Review the system before sending a note." text="The product page explains variant contracts, atomic composition, responsive layout, and semantic tokens." linkLabel="View product details" linkHref="/product" includeStyles="{false}" /></div>
+        </section>
+        <fr:organism.accordion heading="Before you send" introduction="A few practical answers about project notes, accessibility, and component inputs." includeStyles="{false}" />
+    </main>
+    <fr:organism.footer brand="{brand}" copyright="{copyright}" includeStyles="{false}" />
+</div>

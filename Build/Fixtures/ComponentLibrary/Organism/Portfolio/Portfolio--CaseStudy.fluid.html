@@ -1,0 +1,19 @@
+<f:argument name="heading" type="string" optional="{true}" default="Selected work" description="Section heading" />
+<f:argument name="introduction" type="string" optional="{true}" default="A project grid that pairs clear summaries with consistent, reserved media areas." description="Section introduction" />
+<f:argument name="items" type="array" optional="{true}" description="JSON array with title, summary, meta, href, imageSrc, and imageAlt values" />
+<f:argument name="layout" type="string" optional="{true}" default="normal" description="normal, narrow, or fullwidth content layout" />
+<f:argument name="includeStyles" type="boolean" optional="{true}" default="{true}" description="Include shared design system styles" />
+
+<f:if condition="{includeStyles}"><fr:atom.designSystem /></f:if>
+
+<section class="t3f-component t3f-portfolio t3f-portfolio--case-study" data-layout="{layout}">
+    <div class="t3f-section-shell">
+        <header class="t3f-section-header"><h2 class="t3f-heading t3f-heading--section" data-t3f-context="heading">{heading}</h2><p class="t3f-copy" data-t3f-context="introduction">{introduction}</p></header>
+        <div class="t3f-portfolio__items">
+            <f:if condition="{items}"><f:then><f:for each="{items}" as="item"><a class="t3f-project-card" href="{item.href}"><fr:atom.media src="{item.imageSrc}" alt="{item.imageAlt}" aspect="landscape" includeStyles="{false}" /><span class="t3f-project-card__content"><strong>{item.title}</strong><span>{item.summary}</span><small>{item.meta}</small></span></a></f:for></f:then><f:else>
+                <a class="t3f-project-card" href="#publishing"><fr:atom.media aspect="landscape" includeStyles="{false}" /><span class="t3f-project-card__content"><strong>Editorial publishing system</strong><span>A detailed case study can carry a longer summary and prominent media without changing the item model.</span><small>Featured case study</small></span></a>
+                <a class="t3f-project-card" href="#catalogue"><fr:atom.media aspect="landscape" includeStyles="{false}" /><span class="t3f-project-card__content"><strong>Structured product catalogue</strong><span>Reusable comparisons and detail views.</span><small>Information architecture</small></span></a>
+            </f:else></f:if>
+        </div>
+    </div>
+</section>

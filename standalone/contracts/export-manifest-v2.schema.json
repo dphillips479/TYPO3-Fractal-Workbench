@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dphillips.local/schemas/export-manifest-v2.schema.json",
+  "title": "TYPO3 Fractal export manifest v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "schema",
+    "profile",
+    "tool",
+    "configurationDigest",
+    "backend",
+    "contractDigest",
+    "assetDigest",
+    "components",
+    "assets",
+    "files",
+    "bundleDigest"
+  ],
+  "properties": {
+    "schemaVersion": {"type": "integer", "const": 2},
+    "schema": {"type": "string", "const": "export-manifest-v2.schema.json"},
+    "profile": {"enum": ["rendered", "review", "source"]},
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": {"type": "string", "const": "dphillips/typo3-fractal"},
+        "version": {"type": "string", "minLength": 1, "maxLength": 64}
+      }
+    },
+    "configurationDigest": {"$ref": "#/$defs/digest"},
+    "backend": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "capabilities", "capabilityDigest"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "capabilities": {"type": "object", "additionalProperties": {"type": "boolean"}},
+        "capabilityDigest": {"$ref": "#/$defs/digest"}
+      }
+    },
+    "portability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["selfContained", "runtimeRequired", "notice"],
+      "properties": {
+        "selfContained": {"type": "boolean"},
+        "runtimeRequired": {"type": ["string", "null"]},
+        "notice": {"type": "string", "minLength": 1, "maxLength": 500}
+      }
+    },
+    "contractDigest": {"$ref": "#/$defs/digest"},
+    "assetDigest": {"$ref": "#/$defs/digest"},
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["identifier", "displayName", "contractDigest", "html", "preview", "documentation", "documentationLocale", "template", "scenario", "policy"],
+        "properties": {
+          "identifier": {"type": "string", "minLength": 1},
+          "displayName": {"type": "string", "minLength": 1},
+          "contractDigest": {"$ref": "#/$defs/digest"},
+          "html": {"$ref": "#/$defs/path"},
+          "preview": {"$ref": "#/$defs/path"},
+          "documentation": {"$ref": "#/$defs/nullablePath"},
+          "documentationLocale": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["requested", "effective", "available", "fallbackUsed", "diagnostics"],
+            "properties": {
+              "requested": {"type": "string", "minLength": 2},
+              "effective": {"type": "string", "minLength": 2},
+              "available": {"type": "array", "items": {"type": "string"}},
+              "fallbackUsed": {"type": "boolean"},
+              "diagnostics": {"type": "array", "items": {"type": "object"}}
+            }
+          },
+          "template": {"$ref": "#/$defs/nullablePath"},
+          "scenario": {"$ref": "#/$defs/nullablePath"},
+          "policy": {"$ref": "#/$defs/nullablePath"}
+        }
+      }
+    },
+    "assets": {"type": "array", "items": {"type": "object"}},
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "sha256", "bytes", "kind"],
+        "properties": {
+          "path": {"$ref": "#/$defs/path"},
+          "sha256": {"$ref": "#/$defs/digest"},
+          "bytes": {"type": "integer", "minimum": 0},
+          "kind": {"enum": ["schema", "rendered", "preview", "asset", "documentation", "template", "scenario", "policy", "artifact"]}
+        }
+      }
+    },
+    "bundleDigest": {"$ref": "#/$defs/digest"}
+  },
+  "$defs": {
+    "digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "path": {"type": "string", "minLength": 1, "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"},
+    "nullablePath": {"anyOf": [{"$ref": "#/$defs/path"}, {"type": "null"}]}
+  }
+}

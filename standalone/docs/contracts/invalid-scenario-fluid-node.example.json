@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "component": "molecule.card",
+  "scenarios": [
+    {
+      "id": "unsafe-fluid",
+      "label": "Unsafe Fluid",
+      "arguments": {},
+      "slots": {
+        "content": [
+          {
+            "type": "fluid",
+            "source": "{settings.secret}"
+          }
+        ]
+      }
+    }
+  ]
+}

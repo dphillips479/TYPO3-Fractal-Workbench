@@ -1,0 +1,22 @@
+<f:argument name="heading" type="string" optional="{true}" default="Questions before you begin" description="Section heading" />
+<f:argument name="introduction" type="string" optional="{true}" default="Short, direct answers help readers resolve common concerns without leaving the page." description="Section introduction" />
+<f:argument name="items" type="array" optional="{true}" description="JSON array with title and body values" />
+<f:argument name="openFirst" type="boolean" optional="{true}" default="{true}" description="Open the first answer initially" />
+<f:argument name="layout" type="string" optional="{true}" default="normal" description="normal, narrow, or fullwidth content layout" />
+<f:argument name="includeStyles" type="boolean" optional="{true}" default="{true}" description="Include shared design system styles" />
+
+<f:if condition="{includeStyles}"><fr:atom.designSystem /></f:if>
+
+<section class="t3f-component t3f-faq t3f-faq--split" data-layout="{layout}">
+    <div class="t3f-section-shell">
+        <div class="t3f-faq__layout">
+            <aside class="t3f-faq__aside">
+                <p class="t3f-eyebrow">Frequently asked</p>
+                <h2 class="t3f-heading t3f-heading--section" data-t3f-context="heading">{heading}</h2>
+                <p class="t3f-copy" data-t3f-context="introduction">{introduction}</p>
+                <fr:atom.button label="Ask another question" href="#contact" tone="secondary" includeStyles="{false}" />
+            </aside>
+            <fr:organism.accordion heading="More answers" introduction="Select a question to reveal its answer." items="{items}" openFirst="{openFirst}" layout="fullwidth" includeStyles="{false}" />
+        </div>
+    </div>
+</section>

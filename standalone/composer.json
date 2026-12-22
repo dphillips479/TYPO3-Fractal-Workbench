@@ -1,0 +1,58 @@
+{
+  "name": "dphillips/typo3-fractal",
+  "description": "TYPO3 Fractal - Standalone Fluid component workbench, scenario editor, preview runtime, and static exporter.",
+  "type": "library",
+  "license": "MIT",
+  "keywords": [
+    "typo3",
+    "fluid",
+    "component-library",
+    "styleguide",
+    "design-system"
+  ],
+  "authors": [
+    {
+      "name": "Daniel Phillips",
+      "email": "contact@dphillips.org",
+      "role": "Maintainer"
+    }
+  ],
+  "homepage": "https://github.com/dphillips479/TYPO3-Fractal-Workbench",
+  "support": {
+    "issues": "https://github.com/dphillips479/TYPO3-Fractal-Workbench/issues",
+    "source": "https://github.com/dphillips479/TYPO3-Fractal-Workbench",
+    "docs": "https://github.com/dphillips479/TYPO3-Fractal-Workbench/tree/main/standalone/docs"
+  },
+  "require": {
+    "ext-dom": "*",
+    "league/commonmark": "^2.10.8",
+    "php": "^8.2",
+    "symfony/yaml": "^7.4.23",
+    "typo3fluid/fluid": "^4.3 || ^5.0"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^11.5"
+  },
+  "autoload": {
+    "psr-4": {
+      "Typo3Fractal\\": "src/"
+    }
+  },
+  "bin": [
+    "bin/dphillips-export",
+    "bin/typo3-fractal",
+    "bin/typo3-fractal-export"
+  ],
+  "config": {
+    "sort-packages": true
+  },
+  "archive": {
+    "exclude": [
+      "/.gitattributes",
+      "/composer.lock",
+      "/phpunit.xml.dist",
+      "/RELEASE.md",
+      "/tests"
+    ]
+  }
+}

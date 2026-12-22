@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "component": "organism.layout",
+  "scenarios": [
+    {
+      "id": "nested-source-order",
+      "label": "Nested source order",
+      "arguments": {
+        "label": "Scenario composition",
+        "showPlaceholder": false,
+        "includeStyles": false
+      },
+      "slots": {
+        "default": [
+          {
+            "type": "text",
+            "text": "Fixture before <script>alert('unsafe')</script> and {settings.secret}."
+          },
+          {
+            "type": "component",
+            "component": "molecule.card",
+            "arguments": {
+              "title": "Nested fixture card",
+              "text": "Rendered as a discovered nested component.",
+              "linkLabel": "Inspect nested card",
+              "linkHref": "#fixture-card",
+              "includeStyles": false
+            },
+            "slots": {}
+          },
+          {
+            "type": "component",
+            "component": "atom.button",
+            "arguments": {
+              "label": "Continue safely",
+              "href": "#fixture-action",
+              "tone": "secondary",
+              "includeStyles": false
+            },
+            "slots": {}
+          },
+          {
+            "type": "text",
+            "text": "Fixture after."
+          }
+        ]
+      }
+    }
+  ]
+}

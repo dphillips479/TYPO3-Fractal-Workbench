@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "component": "organism.layout--split",
+  "scenarios": [
+    {
+      "id": "split-callout",
+      "label": "Split callout",
+      "arguments": {
+        "label": "Split composition",
+        "showPlaceholder": false,
+        "includeStyles": false
+      },
+      "slots": {
+        "first": [
+          {
+            "type": "text",
+            "text": "Primary introduction."
+          },
+          {
+            "type": "component",
+            "component": "molecule.intro",
+            "arguments": {
+              "heading": "Nested introduction",
+              "includeStyles": false
+            },
+            "slots": {}
+          }
+        ],
+        "second": [
+          {
+            "type": "component",
+            "component": "atom.button",
+            "arguments": {
+              "label": "Open split action",
+              "href": "#fixture-split-action",
+              "includeStyles": false
+            },
+            "slots": {}
+          }
+        ]
+      }
+    }
+  ]
+}

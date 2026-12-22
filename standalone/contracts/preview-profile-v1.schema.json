@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://typo3-fractal.local/contracts/preview-profile-v1.schema.json",
+  "title": "TYPO3 Fractal preview profile catalogue v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "profiles", "combinations"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "profiles": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 256,
+      "items": {"$ref": "#/$defs/profile"}
+    },
+    "combinations": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 512,
+      "items": {"$ref": "#/$defs/combination"}
+    }
+  },
+  "$defs": {
+    "stableId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+    },
+    "viewport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "width", "height"],
+      "properties": {
+        "name": {"$ref": "#/$defs/stableId"},
+        "width": {"type": "integer", "minimum": 240, "maximum": 7680},
+        "height": {"type": "integer", "minimum": 240, "maximum": 4320}
+      }
+    },
+    "jsonValue": {
+      "oneOf": [
+        {"type": "null"},
+        {"type": "boolean"},
+        {"type": "number"},
+        {"type": "string"},
+        {"type": "array", "items": {"$ref": "#/$defs/jsonValue"}},
+        {"type": "object", "additionalProperties": {"$ref": "#/$defs/jsonValue"}}
+      ]
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label"],
+      "anyOf": [
+        {"required": ["viewport"]},
+        {"required": ["theme"]},
+        {"required": ["state"]},
+        {"required": ["motion"]},
+        {"required": ["direction"]},
+        {"required": ["locale"]},
+        {"required": ["textExpansion"]},
+        {"required": ["content"]},
+        {"required": ["network"]},
+        {"required": ["media"]},
+        {"required": ["arguments"]}
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/stableId"},
+        "label": {"type": "string", "minLength": 1, "maxLength": 240},
+        "viewport": {"$ref": "#/$defs/viewport"},
+        "theme": {"enum": ["light", "dark", "high-contrast"]},
+        "state": {"enum": ["normal", "hover", "focus", "active", "disabled", "loading"]},
+        "motion": {"enum": ["no-preference", "reduced"]},
+        "direction": {"enum": ["ltr", "rtl"]},
+        "locale": {"type": "string", "maxLength": 35, "pattern": "^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$"},
+        "textExpansion": {"type": "number", "minimum": 0.5, "maximum": 3.0},
+        "content": {"enum": ["empty", "minimal", "typical", "long", "maximum"]},
+        "network": {"enum": ["online", "offline", "slow"]},
+        "media": {"enum": ["available", "unavailable", "reduced-data"]},
+        "arguments": {
+          "type": "object",
+          "maxProperties": 256,
+          "propertyNames": {"pattern": "^[A-Za-z_][A-Za-z0-9_-]*$"},
+          "additionalProperties": {"$ref": "#/$defs/jsonValue"}
+        }
+      }
+    },
+    "combination": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "profiles"],
+      "properties": {
+        "id": {"$ref": "#/$defs/stableId"},
+        "label": {"type": "string", "minLength": 1, "maxLength": 240},
+        "profiles": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/stableId"}
+        }
+      }
+    }
+  }
+}

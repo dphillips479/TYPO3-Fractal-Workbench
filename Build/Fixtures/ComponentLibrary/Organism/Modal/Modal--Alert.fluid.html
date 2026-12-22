@@ -1,0 +1,30 @@
+<f:argument name="id" type="string" optional="{true}" default="t3f-modal-default" description="Unique dialog identifier" />
+<f:argument name="title" type="string" optional="{true}" default="Save this component set?" description="Dialog heading" />
+<f:argument name="body" type="string" optional="{true}" default="Your current fields and selected variants will remain available in the exported package." description="Dialog content" />
+<f:argument name="primaryLabel" type="string" optional="{true}" default="Save component set" description="Primary action label" />
+<f:argument name="primaryHref" type="string" optional="{true}" default="#saved" description="Primary action target" />
+<f:argument name="secondaryLabel" type="string" optional="{true}" default="Not now" description="Dismiss action label" />
+<f:argument name="open" type="boolean" optional="{true}" default="{true}" description="Show the dialog in the preview" />
+<f:argument name="includeStyles" type="boolean" optional="{true}" default="{true}" description="Include shared design system styles" />
+
+<f:if condition="{includeStyles}"><fr:atom.designSystem /></f:if>
+
+<div class="t3f-component t3f-modal-stage">
+    <f:if condition="{open}">
+        <f:then>
+            <dialog class="t3f-modal t3f-modal--alert" id="{id}" aria-labelledby="{id}-title" aria-describedby="{id}-body" open>
+                <header class="t3f-modal__header"><h2 class="t3f-modal__title" id="{id}-title">{title}</h2></header>
+                <div class="t3f-modal__body" id="{id}-body"><p>{body}</p></div>
+                <footer class="t3f-modal__footer"><button class="t3f-button t3f-button--secondary" type="button" commandfor="{id}" command="close">{secondaryLabel}</button><fr:atom.button label="{primaryLabel}" href="{primaryHref}" includeStyles="{false}" /></footer>
+            </dialog>
+        </f:then>
+        <f:else>
+            <dialog class="t3f-modal t3f-modal--alert" id="{id}" aria-labelledby="{id}-title" aria-describedby="{id}-body">
+                <header class="t3f-modal__header"><h2 class="t3f-modal__title" id="{id}-title">{title}</h2></header>
+                <div class="t3f-modal__body" id="{id}-body"><p>{body}</p></div>
+                <footer class="t3f-modal__footer"><button class="t3f-button t3f-button--secondary" type="button" commandfor="{id}" command="close">{secondaryLabel}</button><fr:atom.button label="{primaryLabel}" href="{primaryHref}" includeStyles="{false}" /></footer>
+            </dialog>
+        </f:else>
+    </f:if>
+    <button class="t3f-button" type="button" commandfor="{id}" command="show-modal">Open alert dialog</button>
+</div>

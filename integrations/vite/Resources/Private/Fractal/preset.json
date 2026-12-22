@@ -1,0 +1,13 @@
+{
+  "$schema": "../../../../../standalone/contracts/adapter-preset-v1.schema.json",
+  "schemaVersion": 1,
+  "id": "typo3.vite",
+  "label": "Vite and Praetorius Vite Asset Collector",
+  "description": "Declares project-confined Vite manifests and selects native TYPO3 AssetCollector rendering.",
+  "package": {"name": "dphillips/typo3-fractal-preset-vite", "version": "1.2.0"},
+  "compatibility": {"php": "^8.2", "typo3": ["13.4", "14"]},
+  "options": {"manifestPaths": {"type": "pathList", "required": true, "description": "Existing project-relative Vite or bridge manifest paths."}},
+  "configuration": {"renderer": {"adapter": "typo3.native"}, "assets": {"manifests": "{{option.manifestPaths}}"}},
+  "limitations": ["Build commands and development servers are never started by Fractal.", "Praetorius integration requires the host project to register its assets through TYPO3 AssetCollector."],
+  "syntheticOnly": false
+}

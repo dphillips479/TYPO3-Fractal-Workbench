@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dphillips.org/typo3-fractal/contracts/cli-output-v1.schema.json",
+  "title": "TYPO3 Fractal CLI result v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "command",
+    "status",
+    "exitCode",
+    "data",
+    "diagnostics"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "command": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:[:-][a-z0-9-]+)*$"
+    },
+    "status": { "enum": ["ok", "warning", "error"] },
+    "exitCode": { "type": "integer", "minimum": 0, "maximum": 2 },
+    "data": { "type": "object" },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schemaVersion",
+          "code",
+          "severity",
+          "scope",
+          "message",
+          "detail",
+          "location",
+          "remediation",
+          "backendId",
+          "adapterId"
+        ],
+        "properties": {
+          "schemaVersion": { "const": 1 },
+          "code": { "type": "string" },
+          "severity": { "enum": ["info", "warning", "error"] },
+          "scope": { "type": "string" },
+          "phase": { "type": "string" },
+          "supportState": { "type": ["string", "null"] },
+          "message": { "type": "string", "minLength": 1 },
+          "detail": { "type": ["string", "null"] },
+          "location": { "type": ["object", "null"] },
+          "remediation": { "type": ["string", "null"] },
+          "backendId": { "type": ["string", "null"] },
+          "adapterId": { "type": ["string", "null"] }
+        }
+      }
+    }
+  }
+}

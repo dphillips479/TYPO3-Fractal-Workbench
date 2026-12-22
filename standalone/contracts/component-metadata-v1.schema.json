@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dphillips.org/typo3-fractal/contracts/component-metadata-v1.schema.json",
+  "title": "TYPO3 Fractal component lifecycle metadata v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "status": { "enum": ["experimental", "draft", "ready", "deprecated", "removed"] },
+    "owner": { "type": ["string", "null"], "minLength": 1, "maxLength": 120 },
+    "contact": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "maxLength": 120,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._@+-]*$"
+    },
+    "introducedVersion": {
+      "type": ["string", "null"],
+      "maxLength": 64,
+      "pattern": "^v?[A-Za-z0-9][A-Za-z0-9.+_-]*$"
+    },
+    "deprecatedVersion": {
+      "type": ["string", "null"],
+      "maxLength": 64,
+      "pattern": "^v?[A-Za-z0-9][A-Za-z0-9.+_-]*$"
+    },
+    "replacement": {
+      "type": ["string", "null"],
+      "maxLength": 160,
+      "pattern": "^[a-z][A-Za-z0-9]*(?:[._-]+[A-Za-z0-9]+)*(?::[a-z][A-Za-z0-9]*(?:[._-]+[A-Za-z0-9]+)*)?$"
+    },
+    "accessibility": { "enum": ["not-reviewed", "in-review", "reviewed", "issues-known"] },
+    "themes": { "$ref": "#/$defs/stableIds" },
+    "viewports": { "$ref": "#/$defs/stableIds" },
+    "tags": {
+      "type": "array",
+      "maxItems": 32,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9 ._+-]*$"
+      }
+    }
+  },
+  "$defs": {
+    "stableIds": {
+      "type": "array",
+      "maxItems": 32,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+      }
+    }
+  }
+}

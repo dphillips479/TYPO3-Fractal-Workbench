@@ -1,0 +1,26 @@
+<f:argument name="label" type="string" optional="{true}" default="Results pages" description="Accessible pagination label" />
+<f:argument name="currentPage" type="integer" optional="{true}" default="{3}" description="Current page from one to five" />
+<f:argument name="previousHref" type="string" optional="{true}" default="#page-2" description="Previous page target" />
+<f:argument name="nextHref" type="string" optional="{true}" default="#page-4" description="Next page target" />
+<f:argument name="layout" type="string" optional="{true}" default="normal" description="normal, narrow, or fullwidth content layout" />
+<f:argument name="includeStyles" type="boolean" optional="{true}" default="{true}" description="Include shared design system styles" />
+
+<f:if condition="{includeStyles}"><fr:atom.designSystem /></f:if>
+
+<nav class="t3f-component t3f-pagination" data-layout="{layout}" aria-label="{label}">
+    <f:if condition="{currentPage} > 1">
+        <f:then><a href="{previousHref}" rel="prev" aria-label="Previous page"><span aria-hidden="true">‹</span></a></f:then>
+        <f:else><span aria-disabled="true" aria-label="Previous page unavailable"><span aria-hidden="true">‹</span></span></f:else>
+    </f:if>
+    <ol class="t3f-pagination__list t3f-pagination__pages">
+        <li><f:if condition="{currentPage} == 1"><f:then><span aria-current="page">1</span></f:then><f:else><a href="#page-1" aria-label="Page 1">1</a></f:else></f:if></li>
+        <li><f:if condition="{currentPage} == 2"><f:then><span aria-current="page">2</span></f:then><f:else><a href="#page-2" aria-label="Page 2">2</a></f:else></f:if></li>
+        <li><f:if condition="{currentPage} == 3"><f:then><span aria-current="page">3</span></f:then><f:else><a href="#page-3" aria-label="Page 3">3</a></f:else></f:if></li>
+        <li><f:if condition="{currentPage} == 4"><f:then><span aria-current="page">4</span></f:then><f:else><a href="#page-4" aria-label="Page 4">4</a></f:else></f:if></li>
+        <li><f:if condition="{currentPage} == 5"><f:then><span aria-current="page">5</span></f:then><f:else><a href="#page-5" aria-label="Page 5">5</a></f:else></f:if></li>
+    </ol>
+    <f:if condition="{currentPage} < 5">
+        <f:then><a href="{nextHref}" rel="next" aria-label="Next page"><span aria-hidden="true">›</span></a></f:then>
+        <f:else><span aria-disabled="true" aria-label="Next page unavailable"><span aria-hidden="true">›</span></span></f:else>
+    </f:if>
+</nav>

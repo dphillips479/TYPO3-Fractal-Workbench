@@ -1,0 +1,22 @@
+<f:argument name="heading" type="string" optional="{true}" default="Latest field notes" description="Section heading" />
+<f:argument name="introduction" type="string" optional="{true}" default="A readable list for stories that need more context than a compact grid allows." description="Section introduction" />
+<f:argument name="items" type="array" optional="{true}" description="JSON array of card fields" />
+<f:argument name="layout" type="string" optional="{true}" default="normal" description="normal, narrow, or fullwidth content layout" />
+<f:argument name="includeStyles" type="boolean" optional="{true}" default="{true}" description="Include shared design system styles" />
+
+<f:if condition="{includeStyles}"><fr:atom.designSystem /></f:if>
+
+<section class="t3f-component t3f-card-list" data-layout="{layout}">
+    <div class="t3f-section-shell">
+        <header class="t3f-section-header">
+            <h2 class="t3f-heading t3f-heading--section" data-t3f-context="heading">{heading}</h2>
+            <p class="t3f-copy" data-t3f-context="introduction">{introduction}</p>
+        </header>
+        <div class="t3f-card-list__items">
+            <f:if condition="{items}"><f:then><f:for each="{items}" as="item"><fr:molecule.card eyebrow="{item.eyebrow}" title="{item.title}" text="{item.text}" meta="{item.meta}" linkLabel="{item.linkLabel}" linkHref="{item.linkHref}" imageSrc="{item.imageSrc}" imageAlt="{item.imageAlt}" includeStyles="{false}" /></f:for></f:then><f:else>
+                <fr:molecule.card eyebrow="Process" title="Design with the content model" text="Start from the fields editors maintain, then choose the most useful visual hierarchy for each context." meta="Guide" linkLabel="Read the guide" linkHref="#guide" includeStyles="{false}" />
+                <fr:molecule.card eyebrow="Access" title="Keep source order meaningful" text="Responsive layout changes should never make keyboard or reading order harder to follow." meta="Reference" linkLabel="Review access" linkHref="#access" includeStyles="{false}" />
+            </f:else></f:if>
+        </div>
+    </div>
+</section>

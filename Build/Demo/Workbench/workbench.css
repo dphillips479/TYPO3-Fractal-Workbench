@@ -1,0 +1,107 @@
+.sidebar > .panel-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 12px;
+}
+.kw-entry {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 8px;
+    padding: 14px;
+    background: #202521;
+    color: #fff;
+    border-radius: 9px;
+}
+.kw-entry strong { font: bold 24px/1.1 Arial, sans-serif; letter-spacing: -.05em }
+.kw-entry strong span { color: #ff6b39 }
+.kw-entry p { grid-column: 1 / -1; margin: 0 0 4px; font-size: 13px; line-height: 1.4; color: #eee }
+.kw-entry a { padding-block: 11px; font-size: 13px; font-weight: bold; color: white; text-underline-offset: 4px }
+.kw-entry a:focus-visible { outline: 2px solid #d7fc8d; outline-offset: 3px }
+#kw-play { text-align: center; color: #20211f; background: #ff6b39; border-radius: 6px; text-decoration: none }
+#kw-play:hover { background: #ff956c }
+#kw-show { text-align: right }
+body.kw-active .preview, body.kw-active .controls, .qa-category:has(#component-section-klangwerk) {
+    --accent: #ad3b17;
+    --accent-text: #943213;
+    --accent-soft: #ffebde;
+}
+:root[data-theme=dark] body.kw-active :is(.preview,.controls),
+:root[data-theme=dark] .qa-category:has(#component-section-klangwerk) {
+    --accent: #ff895c;
+    --accent-text: #ffb59a;
+    --accent-soft: #482718;
+}
+@media (min-width: 961px) and (max-width: 1200px) {
+    .kw-entry svg { width: 52px }
+    .kw-entry { padding: 10px }
+    .kw-entry a { font-size: 12px }
+}
+@media (max-width: 960px) {
+    .kw-entry { grid-template-columns: 1fr auto; padding: 10px 12px }
+    .kw-entry p { margin: 0 }
+    .sidebar > .panel-header { gap: 8px }
+}
+#kw-try:not([hidden]) {
+    display: block;
+    font-weight: 700;
+    color: var(--accent-text);
+    padding-block: 10px;
+    text-underline-offset: 3px;
+}
+@media (max-width: 640px) {
+    .output-tabs { padding-inline: 5px; gap: 0; flex-wrap: wrap }
+    .output-tab { font-size: 13px; padding-inline: 6px }
+    .controls, .preview, .sidebar, .shell { max-width: 100% }
+}
+
+/* The two QA roots share geometry, count and disclosure controls. */
+#componentList { gap: 10px }
+.qa-category { display: grid; min-width: 0; gap: 6px }
+.qa-category-toggle {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    min-height: 44px;
+    color: var(--text);
+    font-size: 14px;
+    letter-spacing: normal;
+    text-transform: none;
+    gap: 10px;
+}
+.qa-category-toggle span {
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+}
+.qa-category > div:not([hidden]) {
+    display: grid;
+    gap: 6px;
+    padding-left: 8px;
+    border-left: 2px solid var(--border);
+}
+.qa-category:has([aria-current=true]) > div:not([hidden]) { border-left-color: var(--accent) }
+.qa-category:has([aria-current=true]) > h2 button {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent-text);
+}
+.qa-category .component-section-items:not([hidden]) { padding-left: 6px }
+.qa-category .component-section-toggle:not(.qa-category-toggle) { min-height: 38px }
+.qa-category button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px }
+.qa-category .component-group, .qa-category .component-section, .qa-category .component-section-items,
+.qa-category .component-variant-list, .qa-category .component-button { min-width: 0 }
+.qa-category .component-button-label { overflow-wrap: anywhere }
+@media (max-width: 960px) {
+    .qa-category .component-section-toggle:not(.qa-category-toggle) { min-height: 44px }
+}
+@media (min-height: 740px) {
+    #componentList { scroll-padding-block-start: 94px }
+    .qa-category .component-section-heading {
+        position: sticky;
+        z-index: 1;
+        top: 44px;
+        background: var(--surface);
+    }
+    .qa-category > .component-section-heading { top: 0; z-index: 2; box-shadow: 0 -12px var(--surface) }
+}

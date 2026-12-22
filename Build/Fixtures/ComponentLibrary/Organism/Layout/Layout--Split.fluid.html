@@ -1,0 +1,17 @@
+<f:argument name="label" type="string" optional="{true}" default="Content region" description="Accessible layout label" />
+<f:argument name="primaryHeading" type="string" optional="{true}" default="Primary content region" description="Preview heading for the primary region" />
+<f:argument name="primaryText" type="string" optional="{true}" default="Compose components or editorial content inside this region." description="Preview copy for the primary region" />
+<f:argument name="secondaryHeading" type="string" optional="{true}" default="Supporting content region" description="Preview heading for the supporting region" />
+<f:argument name="secondaryText" type="string" optional="{true}" default="Use this region for related navigation or supporting information." description="Preview copy for the supporting region" />
+<f:argument name="showPlaceholder" type="boolean" optional="{true}" default="{true}" description="Show example content before supplied slots" />
+<f:argument name="layout" type="string" optional="{true}" default="normal" description="normal, narrow, or fullwidth content layout" />
+<f:argument name="includeStyles" type="boolean" optional="{true}" default="{true}" description="Include shared design system styles" />
+
+<f:if condition="{includeStyles}"><fr:atom.designSystem /></f:if>
+
+<section class="t3f-component t3f-layout t3f-layout--split" data-layout="{layout}" aria-label="{label}">
+    <div class="t3f-section-shell t3f-layout__grid">
+        <div class="t3f-layout__region"><f:if condition="{showPlaceholder}"><h2>{primaryHeading}</h2><p>{primaryText}</p></f:if><f:slot name="first" /></div>
+        <div class="t3f-layout__region"><f:if condition="{showPlaceholder}"><h2>{secondaryHeading}</h2><p>{secondaryText}</p></f:if><f:slot name="second" /></div>
+    </div>
+</section>

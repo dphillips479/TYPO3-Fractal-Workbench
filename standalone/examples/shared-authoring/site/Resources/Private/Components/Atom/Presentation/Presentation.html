@@ -1,0 +1,4 @@
+<f:argument name="title" type="string" />
+<f:argument name="options" type="array" />
+<f:layout name="Card" />
+<f:section name="Content"><h2>{title}</h2><p class="shared-caption"><f:translate key="LLL:EXT:fractal_shared_authoring/Resources/Private/Language/locallang.xlf:caption" languageKey="de" /></p><f:render partial="Badge" arguments="{label: options.badge}" /><ul><f:for each="{options.items}" as="item"><li>{item.label}</li></f:for></ul><p class="shared-price"><f:format.currency currencySign="EUR">12.5</f:format.currency></p><p class="shared-date"><f:format.date date="0" format="Y-m-d" /></p><span class="shared-crop"><f:format.crop maxCharacters="100">{title}</f:format.crop></span></f:section>

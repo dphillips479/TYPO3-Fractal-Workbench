@@ -1,0 +1,34 @@
+<f:argument name="id" type="string" optional="{true}" default="t3f-form" description="Unique form identifier used for the status region" />
+<f:argument name="title" type="string" optional="{true}" default="Tell us what you are building." description="Form heading" />
+<f:argument name="introduction" type="string" optional="{true}" default="Share the shape of the project and the kind of help you need. Required fields are marked with an asterisk." description="Form introduction" />
+<f:argument name="fields" type="array" optional="{true}" description="JSON array of form-field arguments" />
+<f:argument name="action" type="string" optional="{true}" default="#t3f-form-status" description="Form submission target" />
+<f:argument name="method" type="string" optional="{true}" default="post" description="Form method" />
+<f:argument name="submitLabel" type="string" optional="{true}" default="Send project note" description="Submit button label" />
+<f:argument name="consentLabel" type="string" optional="{true}" default="I agree that my details may be used to answer this request." description="Consent checkbox label" />
+<f:argument name="statusMessage" type="string" optional="{true}" default="" description="Submission status announced to assistive technology" />
+<f:argument name="layout" type="string" optional="{true}" default="normal" description="normal, narrow, or fullwidth content layout" />
+<f:argument name="includeStyles" type="boolean" optional="{true}" default="{true}" description="Include shared design system styles" />
+
+<f:if condition="{includeStyles}"><fr:atom.designSystem /></f:if>
+
+<form class="t3f-component t3f-form t3f-form--split" data-layout="{layout}" action="{action}" method="{method}">
+    <header class="t3f-form__header">
+        <h2 class="t3f-form__title" data-t3f-context="title">{title}</h2>
+        <p class="t3f-copy" data-t3f-context="introduction">{introduction}</p>
+    </header>
+    <div class="t3f-form__grid">
+        <f:if condition="{fields}">
+            <f:then><f:for each="{fields}" as="field"><fr:molecule.formField label="{field.label}" name="{field.name}" type="{field.type}" placeholder="{field.placeholder}" value="{field.value}" helpText="{field.helpText}" error="{field.error}" required="{field.required}" includeStyles="{false}" /></f:for></f:then>
+            <f:else>
+                <fr:molecule.formField label="Your name" name="name" type="text" placeholder="Alex Morgan" helpText="How should we address you?" includeStyles="{false}" />
+                <fr:molecule.formField label="Email address" name="email" type="email" placeholder="alex@example.org" helpText="We will only use this to reply." includeStyles="{false}" />
+                <fr:molecule.formField label="Project type" name="project-type" type="select" placeholder="" helpText="Choose the closest starting point." includeStyles="{false}" />
+                <fr:molecule.formField label="Project note" name="message" type="textarea" placeholder="What should the component system help you achieve?" helpText="Do not include passwords or confidential credentials." includeStyles="{false}" />
+            </f:else>
+        </f:if>
+        <label class="t3f-form__consent"><input name="consent" type="checkbox" required /><span data-t3f-context="consentLabel">{consentLabel}</span></label>
+        <div class="t3f-form__actions"><button class="t3f-button" type="submit" data-t3f-context="submitLabel">{submitLabel}<fr:atom.icon includeStyles="{false}" /></button></div>
+    </div>
+    <p class="t3f-form__status" id="{id}-status" role="status" aria-live="polite" data-t3f-context="statusMessage">{statusMessage}</p>
+</form>

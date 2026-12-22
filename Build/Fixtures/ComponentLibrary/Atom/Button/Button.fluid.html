@@ -1,0 +1,15 @@
+<f:argument name="label" type="string" optional="{true}" default="Explore the system" description="Visible action label" />
+<f:argument name="href" type="string" optional="{true}" default="#content" description="Navigation target" />
+<f:argument name="tone" type="string" optional="{true}" default="primary" description="primary, secondary, or quiet" />
+<f:argument name="icon" type="string" optional="{true}" default="arrow-right" description="Icon name or empty to hide" />
+<f:argument name="iconPosition" type="string" optional="{true}" default="end" description="start or end" />
+<f:argument name="fullWidth" type="boolean" optional="{true}" default="{false}" description="Stretch to available width" />
+<f:argument name="includeStyles" type="boolean" optional="{true}" default="{true}" description="Include shared design system styles" />
+
+<f:if condition="{includeStyles}"><fr:atom.designSystem /></f:if>
+
+<a class="t3f-component t3f-button t3f-button--{tone}" href="{href}" data-full-width="{f:if(condition: fullWidth, then: 'true', else: 'false')}">
+    <f:if condition="{icon} && {iconPosition} == 'start'"><fr:atom.icon name="{icon}" size="18px" includeStyles="{false}" /></f:if>
+    <span>{label}</span>
+    <f:if condition="{icon} && {iconPosition} != 'start'"><fr:atom.icon name="{icon}" size="18px" includeStyles="{false}" /></f:if>
+</a>

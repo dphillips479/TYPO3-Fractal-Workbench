@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "component": "molecule.card",
+  "scenarios": [
+    {
+      "id": "with-action",
+      "label": "With action",
+      "arguments": {
+        "title": "Example"
+      },
+      "slots": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Choose an action."
+          },
+          {
+            "type": "component",
+            "component": "atom.button",
+            "arguments": {
+              "label": "Continue"
+            },
+            "slots": {}
+          }
+        ]
+      }
+    }
+  ]
+}

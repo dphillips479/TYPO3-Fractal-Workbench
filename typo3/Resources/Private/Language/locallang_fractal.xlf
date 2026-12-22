@@ -1,0 +1,1532 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" datatype="plaintext" original="EXT:typo3_fractal/Resources/Private/Language/locallang_fractal.xlf" product-name="typo3-fractal">
+    <header/>
+    <body>
+      <trans-unit id="native.gap.svg-raster-limit" resname="native.gap.svg-raster-limit" xml:space="preserve">
+        <source>SVG raster size or complexity limit reached</source>
+      </trans-unit>
+      <trans-unit id="native.gap.document-embedding-limit" resname="native.gap.document-embedding-limit" xml:space="preserve">
+        <source>Embedded document size limit reached</source>
+      </trans-unit>
+      <trans-unit id="native.response.unknownType" resname="native.response.unknownType" xml:space="preserve">
+        <source>unknown content type</source>
+      </trans-unit>
+      <trans-unit id="native.response.ticket" resname="native.response.ticket" xml:space="preserve">
+        <source>The record could not be authorized (HTTP {status}). Check the backend session and permissions.</source>
+      </trans-unit>
+      <trans-unit id="native.response.redirectUnknown" resname="native.response.redirectUnknown" xml:space="preserve">
+        <source>The frontend returned a redirect. It was not followed. Open the original page for any required login or navigation.</source>
+      </trans-unit>
+      <trans-unit id="native.response.redirect" resname="native.response.redirect" xml:space="preserve">
+        <source>The frontend returned a redirect (HTTP {status}). Open the original page for any required login or navigation.</source>
+      </trans-unit>
+      <trans-unit id="native.response.denied" resname="native.response.denied" xml:space="preserve">
+        <source>Frontend access was denied (HTTP {status}). The original page may require a frontend login or group membership.</source>
+      </trans-unit>
+      <trans-unit id="native.response.http-error" resname="native.response.http-error" xml:space="preserve">
+        <source>The frontend returned HTTP {status} ({type}). No component rendering was confirmed.</source>
+      </trans-unit>
+      <trans-unit id="native.response.non-html" resname="native.response.non-html" xml:space="preserve">
+        <source>The frontend returned {type} with HTTP {status}, rather than an HTML page.</source>
+      </trans-unit>
+      <trans-unit id="native.response.render-error" resname="native.response.render-error" xml:space="preserve">
+        <source>Frontend rendering failed (HTTP {status}). Check the original page and server configuration.</source>
+      </trans-unit>
+      <trans-unit id="native.response.early-response" resname="native.response.early-response" xml:space="preserve">
+        <source>The frontend ended this request early: HTTP {status} ({type}). No component rendering was confirmed.</source>
+      </trans-unit>
+      <trans-unit id="native.response.reference-unavailable" resname="native.response.reference-unavailable" xml:space="preserve">
+        <source>The frontend returned HTML, but a safe visual reference could not be prepared within its limits. Open the original page.</source>
+      </trans-unit>
+      <trans-unit id="native.response.contract" resname="native.response.contract" xml:space="preserve">
+        <source>The frontend returned an unexpected inspection response: HTTP {status} ({type}). No native capture was confirmed.</source>
+      </trans-unit>
+      <trans-unit id="native.variant" resname="native.variant" xml:space="preserve">
+        <source>Plugin variant</source>
+      </trans-unit>
+      <trans-unit id="native.noPlugin" resname="native.noPlugin" xml:space="preserve">
+        <source>Without classic plugin subtype</source>
+      </trans-unit>
+      <trans-unit id="native.variants" resname="native.variants" xml:space="preserve">
+        <source>{count} variants</source>
+      </trans-unit>
+      <trans-unit id="native.coverage" resname="native.coverage" xml:space="preserve">
+        <source>Visibility flags: {visible} active · {hidden} hidden · {scheduled} scheduled/expired · {both} hidden and scheduled. These counts do not prove rendering.</source>
+      </trans-unit>
+      <trans-unit id="native.scheduled" resname="native.scheduled" xml:space="preserve">
+        <source>Scheduled</source>
+      </trans-unit>
+      <trans-unit id="native.expired" resname="native.expired" xml:space="preserve">
+        <source>Expired</source>
+      </trans-unit>
+      <trans-unit id="native.visibility" resname="native.visibility" xml:space="preserve">
+        <source>Content visibility for this request</source>
+      </trans-unit>
+      <trans-unit id="native.visibility.normal" resname="native.visibility.normal" xml:space="preserve">
+        <source>Normal visibility</source>
+      </trans-unit>
+      <trans-unit id="native.visibility.hidden" resname="native.visibility.hidden" xml:space="preserve">
+        <source>Include hidden content</source>
+      </trans-unit>
+      <trans-unit id="native.visibility.scheduled" resname="native.visibility.scheduled" xml:space="preserve">
+        <source>Include scheduled/expired content</source>
+      </trans-unit>
+      <trans-unit id="native.visibility.hidden-scheduled" resname="native.visibility.hidden-scheduled" xml:space="preserve">
+        <source>Include hidden and scheduled content</source>
+      </trans-unit>
+      <trans-unit id="native.visibilityHelp" resname="native.visibilityHelp" xml:space="preserve">
+        <source>Applies to this entire page request. Deleted records stay excluded and permissions remain required. The separate frontend link uses normal visibility.</source>
+      </trans-unit>
+      <trans-unit id="native.composition" resname="native.composition" xml:space="preserve">
+        <source>Page composition</source>
+      </trans-unit>
+      <trans-unit id="native.composition.page" resname="native.composition.page" xml:space="preserve">
+        <source>Original page composition</source>
+      </trans-unit>
+      <trans-unit id="native.composition.record" resname="native.composition.record" xml:space="preserve">
+        <source>Isolated record with native renderer</source>
+      </trans-unit>
+      <trans-unit id="native.compositionHelp" resname="native.compositionHelp" xml:space="preserve">
+        <source>Original page shows the record in its existing placement. Isolated record can show content from other columns, using a different page body. Page layout and its assets may differ.</source>
+      </trans-unit>
+      <trans-unit id="native.reference" resname="native.reference" xml:space="preserve">
+        <source>Final page reference</source>
+      </trans-unit>
+      <trans-unit id="native.referenceHelp" resname="native.referenceHelp" xml:space="preserve">
+        <source>Static visual reference after real frontend processing, including resolved uncached plugins. Scripts, navigation, forms and embedded documents are disabled. Only bounded public resources from this origin are embedded without credentials. Resource gaps are listed below; dynamic behavior must be checked on the complete frontend page. This is not a portable export.</source>
+      </trans-unit>
+      <trans-unit id="native.referenceLoading" resname="native.referenceLoading" xml:space="preserve">
+        <source>Preparing the static final-page reference…</source>
+      </trans-unit>
+      <trans-unit id="native.referenceMode" resname="native.referenceMode" xml:space="preserve">
+        <source>Static final-page reference · scripts disabled</source>
+      </trans-unit>
+      <trans-unit id="native.referenceUnavailable" resname="native.referenceUnavailable" xml:space="preserve">
+        <source>No final visual reference is available for this request.</source>
+      </trans-unit>
+      <trans-unit id="native.resourceGaps" resname="native.resourceGaps" xml:space="preserve">
+        <source>Reference differences: {gaps}. Visual equality is not established.</source>
+      </trans-unit>
+      <trans-unit id="native.resourcesReady" resname="native.resourcesReady" xml:space="preserve">
+        <source>{count} public resources embedded. Static presentation only; verify against the complete frontend page.</source>
+      </trans-unit>
+      <trans-unit id="native.gap.invalid-url" resname="native.gap.invalid-url" xml:space="preserve">
+        <source>invalid resource URL</source>
+      </trans-unit>
+      <trans-unit id="native.gap.resource-origin-or-path" resname="native.gap.resource-origin-or-path" xml:space="preserve">
+        <source>foreign or excluded resource path</source>
+      </trans-unit>
+      <trans-unit id="native.gap.resource-count-limit" resname="native.gap.resource-count-limit" xml:space="preserve">
+        <source>resource count limit reached</source>
+      </trans-unit>
+      <trans-unit id="native.gap.resource-timeout" resname="native.gap.resource-timeout" xml:space="preserve">
+        <source>Public resource timed out</source>
+      </trans-unit>
+      <trans-unit id="native.gap.resource-unavailable" resname="native.gap.resource-unavailable" xml:space="preserve">
+        <source>public resource unavailable or redirected</source>
+      </trans-unit>
+      <trans-unit id="native.gap.resource-mime" resname="native.gap.resource-mime" xml:space="preserve">
+        <source>unsupported resource MIME type</source>
+      </trans-unit>
+      <trans-unit id="native.gap.resource-size-limit" resname="native.gap.resource-size-limit" xml:space="preserve">
+        <source>resource size limit reached</source>
+      </trans-unit>
+      <trans-unit id="native.gap.svg-invalid" resname="native.gap.svg-invalid" xml:space="preserve">
+        <source>invalid SVG</source>
+      </trans-unit>
+      <trans-unit id="native.gap.svg-content-omitted" resname="native.gap.svg-content-omitted" xml:space="preserve">
+        <source>active or external SVG content removed</source>
+      </trans-unit>
+      <trans-unit id="native.gap.css-import-unsupported" resname="native.gap.css-import-unsupported" xml:space="preserve">
+        <source>CSS imports omitted</source>
+      </trans-unit>
+      <trans-unit id="native.gap.css-resource-function-unsupported" resname="native.gap.css-resource-function-unsupported" xml:space="preserve">
+        <source>unsupported CSS resource function omitted</source>
+      </trans-unit>
+      <trans-unit id="native.gap.srcset-unsupported" resname="native.gap.srcset-unsupported" xml:space="preserve">
+        <source>unsupported responsive image candidate omitted</source>
+      </trans-unit>
+      <trans-unit id="native.gap.active-or-foreign-elements-omitted" resname="native.gap.active-or-foreign-elements-omitted" xml:space="preserve">
+        <source>active or foreign elements omitted</source>
+      </trans-unit>
+      <trans-unit id="native.hidden" resname="native.hidden" xml:space="preserve">
+        <source>Hidden</source>
+      </trans-unit>
+      <trans-unit id="native.title" resname="native.title" xml:space="preserve">
+        <source>TYPO3 content</source>
+      </trans-unit>
+      <trans-unit id="native.back" resname="native.back" xml:space="preserve">
+        <source>Fluid components</source>
+      </trans-unit>
+      <trans-unit id="native.intro" resname="native.intro" xml:space="preserve">
+        <source>Inspect existing content through this installation’s frontend. Page, language, permissions, processors and plugins remain part of the render context.</source>
+      </trans-unit>
+      <trans-unit id="native.type" resname="native.type" xml:space="preserve">
+        <source>Content type</source>
+      </trans-unit>
+      <trans-unit id="native.record" resname="native.record" xml:space="preserve">
+        <source>Record</source>
+      </trans-unit>
+      <trans-unit id="native.inspect" resname="native.inspect" xml:space="preserve">
+        <source>Render in page context</source>
+      </trans-unit>
+      <trans-unit id="native.open" resname="native.open" xml:space="preserve">
+        <source>Open complete frontend page</source>
+      </trans-unit>
+      <trans-unit id="native.loading" resname="native.loading" xml:space="preserve">
+        <source>Rendering the real frontend…</source>
+      </trans-unit>
+      <trans-unit id="native.noRenderer" resname="native.noRenderer" xml:space="preserve">
+        <source>No matching tt_content renderer is configured for this record. Registration or an example record is not render proof.</source>
+      </trans-unit>
+      <trans-unit id="native.emptyOutput" resname="native.emptyOutput" xml:space="preserve">
+        <source>The renderer returned empty output for this record. This is not proof of a usable component.</source>
+      </trans-unit>
+      <trans-unit id="native.empty" resname="native.empty" xml:space="preserve">
+        <source>No accessible example records exist for this type. Create a suitable record in TYPO3 to inspect it.</source>
+      </trans-unit>
+      <trans-unit id="native.ready" resname="native.ready" xml:space="preserve">
+        <source>Choose a content type and record.</source>
+      </trans-unit>
+      <trans-unit id="native.failed" resname="native.failed" xml:space="preserve">
+        <source>The frontend inspection failed. Check access and the page configuration, then try again.</source>
+      </trans-unit>
+      <trans-unit id="native.observed" resname="native.observed" xml:space="preserve">
+        <source>Observed {count} occurrence(s) in the native frontend.</source>
+      </trans-unit>
+      <trans-unit id="native.unobserved" resname="native.unobserved" xml:space="preserve">
+        <source>The frontend returned a page, but this record was not observed. Visibility, column selection or a different renderer may prevent observation.</source>
+      </trans-unit>
+      <trans-unit id="native.source" resname="native.source" xml:space="preserve">
+        <source>Content object output</source>
+      </trans-unit>
+      <trans-unit id="native.sourceHelp" resname="native.sourceHelp" xml:space="preserve">
+        <source>Captured before final page processing. Uncached plugins and page transformations are represented by the complete frontend page; this fragment is not an independent export.</source>
+      </trans-unit>
+      <trans-unit id="native.renderer" resname="native.renderer" xml:space="preserve">
+        <source>Frontend renderer</source>
+      </trans-unit>
+      <trans-unit id="native.notRegistered" resname="native.notRegistered" xml:space="preserve">
+        <source>Not registered in TCA</source>
+      </trans-unit>
+      <trans-unit id="native.summary" resname="native.summary" xml:space="preserve">
+        <source>{types} content types · {records} accessible records</source>
+      </trans-unit>
+      <trans-unit id="native.records" resname="native.records" xml:space="preserve">
+        <source>{count} records</source>
+      </trans-unit>
+      <trans-unit id="native.boundary" resname="native.boundary" xml:space="preserve">
+        <source>Read only · live workspace · requires TYPO3</source>
+      </trans-unit>
+      <trans-unit id="dashboard.exportAccepted" resname="dashboard.exportAccepted" xml:space="preserve">
+        <source>The configured endpoint exported {component}.</source>
+      </trans-unit>
+      <trans-unit id="dashboard.exportUnavailable" resname="dashboard.exportUnavailable" xml:space="preserve">
+        <source>Component export is unavailable in this runtime.</source>
+      </trans-unit>
+      <trans-unit id="dashboard.exportScope" resname="dashboard.exportScope" xml:space="preserve">
+        <source>Export selected component</source>
+      </trans-unit>
+      <trans-unit id="dashboard.scope" resname="dashboard.scope" xml:space="preserve">
+        <source>Validation scope</source>
+      </trans-unit>
+      <trans-unit id="dashboard.scopeHelp" resname="dashboard.scopeHelp" xml:space="preserve">
+        <source>Choose a configured library for validation. Export sends only the selected component and its current context to the configured endpoint.</source>
+      </trans-unit>
+      <trans-unit id="dashboard.validateExportLibrary" resname="dashboard.validateExportLibrary" xml:space="preserve">
+        <source>Validate a library or export the selected component</source>
+      </trans-unit>
+      <trans-unit id="dashboard.exportFailed" resname="dashboard.exportFailed" xml:space="preserve">
+        <source>The selected component could not be exported: {message}</source>
+      </trans-unit>
+      <trans-unit id="selection.system" resname="selection.system" xml:space="preserve">
+        <source>System</source>
+      </trans-unit>
+      <trans-unit id="adapter.defaultDescription" resname="adapter.defaultDescription" xml:space="preserve">
+        <source>Configured TYPO3 Fractal adapter.</source>
+      </trans-unit>
+      <trans-unit id="adapter.unavailable" resname="adapter.unavailable" xml:space="preserve">
+        <source>Unavailable</source>
+      </trans-unit>
+      <trans-unit id="adapter.compatible" resname="adapter.compatible" xml:space="preserve">
+        <source>Compatible</source>
+      </trans-unit>
+      <trans-unit id="adapter.selected" resname="adapter.selected" xml:space="preserve">
+        <source>Selected</source>
+      </trans-unit>
+      <trans-unit id="adapter.technicalId" resname="adapter.technicalId" xml:space="preserve">
+        <source>Technical ID</source>
+      </trans-unit>
+      <trans-unit id="adapter.compatibility" resname="adapter.compatibility" xml:space="preserve">
+        <source>Compatibility</source>
+      </trans-unit>
+      <trans-unit id="adapter.trust" resname="adapter.trust" xml:space="preserve">
+        <source>Trust</source>
+      </trans-unit>
+      <trans-unit id="adapter.requiredOptions" resname="adapter.requiredOptions" xml:space="preserve">
+        <source>Required options</source>
+      </trans-unit>
+      <trans-unit id="adapter.capabilities" resname="adapter.capabilities" xml:space="preserve">
+        <source>Capabilities</source>
+      </trans-unit>
+      <trans-unit id="adapter.api" resname="adapter.api" xml:space="preserve">
+        <source>API</source>
+      </trans-unit>
+      <trans-unit id="adapter.package" resname="adapter.package" xml:space="preserve">
+        <source>Package</source>
+      </trans-unit>
+      <trans-unit id="adapter.compatibilityValue" resname="adapter.compatibilityValue" xml:space="preserve">
+        <source>PHP {php}; TYPO3 {typo3}</source>
+      </trans-unit>
+      <trans-unit id="adapter.none" resname="adapter.none" xml:space="preserve">
+        <source>None</source>
+      </trans-unit>
+      <trans-unit id="adapter.noneDeclared" resname="adapter.noneDeclared" xml:space="preserve">
+        <source>None declared</source>
+      </trans-unit>
+      <trans-unit id="review.inherited" resname="review.inherited" xml:space="preserve">
+        <source>Inherited · {source}</source>
+      </trans-unit>
+      <trans-unit id="review.adapters" resname="review.adapters" xml:space="preserve">
+        <source>Active and available adapters</source>
+      </trans-unit>
+      <trans-unit id="review.share" resname="review.share" xml:space="preserve">
+        <source>Share review</source>
+      </trans-unit>
+      <trans-unit id="review.requestLocal" resname="review.requestLocal" xml:space="preserve">
+        <source>Selections are request-local and never change TYPO3 configuration or records.</source>
+      </trans-unit>
+      <trans-unit id="review.shareableContext" resname="review.shareableContext" xml:space="preserve">
+        <source>Shareable review context</source>
+      </trans-unit>
+      <trans-unit id="review.advancedContext" resname="review.advancedContext" xml:space="preserve">
+        <source>Advanced context</source>
+      </trans-unit>
+      <trans-unit id="review.currentContext" resname="review.currentContext" xml:space="preserve">
+        <source>Current context</source>
+      </trans-unit>
+      <trans-unit id="review.context" resname="review.context" xml:space="preserve">
+        <source>Context</source>
+      </trans-unit>
+      <trans-unit id="preview.viewportClamped" resname="preview.viewportClamped" xml:space="preserve">
+        <source>Viewport limited to the available {width} × {height}.</source>
+      </trans-unit>
+      <trans-unit id="navigation.molecules" resname="navigation.molecules" xml:space="preserve">
+        <source>Molecules</source>
+      </trans-unit>
+      <trans-unit id="action.accessibility" resname="action.accessibility" xml:space="preserve">
+        <source>Accessibility</source>
+      </trans-unit>
+      <trans-unit id="action.editorGuide" resname="action.editorGuide" xml:space="preserve">
+        <source>Editor guide</source>
+      </trans-unit>
+      <trans-unit id="review.accessibility.category.screenReader" resname="review.accessibility.category.screenReader" xml:space="preserve">
+        <source>Screen reader</source>
+      </trans-unit>
+      <trans-unit id="review.accessibility.category.semantics" resname="review.accessibility.category.semantics" xml:space="preserve">
+        <source>Semantics</source>
+      </trans-unit>
+      <trans-unit id="review.accessibility.category.zoom" resname="review.accessibility.category.zoom" xml:space="preserve">
+        <source>Zoom</source>
+      </trans-unit>
+      <trans-unit id="review.accessibility.category.motion" resname="review.accessibility.category.motion" xml:space="preserve">
+        <source>Motion</source>
+      </trans-unit>
+      <trans-unit id="review.accessibility.category.contrast" resname="review.accessibility.category.contrast" xml:space="preserve">
+        <source>Contrast</source>
+      </trans-unit>
+      <trans-unit id="review.accessibility.category.focus" resname="review.accessibility.category.focus" xml:space="preserve">
+        <source>Focus</source>
+      </trans-unit>
+      <trans-unit id="review.accessibility.category.keyboard" resname="review.accessibility.category.keyboard" xml:space="preserve">
+        <source>Keyboard</source>
+      </trans-unit>
+      <trans-unit id="review.accessibility.timestamp" resname="review.accessibility.timestamp" xml:space="preserve">
+        <source>Timestamp</source>
+      </trans-unit>
+      <trans-unit id="review.accessibility.exactTuple" resname="review.accessibility.exactTuple" xml:space="preserve">
+        <source>Exact tuple</source>
+      </trans-unit>
+      <trans-unit id="review.accessibility.browser" resname="review.accessibility.browser" xml:space="preserve">
+        <source>Browser</source>
+      </trans-unit>
+      <trans-unit id="review.accessibility.tool" resname="review.accessibility.tool" xml:space="preserve">
+        <source>Tool</source>
+      </trans-unit>
+      <trans-unit id="review.accessibility.technicalId" resname="review.accessibility.technicalId" xml:space="preserve">
+        <source>Technical ID</source>
+      </trans-unit>
+      <trans-unit id="review.accessibility.evidenceTitle" resname="review.accessibility.evidenceTitle" xml:space="preserve">
+        <source>{category} review</source>
+      </trans-unit>
+      <trans-unit id="review.accessibility.empty.category" resname="review.accessibility.empty.category" xml:space="preserve">
+        <source>No recorded evidence in this category.</source>
+      </trans-unit>
+      <trans-unit id="review.accessibility.empty.filter" resname="review.accessibility.empty.filter" xml:space="preserve">
+        <source>No recorded evidence matches this filter.</source>
+      </trans-unit>
+      <trans-unit id="review.accessibility.empty.guidance" resname="review.accessibility.empty.guidance" xml:space="preserve">
+        <source>Run the accessibility validation workflow and import its recorded results before using this view as evidence.</source>
+      </trans-unit>
+      <trans-unit id="review.accessibility.empty.title" resname="review.accessibility.empty.title" xml:space="preserve">
+        <source>No recorded evidence for this installation</source>
+      </trans-unit>
+      <trans-unit id="review.accessibility.filter.manuallyConfirmed" resname="review.accessibility.filter.manuallyConfirmed" xml:space="preserve">
+        <source>Manually confirmed</source>
+      </trans-unit>
+      <trans-unit id="review.accessibility.filter.automatedOnly" resname="review.accessibility.filter.automatedOnly" xml:space="preserve">
+        <source>Automated only</source>
+      </trans-unit>
+      <trans-unit id="review.accessibility.filter.unreviewed" resname="review.accessibility.filter.unreviewed" xml:space="preserve">
+        <source>Unreviewed</source>
+      </trans-unit>
+      <trans-unit id="review.accessibility.filter.failed" resname="review.accessibility.filter.failed" xml:space="preserve">
+        <source>Failed</source>
+      </trans-unit>
+      <trans-unit id="review.accessibility.filter.all" resname="review.accessibility.filter.all" xml:space="preserve">
+        <source>All evidence</source>
+      </trans-unit>
+      <trans-unit id="review.accessibility.filters" resname="review.accessibility.filters" xml:space="preserve">
+        <source>Evidence filters</source>
+      </trans-unit>
+      <trans-unit id="review.accessibility.limitationBody" resname="review.accessibility.limitationBody" xml:space="preserve">
+        <source>Automated checks cannot establish complete accessibility. Manual observations remain visibly separate and tied to the exact component/scenario/profile/browser tuple. No aggregate score is calculated.</source>
+      </trans-unit>
+      <trans-unit id="review.accessibility.limitationTitle" resname="review.accessibility.limitationTitle" xml:space="preserve">
+        <source>Evidence, not certification.</source>
+      </trans-unit>
+      <trans-unit id="review.accessibility.title" resname="review.accessibility.title" xml:space="preserve">
+        <source>Accessibility review</source>
+      </trans-unit>
+      <trans-unit id="review.editor.unapprovedPreviewData" resname="review.editor.unapprovedPreviewData" xml:space="preserve">
+        <source>This reference does not render project or production records. Preview authoring remains in the developer view.</source>
+      </trans-unit>
+      <trans-unit id="review.editor.noGuidance" resname="review.editor.noGuidance" xml:space="preserve">
+        <source>No optional editorial guidance has been supplied for this component.</source>
+      </trans-unit>
+      <trans-unit id="review.editor.approvedPreviewData" resname="review.editor.approvedPreviewData" xml:space="preserve">
+        <source>This component declares explicitly approved synthetic preview data.</source>
+      </trans-unit>
+      <trans-unit id="review.editor.previewBoundary" resname="review.editor.previewBoundary" xml:space="preserve">
+        <source>Preview data boundary</source>
+      </trans-unit>
+      <trans-unit id="review.editor.accessibility" resname="review.editor.accessibility" xml:space="preserve">
+        <source>Accessibility</source>
+      </trans-unit>
+      <trans-unit id="review.editor.images" resname="review.editor.images" xml:space="preserve">
+        <source>Images</source>
+      </trans-unit>
+      <trans-unit id="review.editor.contentLength" resname="review.editor.contentLength" xml:space="preserve">
+        <source>Content length</source>
+      </trans-unit>
+      <trans-unit id="review.editor.noAdditionalGuidance" resname="review.editor.noAdditionalGuidance" xml:space="preserve">
+        <source>No additional content, image, or accessibility guidance is available.</source>
+      </trans-unit>
+      <trans-unit id="review.editor.problematic" resname="review.editor.problematic" xml:space="preserve">
+        <source>Problematic examples</source>
+      </trans-unit>
+      <trans-unit id="review.editor.recommended" resname="review.editor.recommended" xml:space="preserve">
+        <source>Recommended examples</source>
+      </trans-unit>
+      <trans-unit id="review.editor.noVariants" resname="review.editor.noVariants" xml:space="preserve">
+        <source>No variants declared.</source>
+      </trans-unit>
+      <trans-unit id="review.editor.defaultVariant" resname="review.editor.defaultVariant" xml:space="preserve">
+        <source>Default</source>
+      </trans-unit>
+      <trans-unit id="review.editor.variants" resname="review.editor.variants" xml:space="preserve">
+        <source>Supported content variants</source>
+      </trans-unit>
+      <trans-unit id="review.editor.contentElement" resname="review.editor.contentElement" xml:space="preserve">
+        <source>TYPO3 content element: {label}</source>
+      </trans-unit>
+      <trans-unit id="review.editor.kicker" resname="review.editor.kicker" xml:space="preserve">
+        <source>Editor guidance · read only</source>
+      </trans-unit>
+      <trans-unit id="review.editor.empty" resname="review.editor.empty" xml:space="preserve">
+        <source>No components are available.</source>
+      </trans-unit>
+      <trans-unit id="review.editor.boundary" resname="review.editor.boundary" xml:space="preserve">
+        <source>Read-only reference. It cannot edit scenarios, templates, TYPO3 records, or configuration.</source>
+      </trans-unit>
+      <trans-unit id="review.editor.components" resname="review.editor.components" xml:space="preserve">
+        <source>Components</source>
+      </trans-unit>
+      <trans-unit id="review.editor.title" resname="review.editor.title" xml:space="preserve">
+        <source>Editor component guide</source>
+      </trans-unit>
+      <trans-unit id="review.common.developerView" resname="review.common.developerView" xml:space="preserve">
+        <source>Developer view</source>
+      </trans-unit>
+      <trans-unit id="selection.noSite" resname="selection.noSite" xml:space="preserve">
+        <source>Installation defaults (no Site selected)</source>
+      </trans-unit>
+      <trans-unit id="selection.default" resname="selection.default" xml:space="preserve">
+        <source>Default</source>
+      </trans-unit>
+      <trans-unit id="selection.site" resname="selection.site" xml:space="preserve">
+        <source>Site</source>
+      </trans-unit>
+      <trans-unit id="selection.library" resname="selection.library" xml:space="preserve">
+        <source>Library</source>
+      </trans-unit>
+      <trans-unit id="selection.language" resname="selection.language" xml:space="preserve">
+        <source>Language</source>
+      </trans-unit>
+      <trans-unit id="selection.theme" resname="selection.theme" xml:space="preserve">
+        <source>Theme</source>
+      </trans-unit>
+      <trans-unit id="selection.adapterProfile" resname="selection.adapterProfile" xml:space="preserve">
+        <source>Adapter profile</source>
+      </trans-unit>
+      <trans-unit id="selection.noAdapterProfile" resname="selection.noAdapterProfile" xml:space="preserve">
+        <source>No adapter profile</source>
+      </trans-unit>
+      <trans-unit id="theme.system" resname="theme.system" xml:space="preserve">
+        <source>System</source>
+      </trans-unit>
+      <trans-unit id="adapter.unavailableDescription" resname="adapter.unavailableDescription" xml:space="preserve">
+        <source>This registered adapter is unavailable in the current request context.</source>
+      </trans-unit>
+      <trans-unit id="page.title" resname="page.title" xml:space="preserve">
+        <source>TYPO3 Fractal Preview</source>
+      </trans-unit>
+      <trans-unit id="theme.color" resname="theme.color" xml:space="preserve">
+        <source>Color theme</source>
+      </trans-unit>
+      <trans-unit id="theme.light" resname="theme.light" xml:space="preserve">
+        <source>Light</source>
+      </trans-unit>
+      <trans-unit id="theme.dark" resname="theme.dark" xml:space="preserve">
+        <source>Dark</source>
+      </trans-unit>
+      <trans-unit id="theme.switchLight" resname="theme.switchLight" xml:space="preserve">
+        <source>Switch to light mode</source>
+      </trans-unit>
+      <trans-unit id="theme.switchDark" resname="theme.switchDark" xml:space="preserve">
+        <source>Switch to dark mode</source>
+      </trans-unit>
+      <trans-unit id="renderer.label" resname="renderer.label" xml:space="preserve">
+        <source>Renderer</source>
+      </trans-unit>
+      <trans-unit id="renderer.summary" resname="renderer.summary" xml:space="preserve">
+        <source>Renderer backend: {backend}; {limitations}</source>
+      </trans-unit>
+      <trans-unit id="renderer.active" resname="renderer.active" xml:space="preserve">
+        <source>Active renderer backend</source>
+      </trans-unit>
+      <trans-unit id="renderer.unsupported" resname="renderer.unsupported" xml:space="preserve">
+        <source>Unsupported in this backend</source>
+      </trans-unit>
+      <trans-unit id="renderer.oneLimitation" resname="renderer.oneLimitation" xml:space="preserve">
+        <source>1 limitation</source>
+      </trans-unit>
+      <trans-unit id="renderer.manyLimitations" resname="renderer.manyLimitations" xml:space="preserve">
+        <source>{count} limitations</source>
+      </trans-unit>
+      <trans-unit id="renderer.noLimitations" resname="renderer.noLimitations" xml:space="preserve">
+        <source>All declared capabilities are supported.</source>
+      </trans-unit>
+      <trans-unit id="capability.customNamespaces" resname="capability.customNamespaces" xml:space="preserve">
+        <source>Custom Fluid namespaces</source>
+      </trans-unit>
+      <trans-unit id="capability.typo3RequestContext" resname="capability.typo3RequestContext" xml:space="preserve">
+        <source>TYPO3 request context</source>
+      </trans-unit>
+      <trans-unit id="capability.typo3ViewHelpers" resname="capability.typo3ViewHelpers" xml:space="preserve">
+        <source>TYPO3 ViewHelpers</source>
+      </trans-unit>
+      <trans-unit id="capability.templatePartialLayoutPaths" resname="capability.templatePartialLayoutPaths" xml:space="preserve">
+        <source>Template, partial, and layout paths</source>
+      </trans-unit>
+      <trans-unit id="capability.assetCollection" resname="capability.assetCollection" xml:space="preserve">
+        <source>Asset collection</source>
+      </trans-unit>
+      <trans-unit id="capability.interactiveScripts" resname="capability.interactiveScripts" xml:space="preserve">
+        <source>Interactive scripts</source>
+      </trans-unit>
+      <trans-unit id="capability.staticExport" resname="capability.staticExport" xml:space="preserve">
+        <source>Deprecated static export capability</source>
+      </trans-unit>
+      <trans-unit id="capability.canRenderForExport" resname="capability.canRenderForExport" xml:space="preserve">
+        <source>Can render export content</source>
+      </trans-unit>
+      <trans-unit id="capability.exportIsSelfContained" resname="capability.exportIsSelfContained" xml:space="preserve">
+        <source>Can produce independent snapshots</source>
+      </trans-unit>
+      <trans-unit id="capability.supportsExportEndpoint" resname="capability.supportsExportEndpoint" xml:space="preserve">
+        <source>Export endpoint</source>
+      </trans-unit>
+      <trans-unit id="export.requiresTypo3" resname="export.requiresTypo3" xml:space="preserve">
+        <source>Exported markup needs a compatible TYPO3 runtime to render.</source>
+      </trans-unit>
+      <trans-unit id="export.requiresResources" resname="export.requiresResources" xml:space="preserve">
+        <source>This snapshot includes external or unresolved resource references.</source>
+      </trans-unit>
+      <trans-unit id="security.label" resname="security.label" xml:space="preserve">
+        <source>Security</source>
+      </trans-unit>
+      <trans-unit id="security.summary" resname="security.summary" xml:space="preserve">
+        <source>Preview security mode: {mode}</source>
+      </trans-unit>
+      <trans-unit id="security.active" resname="security.active" xml:space="preserve">
+        <source>Active preview security mode</source>
+      </trans-unit>
+      <trans-unit id="security.mode.static" resname="security.mode.static" xml:space="preserve">
+        <source>Static</source>
+      </trans-unit>
+      <trans-unit id="security.mode.interactive" resname="security.mode.interactive" xml:space="preserve">
+        <source>Interactive development</source>
+      </trans-unit>
+      <trans-unit id="security.description.static" resname="security.description.static" xml:space="preserve">
+        <source>Component scripts and the message bridge are disabled.</source>
+      </trans-unit>
+      <trans-unit id="security.description.interactive" resname="security.description.interactive" xml:space="preserve">
+        <source>Only declared component scripts run in an opaque development sandbox.</source>
+      </trans-unit>
+      <trans-unit id="security.blocked" resname="security.blocked" xml:space="preserve">
+        <source>Blocked by this policy</source>
+      </trans-unit>
+      <trans-unit id="security.blocked.topNavigation" resname="security.blocked.topNavigation" xml:space="preserve">
+        <source>Top navigation</source>
+      </trans-unit>
+      <trans-unit id="security.blocked.popups" resname="security.blocked.popups" xml:space="preserve">
+        <source>Popups</source>
+      </trans-unit>
+      <trans-unit id="security.blocked.downloads" resname="security.blocked.downloads" xml:space="preserve">
+        <source>Downloads</source>
+      </trans-unit>
+      <trans-unit id="security.blocked.forms" resname="security.blocked.forms" xml:space="preserve">
+        <source>Form submission</source>
+      </trans-unit>
+      <trans-unit id="security.blocked.storage" resname="security.blocked.storage" xml:space="preserve">
+        <source>Origin storage</source>
+      </trans-unit>
+      <trans-unit id="security.blocked.parentDom" resname="security.blocked.parentDom" xml:space="preserve">
+        <source>Parent DOM access</source>
+      </trans-unit>
+      <trans-unit id="security.blocked.undeclaredNetwork" resname="security.blocked.undeclaredNetwork" xml:space="preserve">
+        <source>Undeclared network access</source>
+      </trans-unit>
+      <trans-unit id="action.documentation" resname="action.documentation" xml:space="preserve">
+        <source>Documentation</source>
+      </trans-unit>
+      <trans-unit id="action.render" resname="action.render" xml:space="preserve">
+        <source>Render</source>
+      </trans-unit>
+      <trans-unit id="action.export" resname="action.export" xml:space="preserve">
+        <source>Export</source>
+      </trans-unit>
+      <trans-unit id="action.cancel" resname="action.cancel" xml:space="preserve">
+        <source>Cancel</source>
+      </trans-unit>
+      <trans-unit id="action.apply" resname="action.apply" xml:space="preserve">
+        <source>Apply</source>
+      </trans-unit>
+      <trans-unit id="action.fit" resname="action.fit" xml:space="preserve">
+        <source>Fit</source>
+      </trans-unit>
+      <trans-unit id="action.new" resname="action.new" xml:space="preserve">
+        <source>New</source>
+      </trans-unit>
+      <trans-unit id="action.rename" resname="action.rename" xml:space="preserve">
+        <source>Rename</source>
+      </trans-unit>
+      <trans-unit id="action.reset" resname="action.reset" xml:space="preserve">
+        <source>Reset</source>
+      </trans-unit>
+      <trans-unit id="action.save" resname="action.save" xml:space="preserve">
+        <source>Save</source>
+      </trans-unit>
+      <trans-unit id="action.create" resname="action.create" xml:space="preserve">
+        <source>Create</source>
+      </trans-unit>
+      <trans-unit id="action.remove" resname="action.remove" xml:space="preserve">
+        <source>Remove</source>
+      </trans-unit>
+      <trans-unit id="action.moveUp" resname="action.moveUp" xml:space="preserve">
+        <source>Move up</source>
+      </trans-unit>
+      <trans-unit id="action.moveDown" resname="action.moveDown" xml:space="preserve">
+        <source>Move down</source>
+      </trans-unit>
+      <trans-unit id="action.indent" resname="action.indent" xml:space="preserve">
+        <source>Indent</source>
+      </trans-unit>
+      <trans-unit id="action.outdent" resname="action.outdent" xml:space="preserve">
+        <source>Outdent</source>
+      </trans-unit>
+      <trans-unit id="action.addText" resname="action.addText" xml:space="preserve">
+        <source>Add text</source>
+      </trans-unit>
+      <trans-unit id="action.addComponent" resname="action.addComponent" xml:space="preserve">
+        <source>Add component</source>
+      </trans-unit>
+      <trans-unit id="action.useServer" resname="action.useServer" xml:space="preserve">
+        <source>Use server version</source>
+      </trans-unit>
+      <trans-unit id="action.keepLocal" resname="action.keepLocal" xml:space="preserve">
+        <source>Keep local and retry</source>
+      </trans-unit>
+      <trans-unit id="navigation.components" resname="navigation.components" xml:space="preserve">
+        <source>Components</source>
+      </trans-unit>
+      <trans-unit id="navigation.atoms" resname="navigation.atoms" xml:space="preserve">
+        <source>Atoms</source>
+      </trans-unit>
+      <trans-unit id="navigation.organisms" resname="navigation.organisms" xml:space="preserve">
+        <source>Organisms</source>
+      </trans-unit>
+      <trans-unit id="navigation.pages" resname="navigation.pages" xml:space="preserve">
+        <source>Pages</source>
+      </trans-unit>
+      <trans-unit id="search.label" resname="search.label" xml:space="preserve">
+        <source>Search components and variants</source>
+      </trans-unit>
+      <trans-unit id="search.placeholder" resname="search.placeholder" xml:space="preserve">
+        <source>Search components</source>
+      </trans-unit>
+      <trans-unit id="preview.label" resname="preview.label" xml:space="preserve">
+        <source>Preview</source>
+      </trans-unit>
+      <trans-unit id="preview.viewport" resname="preview.viewport" xml:space="preserve">
+        <source>Preview viewport</source>
+      </trans-unit>
+      <trans-unit id="preview.width" resname="preview.width" xml:space="preserve">
+        <source>Width</source>
+      </trans-unit>
+      <trans-unit id="preview.height" resname="preview.height" xml:space="preserve">
+        <source>Height</source>
+      </trans-unit>
+      <trans-unit id="preview.frameTitle" resname="preview.frameTitle" xml:space="preserve">
+        <source>Component preview</source>
+      </trans-unit>
+      <trans-unit id="preview.resizeWidth" resname="preview.resizeWidth" xml:space="preserve">
+        <source>Resize preview width</source>
+      </trans-unit>
+      <trans-unit id="preview.resizeWidthHelp" resname="preview.resizeWidthHelp" xml:space="preserve">
+        <source>Drag horizontally or use the left and right arrow keys to resize the component preview.</source>
+      </trans-unit>
+      <trans-unit id="preview.resizeOutput" resname="preview.resizeOutput" xml:space="preserve">
+        <source>Resize preview and inspector</source>
+      </trans-unit>
+      <trans-unit id="preview.resizeOutputHelp" resname="preview.resizeOutputHelp" xml:space="preserve">
+        <source>Drag vertically or use the up and down arrow keys to resize the preview.</source>
+      </trans-unit>
+      <trans-unit id="output.label" resname="output.label" xml:space="preserve">
+        <source>Component information and source</source>
+      </trans-unit>
+      <trans-unit id="output.tabs" resname="output.tabs" xml:space="preserve">
+        <source>Component information</source>
+      </trans-unit>
+      <trans-unit id="output.html" resname="output.html" xml:space="preserve">
+        <source>HTML</source>
+      </trans-unit>
+      <trans-unit id="output.styles" resname="output.styles" xml:space="preserve">
+        <source>Styles</source>
+      </trans-unit>
+      <trans-unit id="output.variables" resname="output.variables" xml:space="preserve">
+        <source>CSS variables</source>
+      </trans-unit>
+      <trans-unit id="inspector.label" resname="inspector.label" xml:space="preserve">
+        <source>Inspector</source>
+      </trans-unit>
+      <trans-unit id="inspector.context" resname="inspector.context" xml:space="preserve">
+        <source>Context</source>
+      </trans-unit>
+      <trans-unit id="inspector.scenarios" resname="inspector.scenarios" xml:space="preserve">
+        <source>Scenarios</source>
+      </trans-unit>
+      <trans-unit id="inspector.authoring" resname="inspector.authoring" xml:space="preserve">
+        <source>Scenario authoring</source>
+      </trans-unit>
+      <trans-unit id="control.scenarioArguments" resname="control.scenarioArguments" xml:space="preserve">
+        <source>Scenario arguments</source>
+      </trans-unit>
+      <trans-unit id="control.providerAvailable" resname="control.providerAvailable" xml:space="preserve">
+        <source>Provider {provider} is active.</source>
+      </trans-unit>
+      <trans-unit id="control.providerUnavailable" resname="control.providerUnavailable" xml:space="preserve">
+        <source>Provider {provider} is unavailable; the safe fallback is active.</source>
+      </trans-unit>
+      <trans-unit id="control.unsupported" resname="control.unsupported" xml:space="preserve">
+        <source>Control type {type} is not supported by this workbench.</source>
+      </trans-unit>
+      <trans-unit id="control.instanceValueUnavailable" resname="control.instanceValueUnavailable" xml:space="preserve">
+        <source>This invocation did not provide an editable value.</source>
+      </trans-unit>
+      <trans-unit id="control.invalidValue" resname="control.invalidValue" xml:space="preserve">
+        <source>Enter a valid value for this control.</source>
+      </trans-unit>
+      <trans-unit id="control.invalidInteger" resname="control.invalidInteger" xml:space="preserve">
+        <source>Enter a whole number within the supported range.</source>
+      </trans-unit>
+      <trans-unit id="control.invalidNumber" resname="control.invalidNumber" xml:space="preserve">
+        <source>Enter a finite number.</source>
+      </trans-unit>
+      <trans-unit id="control.invalidJson" resname="control.invalidJson" xml:space="preserve">
+        <source>Enter valid JSON.</source>
+      </trans-unit>
+      <trans-unit id="control.invalidCollection" resname="control.invalidCollection" xml:space="preserve">
+        <source>Enter a JSON object or list.</source>
+      </trans-unit>
+      <trans-unit id="control.invalidList" resname="control.invalidList" xml:space="preserve">
+        <source>Enter a JSON list.</source>
+      </trans-unit>
+      <trans-unit id="control.invalidObject" resname="control.invalidObject" xml:space="preserve">
+        <source>Enter a JSON object.</source>
+      </trans-unit>
+      <trans-unit id="scenario.loadingCapability" resname="scenario.loadingCapability" xml:space="preserve">
+        <source>Loading scenario capability…</source>
+      </trans-unit>
+      <trans-unit id="scenario.clean" resname="scenario.clean" xml:space="preserve">
+        <source>Clean</source>
+      </trans-unit>
+      <trans-unit id="scenario.unsaved" resname="scenario.unsaved" xml:space="preserve">
+        <source>Unsaved</source>
+      </trans-unit>
+      <trans-unit id="scenario.label" resname="scenario.label" xml:space="preserve">
+        <source>Scenario</source>
+      </trans-unit>
+      <trans-unit id="scenario.createHeading" resname="scenario.createHeading" xml:space="preserve">
+        <source>Create scenario</source>
+      </trans-unit>
+      <trans-unit id="scenario.technicalId" resname="scenario.technicalId" xml:space="preserve">
+        <source>Technical ID</source>
+      </trans-unit>
+      <trans-unit id="scenario.visibleLabel" resname="scenario.visibleLabel" xml:space="preserve">
+        <source>Label</source>
+      </trans-unit>
+      <trans-unit id="scenario.renameHeading" resname="scenario.renameHeading" xml:space="preserve">
+        <source>Rename selected scenario</source>
+      </trans-unit>
+      <trans-unit id="scenario.idUnchanged" resname="scenario.idUnchanged" xml:space="preserve">
+        <source>The technical ID remains unchanged.</source>
+      </trans-unit>
+      <trans-unit id="scenario.newLabel" resname="scenario.newLabel" xml:space="preserve">
+        <source>New label</source>
+      </trans-unit>
+      <trans-unit id="scenario.needsAttention" resname="scenario.needsAttention" xml:space="preserve">
+        <source>Scenario needs attention</source>
+      </trans-unit>
+      <trans-unit id="scenario.conflictHeading" resname="scenario.conflictHeading" xml:space="preserve">
+        <source>A newer scenario version exists</source>
+      </trans-unit>
+      <trans-unit id="scenario.conflictHelp" resname="scenario.conflictHelp" xml:space="preserve">
+        <source>Your local edits are still available. Choose which version to continue with.</source>
+      </trans-unit>
+      <trans-unit id="scenario.outlineHeading" resname="scenario.outlineHeading" xml:space="preserve">
+        <source>Structured outline</source>
+      </trans-unit>
+      <trans-unit id="scenario.outlineHelp" resname="scenario.outlineHelp" xml:space="preserve">
+        <source>Use the buttons in each row to move, nest, or remove nodes.</source>
+      </trans-unit>
+      <trans-unit id="scenario.outlineLabel" resname="scenario.outlineLabel" xml:space="preserve">
+        <source>Scenario slots and nodes</source>
+      </trans-unit>
+      <trans-unit id="scenario.readOnly" resname="scenario.readOnly" xml:space="preserve">
+        <source>Read-only mode: scenarios can be selected and previewed, but creating, renaming, and saving are disabled.</source>
+      </trans-unit>
+      <trans-unit id="scenario.none" resname="scenario.none" xml:space="preserve">
+        <source>No scenarios</source>
+      </trans-unit>
+      <trans-unit id="scenario.invalid" resname="scenario.invalid" xml:space="preserve">
+        <source>The scenario document is invalid.</source>
+      </trans-unit>
+      <trans-unit id="scenario.required" resname="scenario.required" xml:space="preserve">
+        <source>required</source>
+      </trans-unit>
+      <trans-unit id="scenario.text" resname="scenario.text" xml:space="preserve">
+        <source>Text</source>
+      </trans-unit>
+      <trans-unit id="scenario.textContent" resname="scenario.textContent" xml:space="preserve">
+        <source>Text node content</source>
+      </trans-unit>
+      <trans-unit id="scenario.slot" resname="scenario.slot" xml:space="preserve">
+        <source>Slot: {slot}</source>
+      </trans-unit>
+      <trans-unit id="scenario.policyText" resname="scenario.policyText" xml:space="preserve">
+        <source>text</source>
+      </trans-unit>
+      <trans-unit id="scenario.policyComponents" resname="scenario.policyComponents" xml:space="preserve">
+        <source>components</source>
+      </trans-unit>
+      <trans-unit id="scenario.policyNone" resname="scenario.policyNone" xml:space="preserve">
+        <source>no insertion</source>
+      </trans-unit>
+      <trans-unit id="scenario.emptySlot" resname="scenario.emptySlot" xml:space="preserve">
+        <source>Empty slot</source>
+      </trans-unit>
+      <trans-unit id="scenario.componentToInsert" resname="scenario.componentToInsert" xml:space="preserve">
+        <source>Component to insert</source>
+      </trans-unit>
+      <trans-unit id="scenario.selectOrCreate" resname="scenario.selectOrCreate" xml:space="preserve">
+        <source>Select or create a scenario.</source>
+      </trans-unit>
+      <trans-unit id="scenario.loading" resname="scenario.loading" xml:space="preserve">
+        <source>Loading scenarios…</source>
+      </trans-unit>
+      <trans-unit id="scenario.noSlots" resname="scenario.noSlots" xml:space="preserve">
+        <source>This component declares no slots. Its root arguments remain available in Context.</source>
+      </trans-unit>
+      <trans-unit id="scenario.writesEnabled" resname="scenario.writesEnabled" xml:space="preserve">
+        <source>Writes enabled for this component.</source>
+      </trans-unit>
+      <trans-unit id="scenario.previewReadOnly" resname="scenario.previewReadOnly" xml:space="preserve">
+        <source>Previewing repository scenarios in read-only mode.</source>
+      </trans-unit>
+      <trans-unit id="scenario.requestFailed" resname="scenario.requestFailed" xml:space="preserve">
+        <source>Scenario request failed.</source>
+      </trans-unit>
+      <trans-unit id="scenario.editorReady" resname="scenario.editorReady" xml:space="preserve">
+        <source>Scenario editor ready.</source>
+      </trans-unit>
+      <trans-unit id="scenario.readOnlyReady" resname="scenario.readOnlyReady" xml:space="preserve">
+        <source>Read-only scenario preview ready.</source>
+      </trans-unit>
+      <trans-unit id="scenario.loadFailed" resname="scenario.loadFailed" xml:space="preserve">
+        <source>Scenario data could not be loaded.</source>
+      </trans-unit>
+      <trans-unit id="scenario.saving" resname="scenario.saving" xml:space="preserve">
+        <source>Saving</source>
+      </trans-unit>
+      <trans-unit id="scenario.conflict" resname="scenario.conflict" xml:space="preserve">
+        <source>Conflict</source>
+      </trans-unit>
+      <trans-unit id="scenario.conflictAnnouncement" resname="scenario.conflictAnnouncement" xml:space="preserve">
+        <source>Save conflict. Local edits remain available.</source>
+      </trans-unit>
+      <trans-unit id="scenario.saveFailed" resname="scenario.saveFailed" xml:space="preserve">
+        <source>Scenario save failed.</source>
+      </trans-unit>
+      <trans-unit id="scenario.invalidStatus" resname="scenario.invalidStatus" xml:space="preserve">
+        <source>Invalid scenario</source>
+      </trans-unit>
+      <trans-unit id="scenario.saved" resname="scenario.saved" xml:space="preserve">
+        <source>Saved</source>
+      </trans-unit>
+      <trans-unit id="scenario.savedAnnouncement" resname="scenario.savedAnnouncement" xml:space="preserve">
+        <source>Scenario saved and normalized.</source>
+      </trans-unit>
+      <trans-unit id="scenario.saveFailedStatus" resname="scenario.saveFailedStatus" xml:space="preserve">
+        <source>Save failed</source>
+      </trans-unit>
+      <trans-unit id="scenario.invalidTechnicalId" resname="scenario.invalidTechnicalId" xml:space="preserve">
+        <source>Technical IDs use lowercase words separated by hyphens.</source>
+      </trans-unit>
+      <trans-unit id="scenario.duplicateTechnicalId" resname="scenario.duplicateTechnicalId" xml:space="preserve">
+        <source>That technical ID already exists.</source>
+      </trans-unit>
+      <trans-unit id="scenario.invalidLabel" resname="scenario.invalidLabel" xml:space="preserve">
+        <source>Labels must contain 1 to 120 characters.</source>
+      </trans-unit>
+      <trans-unit id="scenario.created" resname="scenario.created" xml:space="preserve">
+        <source>Scenario created. Save to persist it.</source>
+      </trans-unit>
+      <trans-unit id="scenario.renamed" resname="scenario.renamed" xml:space="preserve">
+        <source>Scenario renamed. Technical ID {id} is unchanged.</source>
+      </trans-unit>
+      <trans-unit id="scenario.selected" resname="scenario.selected" xml:space="preserve">
+        <source>Selected {label}.</source>
+      </trans-unit>
+      <trans-unit id="scenario.noneSelected" resname="scenario.noneSelected" xml:space="preserve">
+        <source>No scenario selected.</source>
+      </trans-unit>
+      <trans-unit id="scenario.reset" resname="scenario.reset" xml:space="preserve">
+        <source>Unsaved scenario changes reset.</source>
+      </trans-unit>
+      <trans-unit id="scenario.serverLoaded" resname="scenario.serverLoaded" xml:space="preserve">
+        <source>Server version loaded</source>
+      </trans-unit>
+      <trans-unit id="scenario.serverLoadedAnnouncement" resname="scenario.serverLoadedAnnouncement" xml:space="preserve">
+        <source>Server version loaded. Local conflicting edits were discarded.</source>
+      </trans-unit>
+      <trans-unit id="scenario.discard" resname="scenario.discard" xml:space="preserve">
+        <source>Discard unsaved scenario changes?</source>
+      </trans-unit>
+      <trans-unit id="scenario.nodeRemoved" resname="scenario.nodeRemoved" xml:space="preserve">
+        <source>Node removed.</source>
+      </trans-unit>
+      <trans-unit id="scenario.nodeMovedUp" resname="scenario.nodeMovedUp" xml:space="preserve">
+        <source>Node moved up.</source>
+      </trans-unit>
+      <trans-unit id="scenario.nodeMovedDown" resname="scenario.nodeMovedDown" xml:space="preserve">
+        <source>Node moved down.</source>
+      </trans-unit>
+      <trans-unit id="scenario.nodeIndented" resname="scenario.nodeIndented" xml:space="preserve">
+        <source>Node indented into {component}.</source>
+      </trans-unit>
+      <trans-unit id="scenario.nodeOutdented" resname="scenario.nodeOutdented" xml:space="preserve">
+        <source>Node outdented.</source>
+      </trans-unit>
+      <trans-unit id="scenario.textInserted" resname="scenario.textInserted" xml:space="preserve">
+        <source>Text node inserted.</source>
+      </trans-unit>
+      <trans-unit id="scenario.componentInserted" resname="scenario.componentInserted" xml:space="preserve">
+        <source>Component node inserted.</source>
+      </trans-unit>
+      <trans-unit id="scenario.obsoleteOption" resname="scenario.obsoleteOption" xml:space="preserve">
+        <source>{component} · {status}</source>
+      </trans-unit>
+      <trans-unit id="scenario.obsoleteInsertion" resname="scenario.obsoleteInsertion" xml:space="preserve">
+        <source>{component} is {status}. Insert it anyway?</source>
+      </trans-unit>
+      <trans-unit id="scenario.obsoleteInsertionReplacement" resname="scenario.obsoleteInsertionReplacement" xml:space="preserve">
+        <source>{component} is {status}; use {replacement} when possible. Insert it anyway?</source>
+      </trans-unit>
+      <trans-unit id="status.ready" resname="status.ready" xml:space="preserve">
+        <source>Ready</source>
+      </trans-unit>
+      <trans-unit id="status.rendering" resname="status.rendering" xml:space="preserve">
+        <source>Rendering</source>
+      </trans-unit>
+      <trans-unit id="status.rendered" resname="status.rendered" xml:space="preserve">
+        <source>Rendered</source>
+      </trans-unit>
+      <trans-unit id="status.error" resname="status.error" xml:space="preserve">
+        <source>Error</source>
+      </trans-unit>
+      <trans-unit id="status.exporting" resname="status.exporting" xml:space="preserve">
+        <source>Exporting</source>
+      </trans-unit>
+      <trans-unit id="status.exported" resname="status.exported" xml:space="preserve">
+        <source>Exported</source>
+      </trans-unit>
+      <trans-unit id="status.instanceUpdated" resname="status.instanceUpdated" xml:space="preserve">
+        <source>Instance updated</source>
+      </trans-unit>
+      <trans-unit id="status.noScopedTarget" resname="status.noScopedTarget" xml:space="preserve">
+        <source>No scoped target</source>
+      </trans-unit>
+      <trans-unit id="component.one" resname="component.one" xml:space="preserve">
+        <source>1 component</source>
+      </trans-unit>
+      <trans-unit id="component.many" resname="component.many" xml:space="preserve">
+        <source>{count} components</source>
+      </trans-unit>
+      <trans-unit id="component.none" resname="component.none" xml:space="preserve">
+        <source>No components discovered.</source>
+      </trans-unit>
+      <trans-unit id="component.noMatch" resname="component.noMatch" xml:space="preserve">
+        <source>No components match “{query}”.</source>
+      </trans-unit>
+      <trans-unit id="component.oneMatch" resname="component.oneMatch" xml:space="preserve">
+        <source>1 matching component</source>
+      </trans-unit>
+      <trans-unit id="component.manyMatches" resname="component.manyMatches" xml:space="preserve">
+        <source>{count} matching components</source>
+      </trans-unit>
+      <trans-unit id="component.oneResult" resname="component.oneResult" xml:space="preserve">
+        <source>1 result</source>
+      </trans-unit>
+      <trans-unit id="component.manyVariants" resname="component.manyVariants" xml:space="preserve">
+        <source>{count} variants</source>
+      </trans-unit>
+      <trans-unit id="component.select" resname="component.select" xml:space="preserve">
+        <source>Select a component.</source>
+      </trans-unit>
+      <trans-unit id="component.defaultVariant" resname="component.defaultVariant" xml:space="preserve">
+        <source>Default</source>
+      </trans-unit>
+      <trans-unit id="component.main" resname="component.main" xml:space="preserve">
+        <source>Main</source>
+      </trans-unit>
+      <trans-unit id="component.included" resname="component.included" xml:space="preserve">
+        <source>Included</source>
+      </trans-unit>
+      <trans-unit id="component.includedCount" resname="component.includedCount" xml:space="preserve">
+        <source>Included {current}/{total}</source>
+      </trans-unit>
+      <trans-unit id="component.primaryRole" resname="component.primaryRole" xml:space="preserve">
+        <source>Primary · {instance}</source>
+      </trans-unit>
+      <trans-unit id="component.includedRole" resname="component.includedRole" xml:space="preserve">
+        <source>Included · {instance}</source>
+      </trans-unit>
+      <trans-unit id="component.noControls" resname="component.noControls" xml:space="preserve">
+        <source>No context controls.</source>
+      </trans-unit>
+      <trans-unit id="documentation.none" resname="documentation.none" xml:space="preserve">
+        <source>No documentation is available for this component.</source>
+      </trans-unit>
+      <trans-unit id="documentation.variant" resname="documentation.variant" xml:space="preserve">
+        <source>Variant</source>
+      </trans-unit>
+      <trans-unit id="documentation.base" resname="documentation.base" xml:space="preserve">
+        <source>Base component</source>
+      </trans-unit>
+      <trans-unit id="documentation.component" resname="documentation.component" xml:space="preserve">
+        <source>Component</source>
+      </trans-unit>
+      <trans-unit id="documentation.composed" resname="documentation.composed" xml:space="preserve">
+        <source>Composed component</source>
+      </trans-unit>
+      <trans-unit id="documentation.variantDescription" resname="documentation.variantDescription" xml:space="preserve">
+        <source>This is the {variant} presentation of {component}. It shares the base content model and documentation shown below.</source>
+      </trans-unit>
+      <trans-unit id="styles.none" resname="styles.none" xml:space="preserve">
+        <source>No component styles were rendered.</source>
+      </trans-unit>
+      <trans-unit id="variables.renderFirst" resname="variables.renderFirst" xml:space="preserve">
+        <source>Render a component to inspect its CSS variables.</source>
+      </trans-unit>
+      <trans-unit id="variables.none" resname="variables.none" xml:space="preserve">
+        <source>This component does not expose any --t3f CSS variables.</source>
+      </trans-unit>
+      <trans-unit id="variables.name" resname="variables.name" xml:space="preserve">
+        <source>Variable</source>
+      </trans-unit>
+      <trans-unit id="variables.computedValue" resname="variables.computedValue" xml:space="preserve">
+        <source>Computed value</source>
+      </trans-unit>
+      <trans-unit id="variables.notSet" resname="variables.notSet" xml:space="preserve">
+        <source>Not set</source>
+      </trans-unit>
+      <trans-unit id="preview.invalidResponse" resname="preview.invalidResponse" xml:space="preserve">
+        <source>The preview endpoint returned an invalid response.</source>
+      </trans-unit>
+      <trans-unit id="preview.requestFailed" resname="preview.requestFailed" xml:space="preserve">
+        <source>Preview request failed.</source>
+      </trans-unit>
+      <trans-unit id="preview.missingHtml" resname="preview.missingHtml" xml:space="preserve">
+        <source>The preview response did not include rendered HTML.</source>
+      </trans-unit>
+      <trans-unit id="export.requestFailed" resname="export.requestFailed" xml:space="preserve">
+        <source>Export request failed.</source>
+      </trans-unit>
+      <trans-unit id="export.target" resname="export.target" xml:space="preserve">
+        <source>Exported to {target}</source>
+      </trans-unit>
+      <trans-unit id="export.artifact" resname="export.artifact" xml:space="preserve">
+        <source>Created export artifact {id}</source>
+      </trans-unit>
+      <trans-unit id="export.html" resname="export.html" xml:space="preserve">
+        <source>HTML: {path}</source>
+      </trans-unit>
+      <trans-unit id="export.preview" resname="export.preview" xml:space="preserve">
+        <source>Preview: {path}</source>
+      </trans-unit>
+      <trans-unit id="export.template" resname="export.template" xml:space="preserve">
+        <source>Template: {path}</source>
+      </trans-unit>
+      <trans-unit id="layout.fullWidth" resname="layout.fullWidth" xml:space="preserve">
+        <source>Full width</source>
+      </trans-unit>
+      <trans-unit id="module.title" resname="module.title" xml:space="preserve">
+        <source>TYPO3 Fractal</source>
+      </trans-unit>
+      <trans-unit id="module.description" resname="module.description" xml:space="preserve">
+        <source>Preview Fluid components through TYPO3 Fractal.</source>
+      </trans-unit>
+      <trans-unit id="module.shortDescription" resname="module.shortDescription" xml:space="preserve">
+        <source>Fluid component preview</source>
+      </trans-unit>
+      <trans-unit id="documentation.unavailable" resname="documentation.unavailable" xml:space="preserve">
+        <source>Documentation unavailable</source>
+      </trans-unit>
+      <trans-unit id="documentation.adminOnly" resname="documentation.adminOnly" xml:space="preserve">
+        <source>Extension README documentation is available only to TYPO3 backend administrators.</source>
+      </trans-unit>
+      <trans-unit id="dashboard.button" resname="dashboard.button" xml:space="preserve">
+        <source>Status</source>
+      </trans-unit>
+      <trans-unit id="dashboard.filters" resname="dashboard.filters" xml:space="preserve">
+        <source>Workspace filters</source>
+      </trans-unit>
+      <trans-unit id="dashboard.library" resname="dashboard.library" xml:space="preserve">
+        <source>Library</source>
+      </trans-unit>
+      <trans-unit id="dashboard.allLibraries" resname="dashboard.allLibraries" xml:space="preserve">
+        <source>All libraries</source>
+      </trans-unit>
+      <trans-unit id="dashboard.category" resname="dashboard.category" xml:space="preserve">
+        <source>Category</source>
+      </trans-unit>
+      <trans-unit id="dashboard.allCategories" resname="dashboard.allCategories" xml:space="preserve">
+        <source>All categories</source>
+      </trans-unit>
+      <trans-unit id="dashboard.anyLifecycle" resname="dashboard.anyLifecycle" xml:space="preserve">
+        <source>Any lifecycle status</source>
+      </trans-unit>
+      <trans-unit id="dashboard.tag" resname="dashboard.tag" xml:space="preserve">
+        <source>Tag</source>
+      </trans-unit>
+      <trans-unit id="dashboard.anyTag" resname="dashboard.anyTag" xml:space="preserve">
+        <source>Any tag</source>
+      </trans-unit>
+      <trans-unit id="dashboard.runtimeKicker" resname="dashboard.runtimeKicker" xml:space="preserve">
+        <source>Runtime and workspace</source>
+      </trans-unit>
+      <trans-unit id="dashboard.heading" resname="dashboard.heading" xml:space="preserve">
+        <source>What is working in this setup?</source>
+      </trans-unit>
+      <trans-unit id="dashboard.intro" resname="dashboard.intro" xml:space="preserve">
+        <source>Inspect public compatibility, component health, configured libraries, adapters, and the latest local results.</source>
+      </trans-unit>
+      <trans-unit id="common.close" resname="common.close" xml:space="preserve">
+        <source>Close</source>
+      </trans-unit>
+      <trans-unit id="dashboard.health" resname="dashboard.health" xml:space="preserve">
+        <source>Component health</source>
+      </trans-unit>
+      <trans-unit id="dashboard.environment" resname="dashboard.environment" xml:space="preserve">
+        <source>Environment</source>
+      </trans-unit>
+      <trans-unit id="dashboard.runtimeCompatibility" resname="dashboard.runtimeCompatibility" xml:space="preserve">
+        <source>Runtime compatibility</source>
+      </trans-unit>
+      <trans-unit id="dashboard.collections" resname="dashboard.collections" xml:space="preserve">
+        <source>Collections</source>
+      </trans-unit>
+      <trans-unit id="dashboard.librariesNamespaces" resname="dashboard.librariesNamespaces" xml:space="preserve">
+        <source>Libraries and namespaces</source>
+      </trans-unit>
+      <trans-unit id="dashboard.featureContract" resname="dashboard.featureContract" xml:space="preserve">
+        <source>Feature contract</source>
+      </trans-unit>
+      <trans-unit id="dashboard.capabilities" resname="dashboard.capabilities" xml:space="preserve">
+        <source>Capabilities</source>
+      </trans-unit>
+      <trans-unit id="dashboard.integrationPlan" resname="dashboard.integrationPlan" xml:space="preserve">
+        <source>Integration plan</source>
+      </trans-unit>
+      <trans-unit id="dashboard.adaptersProvenance" resname="dashboard.adaptersProvenance" xml:space="preserve">
+        <source>Adapters and provenance</source>
+      </trans-unit>
+      <trans-unit id="dashboard.previewDelivery" resname="dashboard.previewDelivery" xml:space="preserve">
+        <source>Preview delivery</source>
+      </trans-unit>
+      <trans-unit id="dashboard.assetsViewHelpers" resname="dashboard.assetsViewHelpers" xml:space="preserve">
+        <source>Assets and ViewHelpers</source>
+      </trans-unit>
+      <trans-unit id="dashboard.resolvedAssets" resname="dashboard.resolvedAssets" xml:space="preserve">
+        <source>Resolved assets</source>
+      </trans-unit>
+      <trans-unit id="dashboard.viewHelperNamespaces" resname="dashboard.viewHelperNamespaces" xml:space="preserve">
+        <source>ViewHelper namespaces</source>
+      </trans-unit>
+      <trans-unit id="dashboard.composition" resname="dashboard.composition" xml:space="preserve">
+        <source>Composition</source>
+      </trans-unit>
+      <trans-unit id="dashboard.dependenciesCollisions" resname="dashboard.dependenciesCollisions" xml:space="preserve">
+        <source>Dependencies and collisions</source>
+      </trans-unit>
+      <trans-unit id="dashboard.scopedOperations" resname="dashboard.scopedOperations" xml:space="preserve">
+        <source>Scoped operations</source>
+      </trans-unit>
+      <trans-unit id="dashboard.validateScope" resname="dashboard.validateScope" xml:space="preserve">
+        <source>Validate scope</source>
+      </trans-unit>
+      <trans-unit id="dashboard.redactedJson" resname="dashboard.redactedJson" xml:space="preserve">
+        <source>Redacted JSON for CI and support</source>
+      </trans-unit>
+      <trans-unit id="dashboard.redactedJsonHelp" resname="dashboard.redactedJsonHelp" xml:space="preserve">
+        <source>The same schema-v1 data shown above. Private paths, credentials, factories, backend users, and request state are excluded.</source>
+      </trans-unit>
+      <trans-unit id="dashboard.totalComponents" resname="dashboard.totalComponents" xml:space="preserve">
+        <source>Total components</source>
+      </trans-unit>
+      <trans-unit id="dashboard.valid" resname="dashboard.valid" xml:space="preserve">
+        <source>Valid</source>
+      </trans-unit>
+      <trans-unit id="dashboard.degraded" resname="dashboard.degraded" xml:space="preserve">
+        <source>Degraded</source>
+      </trans-unit>
+      <trans-unit id="dashboard.invalid" resname="dashboard.invalid" xml:space="preserve">
+        <source>Invalid</source>
+      </trans-unit>
+      <trans-unit id="dashboard.renderer" resname="dashboard.renderer" xml:space="preserve">
+        <source>Renderer</source>
+      </trans-unit>
+      <trans-unit id="dashboard.securityMode" resname="dashboard.securityMode" xml:space="preserve">
+        <source>Security mode</source>
+      </trans-unit>
+      <trans-unit id="dashboard.interactiveMode" resname="dashboard.interactiveMode" xml:space="preserve">
+        <source>Interactive development mode</source>
+      </trans-unit>
+      <trans-unit id="dashboard.staticMode" resname="dashboard.staticMode" xml:space="preserve">
+        <source>Static default mode</source>
+      </trans-unit>
+      <trans-unit id="dashboard.oneLibrary" resname="dashboard.oneLibrary" xml:space="preserve">
+        <source>1 library</source>
+      </trans-unit>
+      <trans-unit id="dashboard.librariesSuffix" resname="dashboard.librariesSuffix" xml:space="preserve">
+        <source> libraries</source>
+      </trans-unit>
+      <trans-unit id="dashboard.versionPrefix" resname="dashboard.versionPrefix" xml:space="preserve">
+        <source>Version </source>
+      </trans-unit>
+      <trans-unit id="dashboard.validFragment" resname="dashboard.validFragment" xml:space="preserve">
+        <source> valid, </source>
+      </trans-unit>
+      <trans-unit id="dashboard.degradedFragment" resname="dashboard.degradedFragment" xml:space="preserve">
+        <source> degraded, </source>
+      </trans-unit>
+      <trans-unit id="dashboard.invalidFragment" resname="dashboard.invalidFragment" xml:space="preserve">
+        <source> invalid.</source>
+      </trans-unit>
+      <trans-unit id="dashboard.dependsOn" resname="dashboard.dependsOn" xml:space="preserve">
+        <source> depends on </source>
+      </trans-unit>
+      <trans-unit id="dashboard.lifecyclePrefix" resname="dashboard.lifecyclePrefix" xml:space="preserve">
+        <source>lifecycle </source>
+      </trans-unit>
+      <trans-unit id="dashboard.ownerPrefix" resname="dashboard.ownerPrefix" xml:space="preserve">
+        <source>owner </source>
+      </trans-unit>
+      <trans-unit id="dashboard.accessibilityPrefix" resname="dashboard.accessibilityPrefix" xml:space="preserve">
+        <source>accessibility </source>
+      </trans-unit>
+      <trans-unit id="dashboard.replacementPrefix" resname="dashboard.replacementPrefix" xml:space="preserve">
+        <source>replacement </source>
+      </trans-unit>
+      <trans-unit id="dashboard.themesPrefix" resname="dashboard.themesPrefix" xml:space="preserve">
+        <source>themes </source>
+      </trans-unit>
+      <trans-unit id="dashboard.viewportsPrefix" resname="dashboard.viewportsPrefix" xml:space="preserve">
+        <source>viewports </source>
+      </trans-unit>
+      <trans-unit id="dashboard.tagsPrefix" resname="dashboard.tagsPrefix" xml:space="preserve">
+        <source>tags </source>
+      </trans-unit>
+      <trans-unit id="dashboard.noValidComponents" resname="dashboard.noValidComponents" xml:space="preserve">
+        <source>No valid components are currently available.</source>
+      </trans-unit>
+      <trans-unit id="dashboard.available" resname="dashboard.available" xml:space="preserve">
+        <source>Available</source>
+      </trans-unit>
+      <trans-unit id="dashboard.unavailable" resname="dashboard.unavailable" xml:space="preserve">
+        <source>Unavailable</source>
+      </trans-unit>
+      <trans-unit id="dashboard.active" resname="dashboard.active" xml:space="preserve">
+        <source>Active</source>
+      </trans-unit>
+      <trans-unit id="dashboard.conventionMode" resname="dashboard.conventionMode" xml:space="preserve">
+        <source>Convention mode is active; no adapter package is selected.</source>
+      </trans-unit>
+      <trans-unit id="dashboard.configuration" resname="dashboard.configuration" xml:space="preserve">
+        <source>Configuration</source>
+      </trans-unit>
+      <trans-unit id="dashboard.noAdapterOverride" resname="dashboard.noAdapterOverride" xml:space="preserve">
+        <source>No adapter override is configured.</source>
+      </trans-unit>
+      <trans-unit id="dashboard.oneResolvedAsset" resname="dashboard.oneResolvedAsset" xml:space="preserve">
+        <source>1 resolved asset</source>
+      </trans-unit>
+      <trans-unit id="dashboard.resolvedAssetsSuffix" resname="dashboard.resolvedAssetsSuffix" xml:space="preserve">
+        <source> resolved assets</source>
+      </trans-unit>
+      <trans-unit id="dashboard.noAdapterAssets" resname="dashboard.noAdapterAssets" xml:space="preserve">
+        <source>No adapter-declared assets.</source>
+      </trans-unit>
+      <trans-unit id="dashboard.noAmbiguousIds" resname="dashboard.noAmbiguousIds" xml:space="preserve">
+        <source>No ambiguous local IDs</source>
+      </trans-unit>
+      <trans-unit id="dashboard.qualified" resname="dashboard.qualified" xml:space="preserve">
+        <source>Qualified</source>
+      </trans-unit>
+      <trans-unit id="dashboard.unambiguousHelp" resname="dashboard.unambiguousHelp" xml:space="preserve">
+        <source>Every visible component is unambiguous in its configured library scope.</source>
+      </trans-unit>
+      <trans-unit id="dashboard.noLifecycle" resname="dashboard.noLifecycle" xml:space="preserve">
+        <source>No lifecycle metadata</source>
+      </trans-unit>
+      <trans-unit id="dashboard.validationInvalidSuffix" resname="dashboard.validationInvalidSuffix" xml:space="preserve">
+        <source> invalid component(s) require correction in this scope.</source>
+      </trans-unit>
+      <trans-unit id="dashboard.validationDegradedSuffix" resname="dashboard.validationDegradedSuffix" xml:space="preserve">
+        <source> degraded component(s) remain usable with reduced fidelity.</source>
+      </trans-unit>
+      <trans-unit id="dashboard.validationPassedSuffix" resname="dashboard.validationPassedSuffix" xml:space="preserve">
+        <source> component(s) passed the recorded validation state.</source>
+      </trans-unit>
+      <trans-unit id="dashboard.exportNotHandled" resname="dashboard.exportNotHandled" xml:space="preserve">
+        <source>The scope is valid, but no trusted host export handler accepted the request.</source>
+      </trans-unit>
+      <trans-unit id="onboarding.button" resname="onboarding.button" xml:space="preserve">
+        <source>Get started</source>
+      </trans-unit>
+      <trans-unit id="onboarding.steps" resname="onboarding.steps" xml:space="preserve">
+        <source>Onboarding steps</source>
+      </trans-unit>
+      <trans-unit id="onboarding.kicker" resname="onboarding.kicker" xml:space="preserve">
+        <source>Project setup guide</source>
+      </trans-unit>
+      <trans-unit id="onboarding.heading" resname="onboarding.heading" xml:space="preserve">
+        <source>Render one deliberate sample</source>
+      </trans-unit>
+      <trans-unit id="onboarding.intro" resname="onboarding.intro" xml:space="preserve">
+        <source>Inspect what this workspace can see, preview every proposed byte, and request a local write only after explicit confirmation.</source>
+      </trans-unit>
+      <trans-unit id="onboarding.detect" resname="onboarding.detect" xml:space="preserve">
+        <source>Detect</source>
+      </trans-unit>
+      <trans-unit id="onboarding.preview" resname="onboarding.preview" xml:space="preserve">
+        <source>Preview</source>
+      </trans-unit>
+      <trans-unit id="onboarding.confirm" resname="onboarding.confirm" xml:space="preserve">
+        <source>Confirm</source>
+      </trans-unit>
+      <trans-unit id="onboarding.verify" resname="onboarding.verify" xml:space="preserve">
+        <source>Verify</source>
+      </trans-unit>
+      <trans-unit id="onboarding.step1" resname="onboarding.step1" xml:space="preserve">
+        <source>Step 1 · Detect</source>
+      </trans-unit>
+      <trans-unit id="onboarding.chooseLibrary" resname="onboarding.chooseLibrary" xml:space="preserve">
+        <source>Choose an existing component library</source>
+      </trans-unit>
+      <trans-unit id="onboarding.publicIdentity" resname="onboarding.publicIdentity" xml:space="preserve">
+        <source>Only public library identity and capabilities are shown. Project roots stay private.</source>
+      </trans-unit>
+      <trans-unit id="onboarding.componentLibrary" resname="onboarding.componentLibrary" xml:space="preserve">
+        <source>Component library</source>
+      </trans-unit>
+      <trans-unit id="onboarding.availableHere" resname="onboarding.availableHere" xml:space="preserve">
+        <source>Available here</source>
+      </trans-unit>
+      <trans-unit id="onboarding.unavailableHere" resname="onboarding.unavailableHere" xml:space="preserve">
+        <source>Not available here</source>
+      </trans-unit>
+      <trans-unit id="onboarding.step2" resname="onboarding.step2" xml:space="preserve">
+        <source>Step 2 · Preview</source>
+      </trans-unit>
+      <trans-unit id="onboarding.inspectFiles" resname="onboarding.inspectFiles" xml:space="preserve">
+        <source>Inspect the exact proposed files</source>
+      </trans-unit>
+      <trans-unit id="onboarding.generatedSample" resname="onboarding.generatedSample" xml:space="preserve">
+        <source>This minimal sample is generated by Fractal. No repository fixture catalogue is copied.</source>
+      </trans-unit>
+      <trans-unit id="onboarding.proposedFiles" resname="onboarding.proposedFiles" xml:space="preserve">
+        <source>Proposed files</source>
+      </trans-unit>
+      <trans-unit id="onboarding.step3" resname="onboarding.step3" xml:space="preserve">
+        <source>Step 3 · Confirm</source>
+      </trans-unit>
+      <trans-unit id="onboarding.authorizeHeading" resname="onboarding.authorizeHeading" xml:space="preserve">
+        <source>Understand the model, then authorize once</source>
+      </trans-unit>
+      <trans-unit id="onboarding.openDocumentation" resname="onboarding.openDocumentation" xml:space="preserve">
+        <source>Open component documentation in this workbench</source>
+      </trans-unit>
+      <trans-unit id="onboarding.documentationSuffix" resname="onboarding.documentationSuffix" xml:space="preserve">
+        <source> for the selected component's concrete contract.</source>
+      </trans-unit>
+      <trans-unit id="onboarding.consent" resname="onboarding.consent" xml:space="preserve">
+        <source>I inspected all proposed files and authorize this exact digest. Existing files must not be overwritten.</source>
+      </trans-unit>
+      <trans-unit id="onboarding.requestWrite" resname="onboarding.requestWrite" xml:space="preserve">
+        <source>Request local sample write</source>
+      </trans-unit>
+      <trans-unit id="onboarding.step4" resname="onboarding.step4" xml:space="preserve">
+        <source>Step 4 · Verify</source>
+      </trans-unit>
+      <trans-unit id="onboarding.verifyHeading" resname="onboarding.verifyHeading" xml:space="preserve">
+        <source>Confirm the selected renderer, then continue</source>
+      </trans-unit>
+      <trans-unit id="onboarding.nextSteps" resname="onboarding.nextSteps" xml:space="preserve">
+        <source>Project-specific next steps</source>
+      </trans-unit>
+      <trans-unit id="onboarding.previous" resname="onboarding.previous" xml:space="preserve">
+        <source>Previous</source>
+      </trans-unit>
+      <trans-unit id="onboarding.next" resname="onboarding.next" xml:space="preserve">
+        <source>Next</source>
+      </trans-unit>
+      <trans-unit id="onboarding.selectedLibrary" resname="onboarding.selectedLibrary" xml:space="preserve">
+        <source>Selected library</source>
+      </trans-unit>
+      <trans-unit id="onboarding.publicNamespace" resname="onboarding.publicNamespace" xml:space="preserve">
+        <source>Public namespace</source>
+      </trans-unit>
+      <trans-unit id="onboarding.componentsDetected" resname="onboarding.componentsDetected" xml:space="preserve">
+        <source>Components detected</source>
+      </trans-unit>
+      <trans-unit id="onboarding.selectedRenderer" resname="onboarding.selectedRenderer" xml:space="preserve">
+        <source>Selected renderer</source>
+      </trans-unit>
+      <trans-unit id="onboarding.noCapabilities" resname="onboarding.noCapabilities" xml:space="preserve">
+        <source>No capabilities reported.</source>
+      </trans-unit>
+      <trans-unit id="onboarding.noLimitations" resname="onboarding.noLimitations" xml:space="preserve">
+        <source>No known limitations.</source>
+      </trans-unit>
+      <trans-unit id="onboarding.verified" resname="onboarding.verified" xml:space="preserve">
+        <source>Verified</source>
+      </trans-unit>
+      <trans-unit id="onboarding.needsAttention" resname="onboarding.needsAttention" xml:space="preserve">
+        <source>Needs attention</source>
+      </trans-unit>
+      <trans-unit id="onboarding.awaitingWrite" resname="onboarding.awaitingWrite" xml:space="preserve">
+        <source>Awaiting local write</source>
+      </trans-unit>
+      <trans-unit id="onboarding.reloadPrefix" resname="onboarding.reloadPrefix" xml:space="preserve">
+        <source>Reload </source>
+      </trans-unit>
+      <trans-unit id="onboarding.reloadMiddle" resname="onboarding.reloadMiddle" xml:space="preserve">
+        <source> discovery and confirm the sample in </source>
+      </trans-unit>
+      <trans-unit id="onboarding.stepPrefix" resname="onboarding.stepPrefix" xml:space="preserve">
+        <source>Step </source>
+      </trans-unit>
+      <trans-unit id="onboarding.of" resname="onboarding.of" xml:space="preserve">
+        <source> of </source>
+      </trans-unit>
+      <trans-unit id="onboarding.writeAccepted" resname="onboarding.writeAccepted" xml:space="preserve">
+        <source>The trusted local host accepted this exact proposal. Reload discovery to verify it.</source>
+      </trans-unit>
+      <trans-unit id="onboarding.noWriter" resname="onboarding.noWriter" xml:space="preserve">
+        <source>No trusted local writer is connected. Nothing was written; connect a project integration that uses the confirmed proposal contract.</source>
+      </trans-unit>
+      <trans-unit id="docs.roles" resname="docs.roles" xml:space="preserve">
+        <source>Documentation by role</source>
+      </trans-unit>
+      <trans-unit id="docs.componentAuthor" resname="docs.componentAuthor" xml:space="preserve">
+        <source>Component author guide</source>
+      </trans-unit>
+      <trans-unit id="docs.reviewer" resname="docs.reviewer" xml:space="preserve">
+        <source>Reviewer guide</source>
+      </trans-unit>
+      <trans-unit id="docs.integrator" resname="docs.integrator" xml:space="preserve">
+        <source>Integrator status guide</source>
+      </trans-unit>
+      <trans-unit id="docs.setup" resname="docs.setup" xml:space="preserve">
+        <source>Setup guide</source>
+      </trans-unit>
+      <trans-unit id="configuration.label" resname="configuration.label" xml:space="preserve">
+        <source>Configuration</source>
+      </trans-unit>
+      <trans-unit id="configuration.effective" resname="configuration.effective" xml:space="preserve">
+        <source>Effective Fractal configuration</source>
+      </trans-unit>
+      <trans-unit id="configuration.site" resname="configuration.site" xml:space="preserve">
+        <source>Site</source>
+      </trans-unit>
+      <trans-unit id="configuration.fingerprint" resname="configuration.fingerprint" xml:space="preserve">
+        <source>Fingerprint</source>
+      </trans-unit>
+      <trans-unit id="configuration.value" resname="configuration.value" xml:space="preserve">
+        <source>Setting</source>
+      </trans-unit>
+      <trans-unit id="configuration.currentValue" resname="configuration.currentValue" xml:space="preserve">
+        <source>Value</source>
+      </trans-unit>
+      <trans-unit id="configuration.source" resname="configuration.source" xml:space="preserve">
+        <source>Source</source>
+      </trans-unit>
+      <trans-unit id="configuration.status" resname="configuration.status" xml:space="preserve">
+        <source>Status</source>
+      </trans-unit>
+      <trans-unit id="configuration.conflicts" resname="configuration.conflicts" xml:space="preserve">
+        <source>Conflicts</source>
+      </trans-unit>
+      <trans-unit id="configuration.none" resname="configuration.none" xml:space="preserve">
+        <source>None</source>
+      </trans-unit>
+      <trans-unit id="configuration.downloadSnapshot" resname="configuration.downloadSnapshot" xml:space="preserve">
+        <source>Download Standalone snapshot</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

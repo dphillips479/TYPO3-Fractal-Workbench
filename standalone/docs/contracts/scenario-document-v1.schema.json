@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://typo3-fractal.local/contracts/scenario-document-v1.schema.json",
+  "title": "TYPO3 Fractal scenario document v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "component", "scenarios"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "component": {"$ref": "#/$defs/componentIdentifier"},
+    "scenarios": {"type": "array", "maxItems": 100, "items": {"$ref": "#/$defs/scenario"}}
+  },
+  "$defs": {
+    "componentIdentifier": {"type": "string", "pattern": "^[a-z][A-Za-z0-9]*(?:\\.[a-z][A-Za-z0-9]*)*(?:--[a-z][A-Za-z0-9]*)?$"},
+    "slotName": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_-]*$"},
+    "arguments": {"type": "object", "propertyNames": {"pattern": "^[A-Za-z_][A-Za-z0-9_-]*$"}},
+    "slots": {
+      "type": "object",
+      "propertyNames": {"$ref": "#/$defs/slotName"},
+      "additionalProperties": {"type": "array", "items": {"$ref": "#/$defs/node"}}
+    },
+    "scenario": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "arguments", "slots"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+        "label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "arguments": {"$ref": "#/$defs/arguments"},
+        "slots": {"$ref": "#/$defs/slots"}
+      }
+    },
+    "textNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "text"],
+      "properties": {"type": {"const": "text"}, "text": {"type": "string"}}
+    },
+    "componentNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "component", "arguments", "slots"],
+      "properties": {
+        "type": {"const": "component"},
+        "component": {"$ref": "#/$defs/componentIdentifier"},
+        "arguments": {"$ref": "#/$defs/arguments"},
+        "slots": {"$ref": "#/$defs/slots"}
+      }
+    },
+    "node": {"oneOf": [{"$ref": "#/$defs/textNode"}, {"$ref": "#/$defs/componentNode"}]}
+  }
+}
+

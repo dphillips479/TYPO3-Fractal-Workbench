@@ -1,0 +1,26 @@
+<f:argument name="brand" type="string" optional="{true}" default="Fieldnote" description="Page brand" />
+<f:argument name="heading" type="string" optional="{true}" default="Shape the presentation without changing the content." description="Page heading" />
+<f:argument name="body" type="string" optional="{true}" default="A practical library for teams that want expressive layout choices, predictable editor fields, and accessible output." description="Hero copy" />
+<f:argument name="primaryLabel" type="string" optional="{true}" default="Review capabilities" description="Primary action label" />
+<f:argument name="primaryHref" type="string" optional="{true}" default="#capabilities" description="Primary action target" />
+<f:argument name="copyright" type="string" optional="{true}" default="© 2026 Fieldnote" description="Footer copyright" />
+<f:argument name="includeStyles" type="boolean" optional="{true}" default="{true}" description="Include shared design system styles" />
+
+<f:if condition="{includeStyles}"><fr:atom.designSystem /></f:if>
+
+<div class="t3f-page-shell">
+    <a class="t3f-skip-link" href="#main-content">Skip to main content</a>
+    <fr:organism.navigation brand="{brand}" currentPage="product" includeStyles="{false}" />
+    <main id="main-content">
+        <fr:organism.hero eyebrow="Component product" heading="{heading}" body="{body}" primaryLabel="{primaryLabel}" primaryHref="{primaryHref}" secondaryLabel="Ask a question" secondaryHref="/contact" includeStyles="{false}" />
+        <section class="t3f-page-section t3f-page-section--surface" id="capabilities">
+            <fr:organism.tabs id="product-tabs" heading="Understand each layer" introduction="Move from primitive decisions to reusable page structures without losing the context that makes each layer useful." includeStyles="{false}" />
+        </section>
+        <fr:organism.featureSection eyebrow="Editor experience" heading="Stable fields make variants safe to use." text="Teams can select a new composition without moving text, replacing links, or remapping media. The content contract stays constant." linkLabel="View the field matrix" linkHref="#matrix" includeStyles="{false}" />
+        <section class="t3f-page-section" id="matrix">
+            <fr:organism.table heading="Capability by system layer" introduction="The table makes ownership and reuse visible across the component hierarchy." includeStyles="{false}" />
+        </section>
+        <fr:organism.cards heading="Layouts with a distinct job" introduction="Grid, bento, list, scroll, and minimal collections use one set of card fields while changing rhythm and emphasis." includeStyles="{false}" />
+    </main>
+    <fr:organism.footer brand="{brand}" copyright="{copyright}" includeStyles="{false}" />
+</div>

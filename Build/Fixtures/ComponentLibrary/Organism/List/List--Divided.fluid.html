@@ -1,0 +1,43 @@
+<f:argument name="heading" type="string" optional="{true}" default="A dependable delivery path" description="Section heading" />
+<f:argument name="introduction" type="string" optional="{true}" default="Use structured lists for steps, checks, timelines, and compact topic groups." description="Section introduction" />
+<f:argument name="items" type="array" optional="{true}" description="JSON array with title and text values" />
+<f:argument name="ordered" type="boolean" optional="{true}" default="{false}" description="Express a meaningful sequence" />
+<f:argument name="layout" type="string" optional="{true}" default="normal" description="normal, narrow, or fullwidth content layout" />
+<f:argument name="includeStyles" type="boolean" optional="{true}" default="{true}" description="Include shared design system styles" />
+
+<f:if condition="{includeStyles}"><fr:atom.designSystem /></f:if>
+
+<section class="t3f-component t3f-list t3f-list--divided" data-layout="{layout}">
+    <div class="t3f-section-shell">
+        <header class="t3f-section-header">
+            <h2 class="t3f-heading t3f-heading--section" data-t3f-context="heading">{heading}</h2>
+            <p class="t3f-copy" data-t3f-context="introduction">{introduction}</p>
+        </header>
+        <f:if condition="{ordered}">
+            <f:then>
+                <ol class="t3f-list__items">
+                    <f:if condition="{items}">
+                        <f:then><f:for each="{items}" as="item" iteration="iterator"><li class="t3f-list__item"><span class="t3f-list__marker" aria-hidden="true">{iterator.cycle}</span><div><strong>{item.title}</strong><p>{item.text}</p></div></li></f:for></f:then>
+                        <f:else>
+                            <li class="t3f-list__item"><span class="t3f-list__marker" aria-hidden="true">1</span><div><strong>Define the tokens</strong><p>Set semantic decisions before styling components.</p></div></li>
+                            <li class="t3f-list__item"><span class="t3f-list__marker" aria-hidden="true">2</span><div><strong>Compose the atoms</strong><p>Build clear molecules and organisms from shared primitives.</p></div></li>
+                            <li class="t3f-list__item"><span class="t3f-list__marker" aria-hidden="true">3</span><div><strong>Verify real pages</strong><p>Test hierarchy, reflow, keyboard use, and rendered output.</p></div></li>
+                        </f:else>
+                    </f:if>
+                </ol>
+            </f:then>
+            <f:else>
+                <ul class="t3f-list__items">
+                    <f:if condition="{items}">
+                        <f:then><f:for each="{items}" as="item"><li class="t3f-list__item"><span class="t3f-list__marker" aria-hidden="true">✓</span><div><strong>{item.title}</strong><p>{item.text}</p></div></li></f:for></f:then>
+                        <f:else>
+                            <li class="t3f-list__item"><span class="t3f-list__marker" aria-hidden="true">✓</span><div><strong>Define the tokens</strong><p>Set semantic decisions before styling components.</p></div></li>
+                            <li class="t3f-list__item"><span class="t3f-list__marker" aria-hidden="true">✓</span><div><strong>Compose the atoms</strong><p>Build clear molecules and organisms from shared primitives.</p></div></li>
+                            <li class="t3f-list__item"><span class="t3f-list__marker" aria-hidden="true">✓</span><div><strong>Verify real pages</strong><p>Test hierarchy, reflow, keyboard use, and rendered output.</p></div></li>
+                        </f:else>
+                    </f:if>
+                </ul>
+            </f:else>
+        </f:if>
+    </div>
+</section>

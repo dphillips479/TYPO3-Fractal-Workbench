@@ -1,0 +1,9 @@
+{
+  "name": "dphillips/fractal-shared-authoring-workspace",
+  "description": "Standalone workspace for the unchanged shared-authoring site package.",
+  "type": "project",
+  "license": "MIT",
+  "repositories": [{"type": "path", "url": "../..", "options": {"versions": {"dphillips/typo3-fractal": "1.2.0"}}}],
+  "require": {"php": "^8.2", "dphillips/typo3-fractal": "^1.2"},
+  "config": {"sort-packages": true}
+}

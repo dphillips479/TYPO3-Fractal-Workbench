@@ -1,0 +1,32 @@
+<f:argument name="active" type="array" optional="{true}" default="{}" />
+<section class="sequence" aria-labelledby="seq-title">
+    <div class="row">
+        <h2 id="seq-title">Sequencer</h2>
+        <div class="tools">
+            <button id="undo" disabled="disabled">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 3 11l6 6M3 11h11a6 6 0 0 1 0 12" transform="translate(0 -2)"/></svg>
+                Zurück
+            </button>
+            <button id="clear">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15m-8 4v7m4-7v7"/></svg>
+                Leeren
+            </button>
+        </div>
+    </div>
+    <div class="pads" role="group" aria-label="Tonraster" aria-describedby="hint">
+        <span></span>
+        <f:for each="{0:1,1:2,2:3,3:4,4:5,5:6,6:7,7:8}" as="step">
+            <span class="step" aria-hidden="true">0{step}</span>
+        </f:for>
+        <f:for each="{0:'A4',1:'G4',2:'E4',3:'D4',4:'C4'}" as="note">
+            <span aria-hidden="true">{note}</span>
+            <f:for each="{0:1,1:2,2:3,3:4,4:5,5:6,6:7,7:8}" as="step">
+                <f:variable name="pressed" value="{active.{note}.{step}}" />
+                <button class="pad" aria-label="{note}, Schritt {step}" aria-pressed="{f:if(condition: pressed, then: 'true', else: 'false')}"
+                    data-step="{step}" data-note="{note}" tabindex="-1"></button>
+            </f:for>
+        </f:for>
+    </div>
+    <p id="hint">Mit Pfeiltasten bewegen, mit Leertaste Töne setzen oder entfernen.</p>
+    <a class="inspect" href="review/index.html#sequencer">Sequencer in Fractal ↗</a>
+</section>

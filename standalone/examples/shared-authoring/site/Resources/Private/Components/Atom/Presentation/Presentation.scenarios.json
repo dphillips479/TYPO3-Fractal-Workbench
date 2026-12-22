@@ -1,0 +1,1 @@
+{"schemaVersion":1,"component":"atom.presentation","scenarios":[{"id":"default","label":"Shared presentation","arguments":{"title":"Marco <script>alert(1)</script>","options":{"badge":"Ready <now>","items":[{"label":"First & second"},{"label":"Nested <value>"}]}},"slots":{}}]}

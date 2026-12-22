@@ -1,0 +1,24 @@
+<f:argument name="heading" type="string" optional="{true}" default="Continue exploring" description="Section heading" />
+<f:argument name="introduction" type="string" optional="{true}" default="A touch-friendly horizontal collection that keeps every item reachable without autoplay." description="Section introduction" />
+<f:argument name="items" type="array" optional="{true}" description="JSON array of card fields" />
+<f:argument name="label" type="string" optional="{true}" default="Related stories" description="Accessible carousel label" />
+<f:argument name="layout" type="string" optional="{true}" default="normal" description="normal, narrow, or fullwidth content layout" />
+<f:argument name="includeStyles" type="boolean" optional="{true}" default="{true}" description="Include shared design system styles" />
+
+<f:if condition="{includeStyles}"><fr:atom.designSystem /></f:if>
+
+<section class="t3f-component t3f-card-carousel t3f-card-carousel--featured" data-layout="{layout}" aria-label="{heading}">
+    <div class="t3f-section-shell">
+        <header class="t3f-section-header">
+            <h2 class="t3f-heading t3f-heading--section" data-t3f-context="heading">{heading}</h2>
+            <p class="t3f-copy" data-t3f-context="introduction">{introduction}</p>
+        </header>
+        <div class="t3f-card-carousel__viewport" role="region" aria-label="{label}" tabindex="0"><div class="t3f-card-carousel__track">
+            <f:if condition="{items}"><f:then><f:for each="{items}" as="item"><fr:molecule.card eyebrow="{item.eyebrow}" title="{item.title}" text="{item.text}" meta="{item.meta}" linkLabel="{item.linkLabel}" linkHref="{item.linkHref}" imageSrc="{item.imageSrc}" imageAlt="{item.imageAlt}" includeStyles="{false}" /></f:for></f:then><f:else>
+                <fr:molecule.card eyebrow="Featured" title="A flexible publishing foundation" text="See how shared templates, semantic tokens, and container-aware layouts work together across a complete page." meta="Case study" linkLabel="Read case study" linkHref="#case-study" includeStyles="{false}" />
+                <fr:molecule.card eyebrow="Guide" title="Model content first" text="Build resilient variants around stable editorial fields." meta="Workflow" linkLabel="Read guide" linkHref="#guide" includeStyles="{false}" />
+                <fr:molecule.card eyebrow="Reference" title="Choose layout by context" text="Use normal, narrow, or full width without changing content." meta="Layout" linkLabel="View reference" linkHref="#layout" includeStyles="{false}" />
+            </f:else></f:if>
+        </div></div>
+    </div>
+</section>

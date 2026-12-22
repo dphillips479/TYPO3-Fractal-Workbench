@@ -1,0 +1,30 @@
+<f:argument name="eyebrow" type="string" optional="{true}" default="A composable foundation" description="Short contextual label" />
+<f:argument name="heading" type="string" optional="{true}" default="Build pages from deliberate, reusable parts." description="Primary heading" />
+<f:argument name="body" type="string" optional="{true}" default="A mobile-first Fluid component system with accessible patterns, flexible content, and a single themeable token layer." description="Supporting copy" />
+<f:argument name="primaryLabel" type="string" optional="{true}" default="Explore components" description="Primary action label" />
+<f:argument name="primaryHref" type="string" optional="{true}" default="#components" description="Primary action target" />
+<f:argument name="secondaryLabel" type="string" optional="{true}" default="View principles" description="Secondary action label" />
+<f:argument name="secondaryHref" type="string" optional="{true}" default="#principles" description="Secondary action target" />
+<f:argument name="imageSrc" type="string" optional="{true}" default="" description="Optional image URL" />
+<f:argument name="imageAlt" type="string" optional="{true}" default="Abstract landscape representing a modular design system" description="Alternative text for the image" />
+<f:argument name="layout" type="string" optional="{true}" default="normal" description="normal, narrow, or fullwidth content layout" />
+<f:argument name="includeStyles" type="boolean" optional="{true}" default="{true}" description="Include shared design system styles" />
+
+<f:if condition="{includeStyles}"><fr:atom.designSystem /></f:if>
+
+<section class="t3f-component t3f-hero t3f-hero--spotlight" data-layout="{layout}">
+    <div class="t3f-hero__inner">
+        <div class="t3f-hero__content">
+            <p class="t3f-eyebrow" data-t3f-context="eyebrow">{eyebrow}</p>
+            <h1 class="t3f-heading" data-t3f-context="heading">{heading}</h1>
+            <p class="t3f-copy" data-t3f-context="body">{body}</p>
+            <div class="t3f-actions">
+                <fr:atom.button label="{primaryLabel}" href="{primaryHref}" includeStyles="{false}" />
+                <fr:atom.button label="{secondaryLabel}" href="{secondaryHref}" tone="secondary" icon="" includeStyles="{false}" />
+            </div>
+        </div>
+        <div class="t3f-hero__media" data-t3f-context="imageSrc imageAlt">
+            <fr:atom.media src="{imageSrc}" alt="{imageAlt}" aspect="landscape" loading="eager" includeStyles="{false}" />
+        </div>
+    </div>
+</section>

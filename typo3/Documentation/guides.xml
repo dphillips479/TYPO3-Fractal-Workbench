@@ -1,0 +1,19 @@
+<guides xmlns="https://www.phpdoc.org/guides"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="https://www.phpdoc.org/guides ../vendor/phpdocumentor/guides-cli/resources/schema/guides.xsd"
+        links-are-relative="true"
+        default-code-language="php"
+>
+    <extension class="\T3Docs\Typo3DocsTheme\DependencyInjection\Typo3DocsThemeExtension"
+               project-home="https://extensions.typo3.org/extension/typo3_fractal/"
+               project-repository="https://github.com/dphillips479/TYPO3-Fractal-Workbench"
+               project-issues="https://github.com/dphillips479/TYPO3-Fractal-Workbench/issues"
+               edit-on-github-branch="main"
+               edit-on-github-directory="typo3/Documentation/"
+               edit-on-github="dphillips479/TYPO3-Fractal-Workbench"
+               typo3-core-preferred="stable"
+               interlink-shortcode="dphillips/typo3-fractal-typo3"
+    />
+    <project title="TYPO3 Fractal" release="1.2.0" version="1.2"
+             copyright="since 2026 by Daniel Phillips"/>
+</guides>

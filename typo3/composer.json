@@ -1,0 +1,59 @@
+{
+  "name": "dphillips/typo3-fractal-typo3",
+  "description": "TYPO3 Fractal - TYPO3 backend workbench and read-only frontend preview integration for Fluid component libraries.",
+  "type": "typo3-cms-extension",
+  "license": "GPL-2.0-or-later",
+  "keywords": [
+    "typo3",
+    "fluid",
+    "scenarios",
+    "authoring"
+  ],
+  "require": {
+    "php": "^8.2",
+    "dphillips/typo3-fractal": "^1.2",
+    "typo3/cms-backend": "^13.4 || ^14.0",
+    "typo3/cms-core": "^13.4 || ^14.0",
+    "typo3/cms-fluid": "^13.4 || ^14.0",
+    "typo3/cms-frontend": "^13.4 || ^14.0"
+  },
+  "authors": [
+    {
+      "name": "Daniel Phillips",
+      "email": "contact@dphillips.org",
+      "role": "Maintainer"
+    }
+  ],
+  "homepage": "https://github.com/dphillips479/TYPO3-Fractal-Workbench",
+  "support": {
+    "issues": "https://github.com/dphillips479/TYPO3-Fractal-Workbench/issues",
+    "source": "https://github.com/dphillips479/TYPO3-Fractal-Workbench",
+    "docs": "https://github.com/dphillips479/TYPO3-Fractal-Workbench/tree/main/typo3/Documentation"
+  },
+  "autoload": {
+    "psr-4": {
+      "DPhillips\\Typo3Fractal\\": "Classes/"
+    }
+  },
+  "extra": {
+    "typo3/cms": {
+      "extension-key": "typo3_fractal",
+      "version": "1.2.0",
+      "Package": {
+        "providesPackages": {
+          "dphillips/typo3-fractal": "Resources/Private/Php/ComposerVendor"
+        }
+      }
+    }
+  },
+  "config": {
+    "sort-packages": true
+  },
+  "archive": {
+    "exclude": [
+      "/.gitattributes",
+      "/Build",
+      "/Tests"
+    ]
+  }
+}

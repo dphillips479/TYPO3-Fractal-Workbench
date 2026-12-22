@@ -1,0 +1,30 @@
+<f:argument name="eyebrow" type="string" optional="{true}" default="Made to adapt" description="Short contextual label" />
+<f:argument name="heading" type="string" optional="{true}" default="One content model, many useful arrangements." description="Section heading" />
+<f:argument name="text" type="string" optional="{true}" default="Editors keep a stable set of fields while the frontend can choose the composition that best serves each page." description="Supporting copy" />
+<f:argument name="linkLabel" type="string" optional="{true}" default="See the architecture" description="Action label" />
+<f:argument name="linkHref" type="string" optional="{true}" default="#architecture" description="Action target" />
+<f:argument name="imageSrc" type="string" optional="{true}" default="" description="Optional image URL" />
+<f:argument name="imageAlt" type="string" optional="{true}" default="Layered abstract landscape representing component composition" description="Alternative text for the image" />
+<f:argument name="items" type="array" optional="{true}" description="JSON array with text values" />
+<f:argument name="layout" type="string" optional="{true}" default="normal" description="normal, narrow, or fullwidth content layout" />
+<f:argument name="includeStyles" type="boolean" optional="{true}" default="{true}" description="Include shared design system styles" />
+
+<f:if condition="{includeStyles}"><fr:atom.designSystem /></f:if>
+
+<section class="t3f-component t3f-feature t3f-feature--centered" data-layout="{layout}">
+    <div class="t3f-section-shell t3f-feature__layout">
+        <div class="t3f-feature__content">
+            <p class="t3f-eyebrow" data-t3f-context="eyebrow">{eyebrow}</p>
+            <h2 class="t3f-heading t3f-heading--section" data-t3f-context="heading">{heading}</h2>
+            <p class="t3f-copy" data-t3f-context="text">{text}</p>
+            <ul class="t3f-feature__list">
+                <f:if condition="{items}">
+                    <f:then><f:for each="{items}" as="item"><li>{item.text}</li></f:for></f:then>
+                    <f:else><li>Stable arguments across every variant</li><li>Mobile-first source and reading order</li><li>Semantic tokens for complete theming</li></f:else>
+                </f:if>
+            </ul>
+            <fr:atom.button label="{linkLabel}" href="{linkHref}" includeStyles="{false}" />
+        </div>
+        <div class="t3f-feature__media"><fr:atom.media src="{imageSrc}" alt="{imageAlt}" aspect="wide" includeStyles="{false}" /></div>
+    </div>
+</section>

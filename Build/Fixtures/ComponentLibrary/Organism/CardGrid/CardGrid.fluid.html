@@ -1,0 +1,23 @@
+<f:argument name="heading" type="string" optional="{true}" default="Browse the library" description="Section heading" />
+<f:argument name="introduction" type="string" optional="{true}" default="A balanced grid for related items with equal visual weight." description="Section introduction" />
+<f:argument name="items" type="array" optional="{true}" description="JSON array of card fields" />
+<f:argument name="layout" type="string" optional="{true}" default="normal" description="normal, narrow, or fullwidth content layout" />
+<f:argument name="includeStyles" type="boolean" optional="{true}" default="{true}" description="Include shared design system styles" />
+
+<f:if condition="{includeStyles}"><fr:atom.designSystem /></f:if>
+
+<section class="t3f-component t3f-card-grid" data-layout="{layout}">
+    <div class="t3f-section-shell">
+        <header class="t3f-section-header">
+            <h2 class="t3f-heading t3f-heading--section" data-t3f-context="heading">{heading}</h2>
+            <p class="t3f-copy" data-t3f-context="introduction">{introduction}</p>
+        </header>
+        <div class="t3f-card-grid__items">
+            <f:if condition="{items}"><f:then><f:for each="{items}" as="item"><fr:molecule.card eyebrow="{item.eyebrow}" title="{item.title}" text="{item.text}" meta="{item.meta}" linkLabel="{item.linkLabel}" linkHref="{item.linkHref}" imageSrc="{item.imageSrc}" imageAlt="{item.imageAlt}" includeStyles="{false}" /></f:for></f:then><f:else>
+                <fr:molecule.card eyebrow="Layout" title="Container-aware composition" text="Cards adapt to the space the grid gives them." meta="Foundation" linkLabel="Inspect layout" linkHref="#layout" includeStyles="{false}" />
+                <fr:molecule.card eyebrow="Content" title="One stable field model" text="The same editorial fields work in lists, grids, and carousels." meta="CMS" linkLabel="Inspect fields" linkHref="#fields" includeStyles="{false}" />
+                <fr:molecule.card eyebrow="Theme" title="Semantic design tokens" text="Surface, text, border, and focus roles remain consistent." meta="Tokens" linkLabel="Inspect tokens" linkHref="#tokens" includeStyles="{false}" />
+            </f:else></f:if>
+        </div>
+    </div>
+</section>

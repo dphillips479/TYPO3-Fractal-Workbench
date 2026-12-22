@@ -1,0 +1,30 @@
+<f:argument name="brand" type="string" optional="{true}" default="Fieldnote" description="Brand label" />
+<f:argument name="brandHref" type="string" optional="{true}" default="/" description="Brand target" />
+<f:argument name="firstLabel" type="string" optional="{true}" default="Product" description="First navigation label" />
+<f:argument name="firstHref" type="string" optional="{true}" default="/product" description="First navigation target" />
+<f:argument name="secondLabel" type="string" optional="{true}" default="Principles" description="Second navigation label" />
+<f:argument name="secondHref" type="string" optional="{true}" default="#principles" description="Second navigation target" />
+<f:argument name="thirdLabel" type="string" optional="{true}" default="Contact" description="Third navigation label" />
+<f:argument name="thirdHref" type="string" optional="{true}" default="/contact" description="Third navigation target" />
+<f:argument name="actionLabel" type="string" optional="{true}" default="Open library" description="Action label" />
+<f:argument name="actionHref" type="string" optional="{true}" default="#components" description="Action target" />
+<f:argument name="currentPage" type="string" optional="{true}" default="home" description="home, product, principles, or contact" />
+<f:argument name="layout" type="string" optional="{true}" default="normal" description="normal, narrow, or fullwidth content layout" />
+<f:argument name="includeStyles" type="boolean" optional="{true}" default="{true}" description="Include shared design system styles" />
+
+<f:if condition="{includeStyles}"><fr:atom.designSystem /></f:if>
+
+<div class="t3f-component t3f-nav-shell" data-layout="{layout}">
+    <nav class="t3f-nav t3f-nav--floating" aria-label="Primary navigation">
+        <a class="t3f-nav__brand" href="{brandHref}" aria-current="{f:if(condition: currentPage == 'home', then: 'page', else: 'false')}">{brand}</a>
+        <details class="t3f-nav__menu">
+            <summary class="t3f-nav__summary" aria-label="Open navigation menu"><fr:atom.icon name="menu" includeStyles="{false}" /></summary>
+            <div class="t3f-nav__links">
+                <a href="{firstHref}" aria-current="{f:if(condition: currentPage == 'product', then: 'page', else: 'false')}">{firstLabel}</a>
+                <a href="{secondHref}" aria-current="{f:if(condition: currentPage == 'principles', then: 'page', else: 'false')}">{secondLabel}</a>
+                <a href="{thirdHref}" aria-current="{f:if(condition: currentPage == 'contact', then: 'page', else: 'false')}">{thirdLabel}</a>
+                <fr:atom.button label="{actionLabel}" href="{actionHref}" includeStyles="{false}" />
+            </div>
+        </details>
+    </nav>
+</div>

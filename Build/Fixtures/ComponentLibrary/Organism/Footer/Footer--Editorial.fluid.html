@@ -1,0 +1,35 @@
+<f:argument name="brand" type="string" optional="{true}" default="Fieldnote" description="Brand label" />
+<f:argument name="brandHref" type="string" optional="{true}" default="/" description="Brand target" />
+<f:argument name="description" type="string" optional="{true}" default="A practical Fluid component system for clear, adaptable publishing." description="Brand description" />
+<f:argument name="columns" type="array" optional="{true}" description="JSON array of link columns" />
+<f:argument name="actionLabel" type="string" optional="{true}" default="Start a conversation" description="Action label" />
+<f:argument name="actionHref" type="string" optional="{true}" default="/contact" description="Action target" />
+<f:argument name="legalText" type="string" optional="{true}" default="Privacy · Accessibility" description="Legal navigation text" />
+<f:argument name="copyright" type="string" optional="{true}" default="© 2026 Fieldnote" description="Copyright text" />
+<f:argument name="layout" type="string" optional="{true}" default="normal" description="normal, narrow, or fullwidth content layout" />
+<f:argument name="includeStyles" type="boolean" optional="{true}" default="{true}" description="Include shared design system styles" />
+
+<f:if condition="{includeStyles}"><fr:atom.designSystem /></f:if>
+
+<footer class="t3f-component t3f-footer t3f-footer--editorial" data-layout="{layout}">
+    <div class="t3f-section-shell">
+        <div class="t3f-footer__brand">
+            <a class="t3f-footer__brand-name" href="{brandHref}">{brand}</a>
+            <p class="t3f-footer__description">{description}</p>
+            <fr:atom.button label="{actionLabel}" href="{actionHref}" includeStyles="{false}" />
+        </div>
+        <div class="t3f-footer__main">
+            <div class="t3f-footer__columns">
+                <f:if condition="{columns}">
+                    <f:then><f:for each="{columns}" as="column"><nav class="t3f-footer__column" aria-label="{column.title}"><strong>{column.title}</strong><f:for each="{column.links}" as="link"><a href="{link.href}">{link.label}</a></f:for></nav></f:for></f:then>
+                    <f:else>
+                        <nav class="t3f-footer__column" aria-label="Explore"><strong>Explore</strong><a href="/product">Product</a><a href="#components">Components</a></nav>
+                        <nav class="t3f-footer__column" aria-label="Resources"><strong>Resources</strong><a href="#docs">Documentation</a><a href="#access">Accessibility</a></nav>
+                        <nav class="t3f-footer__column" aria-label="Connect"><strong>Connect</strong><a href="/contact">Contact</a><a href="#source">Source</a></nav>
+                    </f:else>
+                </f:if>
+            </div>
+        </div>
+        <div class="t3f-footer__bottom"><span>{copyright}</span><span>{legalText}</span></div>
+    </div>
+</footer>

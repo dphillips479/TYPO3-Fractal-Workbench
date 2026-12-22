@@ -1,0 +1,17 @@
+schemaVersion: 1
+libraries:
+  default:
+    alias: demo
+    paths:
+      templates:
+      - Resources/Private/Components
+      partials:
+      - Resources/Private/Partials
+      layouts:
+      - Resources/Private/Layouts
+renderer:
+  adapter: standalone
+preview:
+  mode: static
+export:
+  target: build/fractal

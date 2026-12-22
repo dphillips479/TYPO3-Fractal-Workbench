@@ -1,0 +1,32 @@
+<f:argument name="heading" type="string" optional="{true}" default="A system built to travel" description="Section heading" />
+<f:argument name="introduction" type="string" optional="{true}" default="Use one content model across expressive cards, quiet lists, editorial grids, and touch-friendly horizontal collections." description="Section introduction" />
+<f:argument name="items" type="array" optional="{true}" description="JSON array of card fields" />
+<f:argument name="includeImages" type="boolean" optional="{true}" default="{true}" description="Render card media" />
+<f:argument name="id" type="string" optional="{true}" default="components" description="Unique section identifier for fragment links" />
+<f:argument name="layout" type="string" optional="{true}" default="normal" description="normal, narrow, or fullwidth content layout" />
+<f:argument name="includeStyles" type="boolean" optional="{true}" default="{true}" description="Include shared design system styles" />
+
+<f:if condition="{includeStyles}"><fr:atom.designSystem /></f:if>
+
+<section class="t3f-component t3f-cards t3f-cards--grid" data-layout="{layout}" id="{id}" data-images="{f:if(condition: includeImages, then: 'true', else: 'false')}">
+    <div class="t3f-section-shell">
+        <header class="t3f-section-header">
+            <h2 class="t3f-heading t3f-heading--section" data-t3f-context="heading">{heading}</h2>
+            <p class="t3f-copy" data-t3f-context="introduction">{introduction}</p>
+        </header>
+        <div class="t3f-cards__grid">
+            <f:if condition="{items}">
+                <f:then>
+                    <f:for each="{items}" as="item">
+                        <fr:molecule.card eyebrow="{item.eyebrow}" title="{item.title}" text="{item.text}" meta="{item.meta}" linkLabel="{item.linkLabel}" linkHref="{item.linkHref}" imageSrc="{f:if(condition: includeImages, then: item.imageSrc, else: '')}" imageAlt="{item.imageAlt}" includeStyles="{false}" />
+                    </f:for>
+                </f:then>
+                <f:else>
+                    <fr:molecule.card eyebrow="Tokens" title="Theme without rewrites" text="Semantic custom properties keep color, type, spacing, and geometry consistent across every variation." meta="Design foundation" linkLabel="Review tokens" linkHref="#tokens" includeStyles="{false}" />
+                    <fr:molecule.card eyebrow="Fluid" title="Compose at the atomic level" text="Atoms become molecules, organisms, and complete pages through the same registered Fluid collection." meta="Template system" linkLabel="Review composition" linkHref="#composition" includeStyles="{false}" />
+                    <fr:molecule.card eyebrow="Access" title="Native behavior first" text="Landmarks, details, dialog commands, labels, focus states, and logical source order reduce custom interaction code." meta="WCAG 2.2 AA" linkLabel="Review access" linkHref="#access" includeStyles="{false}" />
+                </f:else>
+            </f:if>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "description": "Deterministic denial-fixture inventory. Inline fixtures are minimal invalid values at the expected path; generated fixtures name the exact inclusive limit+1 construction; semantic fixtures include the validation context required by discovery/composition tasks.",
+  "cases": [
+    {
+      "code": "unsupported_schema_version",
+      "path": "/schemaVersion",
+      "kind": "scenario",
+      "fixture": {"schemaVersion": 2}
+    },
+    {
+      "code": "unknown_field",
+      "path": "/scenarios/0/extra",
+      "kind": "scenario",
+      "fixture": {"extra": true}
+    },
+    {
+      "code": "component_mismatch",
+      "path": "/component",
+      "kind": "scenario-with-source-component",
+      "fixture": {"component": "atom.button"},
+      "context": {"sourceComponent": "molecule.card"}
+    },
+    {
+      "code": "duplicate_scenario_id",
+      "path": "/scenarios/1/id",
+      "kind": "scenario",
+      "fixture": {"scenarioIds": ["same", "same"]}
+    },
+    {
+      "code": "invalid_scenario_id",
+      "path": "/scenarios/0/id",
+      "kind": "scenario",
+      "fixture": {"id": "Not Valid"}
+    },
+    {
+      "code": "invalid_label",
+      "path": "/scenarios/0/label",
+      "kind": "scenario",
+      "fixture": {"label": "   "}
+    },
+    {
+      "code": "unknown_argument",
+      "path": "/scenarios/0/arguments/missing",
+      "kind": "semantic-scenario",
+      "fixture": {"arguments": {"missing": true}},
+      "context": {"declaredArguments": []}
+    },
+    {
+      "code": "invalid_argument_value",
+      "path": "/scenarios/0/arguments/count",
+      "kind": "semantic-scenario",
+      "fixture": {"arguments": {"count": "not-an-integer"}},
+      "context": {"declaredArguments": {"count": "integer"}}
+    },
+    {
+      "code": "unknown_slot",
+      "path": "/scenarios/0/slots/missing",
+      "kind": "semantic-scenario",
+      "fixture": {"slots": {"missing": []}},
+      "context": {"declaredSlots": []}
+    },
+    {
+      "code": "unknown_node_type",
+      "path": "/scenarios/0/slots/content/0/type",
+      "kind": "scenario-file",
+      "fixture": {"file": "invalid-scenario-fluid-node.example.json"}
+    },
+    {
+      "code": "text_not_allowed",
+      "path": "/scenarios/0/slots/content/0",
+      "kind": "semantic-scenario",
+      "fixture": {"node": {"type": "text", "text": "Denied"}},
+      "context": {"policy": {"text": false, "components": [], "categories": []}}
+    },
+    {
+      "code": "component_not_allowed",
+      "path": "/scenarios/0/slots/content/0/component",
+      "kind": "semantic-scenario",
+      "fixture": {"node": {"type": "component", "component": "atom.button", "arguments": {}, "slots": {}}},
+      "context": {"policy": {"text": true, "components": [], "categories": []}}
+    },
+    {
+      "code": "unknown_component",
+      "path": "/scenarios/0/slots/content/0/component",
+      "kind": "semantic-scenario",
+      "fixture": {"component": "atom.missing"},
+      "context": {"discoveredComponents": ["molecule.card"]}
+    },
+    {
+      "code": "cycle_detected",
+      "path": "/scenarios/0/slots/content/0/component",
+      "kind": "scenario",
+      "fixture": {"rootComponent": "molecule.card", "nestedComponent": "molecule.card"}
+    },
+    {
+      "code": "max_depth_exceeded",
+      "path": "/scenarios/0/slots/content/0",
+      "kind": "generated-scenario",
+      "generator": {"componentDepth": 17, "maximum": 16}
+    },
+    {
+      "code": "max_nodes_exceeded",
+      "path": "/scenarios/0/slots/content/2000",
+      "kind": "generated-scenario",
+      "generator": {"scenarioNodes": 2001, "maximum": 2000}
+    },
+    {
+      "code": "max_text_length_exceeded",
+      "path": "/scenarios/0/slots/content/0/text",
+      "kind": "generated-scenario",
+      "generator": {"textUtf8Bytes": 65537, "maximum": 65536}
+    },
+    {
+      "code": "max_scenarios_exceeded",
+      "path": "/scenarios",
+      "kind": "generated-scenario",
+      "generator": {"scenarios": 101, "maximum": 100}
+    },
+    {
+      "code": "file_too_large",
+      "path": "",
+      "kind": "generated-json",
+      "generator": {"fileBytes": 1048577, "maximum": 1048576}
+    },
+    {
+      "code": "invalid_policy",
+      "path": "/slots/content/components/0",
+      "kind": "policy-file",
+      "fixture": {"file": "invalid-slot-policy-wildcard.example.json"}
+    },
+    {
+      "code": "unresolved_policy_reference",
+      "path": "/slots/content/components/0",
+      "kind": "semantic-policy",
+      "fixture": {"components": ["atom.missing"]},
+      "context": {"discoveredComponents": ["molecule.card"]}
+    }
+  ]
+}

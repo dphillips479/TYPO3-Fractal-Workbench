@@ -1,0 +1,80 @@
+<div id="start">
+    <fr:navigation />
+    <main>
+        <section id="studio" tabindex="-1" aria-labelledby="title">
+            <div class="intro">
+                <div>
+                    <h1 id="title">Klangwerk<span>.</span></h1>
+                    <p>Baue deinen eigenen Loop aus fünf Tönen und acht Schritten.</p>
+                </div>
+                <a class="guide" href="#doku">So funktioniert Fractal <span aria-hidden="true">↓</span></a>
+            </div>
+            <noscript>Für das Instrument brauchst du JavaScript. Die Dokumentation ist auch ohne JavaScript lesbar.</noscript>
+            <div class="instrument">
+                <div class="transport">
+                    <button id="play" disabled="disabled">Start</button>
+                    <div class="track">
+                        <span class="mono">Muster</span>
+                        <strong id="track">Morgenrot</strong>
+                    </div>
+                    <div class="tempo">
+                        <label class="meter" for="tempo">Tempo <output id="speed" for="tempo">92 BPM</output></label>
+                        <input id="tempo" type="range" min="60" max="160" value="92" />
+                    </div>
+                </div>
+                <fr:sequencer active="{C4: {1: 1}, E4: {2: 1}, G4: {3: 1, 5: 1}, A4: {4: 1}, D4: {7: 1}}" />
+                <fr:synth />
+                <p id="message" role="status"></p>
+            </div>
+        </section>
+        <section id="vorlagen" aria-labelledby="presets-title">
+            <div class="row heading">
+                <h2 id="presets-title">Klangvorlagen</h2>
+                <a class="inspect" href="review/index.html#preset">Karten in Fractal ↗</a>
+            </div>
+            <div class="cards">
+                <fr:preset />
+                <fr:preset title="Nachtzug" bpm="128" wave="Dreieck" pattern="C4 G4 C4 - E4 D4 A4 G4"
+                    description="Ein kurzer Puls, dann setzt der Zug sich in Bewegung." />
+            </div>
+        </section>
+        <article id="doku" aria-labelledby="docs-title">
+            <h2 id="docs-title">Willkommen bei TYPO3 Fractal</h2>
+            <p>Mit Fractal kannst du Fluid-Komponenten einzeln entwickeln und im Zusammenspiel prüfen.
+                Im <a href="review/index.html#studio">Fractal Styleguide</a> findest du die Bausteine
+                dieses Studios mit Varianten, Gestaltungsregeln und Fluid-Code. Dein Loop pausiert beim Wechsel
+                und bleibt im selben Browser-Tab erhalten.</p>
+            <details open="open">
+                <summary>Dein erster Loop</summary>
+                <p>Drücke Start. Jede Spalte dauert eine Achtelnote. Setze in der sechsten Spalte ein hohes A4
+                    in die Pause von „Morgenrot“. Wähle im nächsten Durchlauf Dreieck für einen helleren Klang.
+                    Mehrere Töne pro Spalte bilden einen Akkord.</p>
+                <p>Eine Vorlage ersetzt Muster, Tempo und Wellenform. Die Lautstärke bleibt erhalten.
+                    Mit „Zurück“ holst du die letzte Bearbeitung zurück. Escape stoppt die Wiedergabe.
+                    Beim Wechsel in einen anderen Tab verstummt der Loop. Beim Neuladen beginnt alles von vorn.</p>
+            </details>
+            <details>
+                <summary>Eine Fluid-Komponente, zwei Karten</summary>
+                <p>Studio setzt Navigation, Sequencer, Synth und zweimal Preset zusammen.
+                    Der erste Aufruf verwendet die Standardwerte aus Preset.fluid.html.
+                    Beim zweiten Aufruf überschreibt Studio die Argumente. Ein Strich im Muster steht für eine Pause.</p>
+                <pre tabindex="0" aria-label="Fluid-Beispiel"><code>&lt;fr:preset /&gt;
+&lt;fr:preset title="Nachtzug" bpm="128"
+    wave="Dreieck" pattern="C4 G4 C4 - E4 D4 A4 G4"
+    description="Ein kurzer Puls, dann setzt der Zug sich in Bewegung." /&gt;</code></pre>
+                <p>Probiere beide <a href="#vorlagen">Klangvorlagen</a> aus. Beobachte das Tonraster,
+                    die Wellenform und den Temporegler. Du kannst alle drei auch ohne Ton vergleichen.</p>
+            </details>
+            <details>
+                <summary>Vom Template zur privaten Vorschau</summary>
+                <p>Der Standalone-Renderer von TYPO3 Fractal findet die fünf Templates im Ordner
+                    <code>Build/Demo/Components</code> und erzeugt das HTML. Das Skript <code>build.php</code>
+                    ergänzt Stil und Bedienlogik für diese Demo. Fractals statische Vorschau bleibt unverändert.</p>
+                <p>Die Töne entstehen über Web Audio direkt im Browser. Die Kurve zeigt die gewählte Grundform.
+                    Es gibt keine Aufnahmen, externen Dienste oder dauerhafte Speicherung. Beim Wechsel zum Styleguide merkt sich der Tab deinen Loop bis zur Rückkehr.
+                    Die Demo braucht weder TYPO3-Login noch Server.</p>
+            </details>
+        </article>
+    </main>
+    <footer>TYPO3 Fractal · Standalone <a href="#start">Nach oben ↑</a></footer>
+</div>

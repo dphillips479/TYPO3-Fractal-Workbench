@@ -1,0 +1,15 @@
+<f:argument name="name" type="string" optional="{true}" default="arrow-right" description="arrow-right, menu, close, check, or external" />
+<f:argument name="size" type="string" optional="{true}" default="20px" description="CSS length used for icon width and height" />
+<f:argument name="includeStyles" type="boolean" optional="{true}" default="{true}" description="Include shared design system styles" />
+
+<f:if condition="{includeStyles}"><fr:atom.designSystem /></f:if>
+
+<svg class="t3f-component t3f-icon" style="--t3f-icon-size: {size};" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <f:switch expression="{name}">
+        <f:case value="menu"><path d="M4 7h16M4 12h16M4 17h16" /></f:case>
+        <f:case value="close"><path d="m6 6 12 12M18 6 6 18" /></f:case>
+        <f:case value="check"><path d="m5 12 4 4L19 6" /></f:case>
+        <f:case value="external"><path d="M14 5h5v5M19 5l-8 8M17 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h5" /></f:case>
+        <f:defaultCase><path d="M5 12h14M14 7l5 5-5 5" /></f:defaultCase>
+    </f:switch>
+</svg>

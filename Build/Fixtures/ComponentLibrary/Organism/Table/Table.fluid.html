@@ -1,0 +1,30 @@
+<f:argument name="heading" type="string" optional="{true}" default="Component capability matrix" description="Section heading" />
+<f:argument name="introduction" type="string" optional="{true}" default="A semantic table keeps relationships between capabilities and component layers explicit." description="Section introduction" />
+<f:argument name="caption" type="string" optional="{true}" default="Availability of core capabilities across the atomic system." description="Visible table caption" />
+<f:argument name="columns" type="array" optional="{true}" description="JSON array of column labels" />
+<f:argument name="rows" type="array" optional="{true}" description="JSON array with heading and cells values" />
+<f:argument name="layout" type="string" optional="{true}" default="normal" description="normal, narrow, or fullwidth content layout" />
+<f:argument name="includeStyles" type="boolean" optional="{true}" default="{true}" description="Include shared design system styles" />
+
+<f:if condition="{includeStyles}"><fr:atom.designSystem /></f:if>
+
+<section class="t3f-component t3f-table" data-layout="{layout}">
+    <div class="t3f-section-shell">
+        <header class="t3f-section-header">
+            <h2 class="t3f-heading t3f-heading--section" data-t3f-context="heading">{heading}</h2>
+            <p class="t3f-copy" data-t3f-context="introduction">{introduction}</p>
+        </header>
+        <div class="t3f-table__scroll" tabindex="0" role="region" aria-label="{heading}">
+            <table>
+                <caption class="t3f-table__caption" data-t3f-context="caption">{caption}</caption>
+                <thead><tr><th scope="col">Capability</th><f:if condition="{columns}"><f:then><f:for each="{columns}" as="column"><th scope="col">{column.label}</th></f:for></f:then><f:else><th scope="col">Atoms</th><th scope="col">Organisms</th><th scope="col">Pages</th></f:else></f:if></tr></thead>
+                <tbody>
+                    <f:if condition="{rows}">
+                        <f:then><f:for each="{rows}" as="row"><tr><th scope="row">{row.heading}</th><f:for each="{row.cells}" as="cell"><td>{cell.value}</td></f:for></tr></f:for></f:then>
+                        <f:else><tr><th scope="row">Semantic tokens</th><td>Consumed</td><td>Consumed</td><td>Loaded once</td></tr><tr><th scope="row">Container queries</th><td>Intrinsic size</td><td>Layout changes</td><td>Composition</td></tr><tr><th scope="row">Fluid arguments</th><td>Primitive props</td><td>Content model</td><td>Page copy</td></tr></f:else>
+                    </f:if>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

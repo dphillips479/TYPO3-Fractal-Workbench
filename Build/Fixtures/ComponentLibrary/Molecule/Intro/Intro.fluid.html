@@ -1,0 +1,15 @@
+<f:argument name="eyebrow" type="string" optional="{true}" default="Introduction" description="Short contextual label" />
+<f:argument name="heading" type="string" optional="{true}" default="A clear opening for the content that follows." description="Intro heading" />
+<f:argument name="lead" type="string" optional="{true}" default="Use the intro to establish scope and reading direction without turning every page opening into a full hero." description="Leading copy" />
+<f:argument name="layout" type="string" optional="{true}" default="normal" description="normal, narrow, or fullwidth content layout" />
+<f:argument name="includeStyles" type="boolean" optional="{true}" default="{true}" description="Include shared design system styles" />
+
+<f:if condition="{includeStyles}"><fr:atom.designSystem /></f:if>
+
+<header class="t3f-component t3f-intro" data-layout="{layout}">
+    <div class="t3f-section-shell t3f-intro__layout">
+        <p class="t3f-eyebrow" data-t3f-context="eyebrow">{eyebrow}</p>
+        <h1 class="t3f-heading" data-t3f-context="heading">{heading}</h1>
+        <p class="t3f-intro__lead" data-t3f-context="lead">{lead}</p>
+    </div>
+</header>

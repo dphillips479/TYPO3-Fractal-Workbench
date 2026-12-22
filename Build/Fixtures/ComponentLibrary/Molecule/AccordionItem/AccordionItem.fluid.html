@@ -1,0 +1,21 @@
+<f:argument name="title" type="string" optional="{true}" default="Can variants share one content model?" description="Disclosure summary" />
+<f:argument name="body" type="string" optional="{true}" default="Yes. Every variant in a component family declares the same arguments, types, defaults, and descriptions." description="Disclosure content" />
+<f:argument name="open" type="boolean" optional="{true}" default="{false}" description="Open the disclosure initially" />
+<f:argument name="includeStyles" type="boolean" optional="{true}" default="{true}" description="Include shared design system styles" />
+
+<f:if condition="{includeStyles}"><fr:atom.designSystem /></f:if>
+
+<f:if condition="{open}">
+    <f:then>
+        <details class="t3f-component t3f-accordion__item" open>
+            <summary class="t3f-accordion__summary" data-t3f-context="title">{title}</summary>
+            <div class="t3f-accordion__panel"><p data-t3f-context="body">{body}</p></div>
+        </details>
+    </f:then>
+    <f:else>
+        <details class="t3f-component t3f-accordion__item">
+            <summary class="t3f-accordion__summary" data-t3f-context="title">{title}</summary>
+            <div class="t3f-accordion__panel"><p data-t3f-context="body">{body}</p></div>
+        </details>
+    </f:else>
+</f:if>

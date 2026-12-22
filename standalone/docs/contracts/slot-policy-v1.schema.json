@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://typo3-fractal.local/contracts/slot-policy-v1.schema.json",
+  "title": "TYPO3 Fractal slot policy v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "slots"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "slots": {
+      "type": "object",
+      "propertyNames": {"pattern": "^[A-Za-z_][A-Za-z0-9_-]*$"},
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["text", "components", "categories"],
+        "properties": {
+          "text": {"type": "boolean"},
+          "components": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[a-z][A-Za-z0-9]*(?:\\.[a-z][A-Za-z0-9]*)*(?:--[a-z][A-Za-z0-9]*)?$"}},
+          "categories": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[a-z][A-Za-z0-9]*$"}}
+        }
+      }
+    }
+  }
+}
+

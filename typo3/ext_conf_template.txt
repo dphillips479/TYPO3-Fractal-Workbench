@@ -1,0 +1,41 @@
+# cat=library; type=string; label=Component root:Installation-wide fallback component root. Site settings override this value.
+library.componentRoot = EXT:typo3_fractal/Resources/Private/Components
+
+# cat=preview; type=string; label=Renderer:Built-in preview renderer ID. Use typo3.native for TYPO3 fidelity.
+preview.renderer = typo3.native
+
+# cat=preview; type=options[static=static,interactive=interactive]; label=Preview mode:Static is the safe default. Interactive mode also requires explicit allowlists.
+preview.mode = static
+
+# cat=preview; type=string; label=Preview profile:Optional stable preview profile ID.
+preview.profile =
+
+# cat=preview; type=boolean; label=Enable interactive preview:Explicit development-only gate; disabled by default.
+preview.interactiveEnabled = 0
+
+# cat=preview; type=string; label=Allowed interactive asset providers:Comma-separated stable provider IDs; include typo3.asset-collector for native component assets.
+preview.allowedAssetProviders =
+
+# cat=preview; type=string; label=Allowed interactive origins:Comma-separated exact HTTPS origins; HTTP is loopback-only.
+preview.allowedOrigins =
+
+# cat=preview; type=string; label=Interactive asset origin:Separate cookie-free HTTPS hostname serving public assets; also add it to allowed origins. Required for interactive media.
+preview.assetOrigin =
+
+# cat=preview; type=string; label=Allowed interactive profiles:Comma-separated preview profile IDs.
+preview.allowedProfiles =
+
+# cat=advanced/adapters; type=string; label=Adapter profile:Named adapter profile for the common integration path.
+adapters.profile = typo3-core
+
+# cat=advanced/presets; type=string; label=Enabled presets:Comma-separated installed preset IDs. Presets are opt-in and validated before rendering.
+presets.enabled =
+
+# cat=advanced/presets; type=string; label=Preset options:JSON object mapping selected preset IDs to their strict option objects.
+presets.options = {}
+
+# cat=preview; type=string; label=Vite public base path:Root-relative build base such as /assets/. Blank retains project configuration or default /.
+assets.viteBase =
+
+# cat=advanced/preview; type=string; label=Portable preview data:JSON object with explicit public file fixtures, resource URLs, dates and translations. Site typo3Fractal.viewHelpers overrides it. No paths or code are selected by HTTP input.
+viewHelpers = {}

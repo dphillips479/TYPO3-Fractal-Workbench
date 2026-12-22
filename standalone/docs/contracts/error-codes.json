@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "httpErrors": ["invalid_json", "invalid_request", "method_not_allowed", "not_found", "unknown_component", "payload_too_large", "unsupported_media_type", "scenario_validation_failed", "scenario_not_found", "scenario_write_disabled", "scenario_forbidden", "scenario_conflict", "scenario_write_failed"],
+  "violations": ["unsupported_schema_version", "unknown_field", "component_mismatch", "duplicate_scenario_id", "invalid_scenario_id", "invalid_label", "unknown_argument", "invalid_argument_value", "unknown_slot", "unknown_node_type", "text_not_allowed", "component_not_allowed", "unknown_component", "cycle_detected", "max_depth_exceeded", "max_nodes_exceeded", "max_text_length_exceeded", "max_scenarios_exceeded", "file_too_large", "invalid_policy", "unresolved_policy_reference"]
+}
+

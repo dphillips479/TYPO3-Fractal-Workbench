@@ -1,0 +1,118 @@
+tt_content.typo3_fractal_demo_text = COA
+tt_content.typo3_fractal_demo_text {
+    10 = TEXT
+    10 {
+        field = header
+        htmlSpecialChars = 1
+        required = 1
+        wrap = <h2>|</h2>
+    }
+    20 = TEXT
+    20 {
+        field = bodytext
+        required = 1
+        wrap = <div class="fixture-rich-text">|</div>
+    }
+    wrap = <section class="fixture-section">|</section>
+}
+
+page = PAGE
+page {
+    typeNum = 0
+    config {
+        admPanel = 0
+        no_cache = 1
+    }
+
+    includeCSS.fixtureDemo = EXT:typo3_fractal/Resources/Public/Css/demo-site.css
+
+    meta.description {
+        data = page:description
+        htmlSpecialChars = 1
+    }
+
+    10 = CASE
+    10 {
+        key.data = page:layout
+
+        default = COA
+        default {
+            10 = TEXT
+            10.value (
+                <header class="fixture-header">
+                    <a class="fixture-brand" href="/">TYPO3 Fractal Demo</a>
+                    <nav class="fixture-navigation" aria-label="Demo pages">
+                        <a href="/test-matrix">Test matrix</a>
+                        <a href="/content-examples">Content examples</a>
+                        <a href="/about-fixture">About</a>
+                        <a class="fixture-navigation__preview" href="/fractal-preview">Open component explorer</a>
+                    </nav>
+                </header>
+            )
+
+            20 = COA
+            20 {
+                10 = TEXT
+                10 {
+                    data = page:title
+                    htmlSpecialChars = 1
+                    wrap = <h1>|</h1>
+                }
+
+                20 = TEXT
+                20 {
+                    data = page:subtitle
+                    htmlSpecialChars = 1
+                    required = 1
+                    wrap = <p class="fixture-page-intro">|</p>
+                }
+
+                30 = CONTENT
+                30 {
+                    table = tt_content
+                    select {
+                        pidInList = this
+                        where = colPos=0
+                        orderBy = sorting
+                    }
+                    renderObj = CASE
+                    renderObj {
+                        key.field = CType
+                        text < tt_content.typo3_fractal_demo_text
+                    }
+                }
+
+                wrap = <main class="fixture-main">|</main>
+            }
+
+            90 = TEXT
+            90.value = <footer class="fixture-footer"><p>Local TYPO3 Fractal development fixture</p><a href="/fractal-preview">Component explorer</a></footer>
+
+            wrap = <div class="fixture-page">|</div>
+        }
+
+        1 = CONTENT
+        1 {
+            table = tt_content
+            select {
+                pidInList = this
+                where = colPos=0
+                orderBy = sorting
+            }
+            renderObj = CASE
+            renderObj {
+                key.field = CType
+                typo3_fractal_preview = COA
+                typo3_fractal_preview {
+                    10 = TEXT
+                    10 {
+                        field = header
+                        htmlSpecialChars = 1
+                        wrap = <div class="fixture-preview-record" data-rendered-from="tt_content" data-placement="content-record">|</div>
+                    }
+                    20 < tt_content.typo3_fractal_preview
+                }
+            }
+        }
+    }
+}

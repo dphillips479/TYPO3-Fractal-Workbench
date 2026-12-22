@@ -1,0 +1,30 @@
+<f:argument name="id" type="string" optional="{true}" default="t3f-newsletter" description="Unique identifier for the email field and status region" />
+<f:argument name="heading" type="string" optional="{true}" default="Keep up with the component library" description="Section heading" />
+<f:argument name="introduction" type="string" optional="{true}" default="Receive occasional notes about new patterns, migration guidance, and accessibility improvements." description="Section introduction" />
+<f:argument name="action" type="string" optional="{true}" default="#t3f-newsletter-status" description="Form submission target" />
+<f:argument name="buttonLabel" type="string" optional="{true}" default="Subscribe" description="Submit button label" />
+<f:argument name="privacyText" type="string" optional="{true}" default="You can unsubscribe at any time." description="Privacy helper text" />
+<f:argument name="layout" type="string" optional="{true}" default="normal" description="normal, narrow, or fullwidth content layout" />
+<f:argument name="includeStyles" type="boolean" optional="{true}" default="{true}" description="Include shared design system styles" />
+
+<f:if condition="{includeStyles}"><fr:atom.designSystem /></f:if>
+
+<section class="t3f-component t3f-newsletter t3f-newsletter--inline" data-layout="{layout}">
+    <div class="t3f-section-shell">
+        <div class="t3f-newsletter__inner">
+            <header class="t3f-section-header">
+                <h2 class="t3f-heading t3f-heading--section" data-t3f-context="heading">{heading}</h2>
+                <p class="t3f-copy" data-t3f-context="introduction">{introduction}</p>
+            </header>
+            <form class="t3f-newsletter__form" action="{action}" method="post">
+                <label for="{id}-email">Email address</label>
+                <div class="t3f-newsletter__controls">
+                    <input id="{id}-email" name="email" type="email" autocomplete="email" required placeholder="you@example.org" />
+                    <button class="t3f-button" type="submit" data-t3f-context="buttonLabel">{buttonLabel}</button>
+                </div>
+                <small data-t3f-context="privacyText">{privacyText}</small>
+                <p class="t3f-newsletter__status" id="{id}-status" role="status" aria-live="polite"></p>
+            </form>
+        </div>
+    </div>
+</section>

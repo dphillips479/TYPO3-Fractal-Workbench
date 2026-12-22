@@ -1,0 +1,21 @@
+<f:argument name="eyebrow" type="string" optional="{true}" default="Design principle" description="Short contextual label" />
+<f:argument name="title" type="string" optional="{true}" default="Let content shape the composition." description="Teaser heading" />
+<f:argument name="text" type="string" optional="{true}" default="The same fields can move from a quiet text link to an immersive image treatment without changing the editor experience." description="Supporting copy" />
+<f:argument name="linkLabel" type="string" optional="{true}" default="Read the principle" description="Link label" />
+<f:argument name="linkHref" type="string" optional="{true}" default="#principle" description="Link target" />
+<f:argument name="imageSrc" type="string" optional="{true}" default="" description="Optional image URL" />
+<f:argument name="imageAlt" type="string" optional="{true}" default="Abstract landscape illustrating flexible composition" description="Alternative text for the image" />
+<f:argument name="layout" type="string" optional="{true}" default="normal" description="normal, narrow, or fullwidth content layout" />
+<f:argument name="includeStyles" type="boolean" optional="{true}" default="{true}" description="Include shared design system styles" />
+
+<f:if condition="{includeStyles}"><fr:atom.designSystem /></f:if>
+
+<article class="t3f-component t3f-teaser t3f-teaser--horizontal" data-layout="{layout}">
+    <fr:atom.media src="{imageSrc}" alt="{imageAlt}" aspect="square" includeStyles="{false}" />
+    <div class="t3f-teaser__content">
+        <p class="t3f-eyebrow" data-t3f-context="eyebrow">{eyebrow}</p>
+        <h2 class="t3f-teaser__title" data-t3f-context="title">{title}</h2>
+        <p class="t3f-copy" data-t3f-context="text">{text}</p>
+        <a class="t3f-teaser__link" href="{linkHref}" data-t3f-context="linkLabel linkHref">{linkLabel}<fr:atom.icon includeStyles="{false}" /></a>
+    </div>
+</article>

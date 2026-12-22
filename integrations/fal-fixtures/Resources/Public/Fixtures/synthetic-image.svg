@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-labelledby="title description">
+  <title id="title">TYPO3 Fractal synthetic image</title>
+  <desc id="description">A deterministic local blue and orange geometric fixture.</desc>
+  <rect width="640" height="360" fill="#101827"/>
+  <path d="M0 280 180 92l116 120L410 70l230 238v52H0Z" fill="#22a4e6"/>
+  <circle cx="506" cy="92" r="44" fill="#f59e0b"/>
+</svg>

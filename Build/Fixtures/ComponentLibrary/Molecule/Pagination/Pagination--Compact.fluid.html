@@ -1,0 +1,20 @@
+<f:argument name="label" type="string" optional="{true}" default="Results pages" description="Accessible pagination label" />
+<f:argument name="currentPage" type="integer" optional="{true}" default="{3}" description="Current page from one to five" />
+<f:argument name="previousHref" type="string" optional="{true}" default="#page-2" description="Previous page target" />
+<f:argument name="nextHref" type="string" optional="{true}" default="#page-4" description="Next page target" />
+<f:argument name="layout" type="string" optional="{true}" default="normal" description="normal, narrow, or fullwidth content layout" />
+<f:argument name="includeStyles" type="boolean" optional="{true}" default="{true}" description="Include shared design system styles" />
+
+<f:if condition="{includeStyles}"><fr:atom.designSystem /></f:if>
+
+<nav class="t3f-component t3f-pagination t3f-pagination--compact" data-layout="{layout}" aria-label="{label}">
+    <f:if condition="{currentPage} > 1">
+        <f:then><a href="{previousHref}" rel="prev">Previous</a></f:then>
+        <f:else><span aria-disabled="true">Previous</span></f:else>
+    </f:if>
+    <span aria-current="page" data-t3f-context="currentPage">Page {currentPage} of 5</span>
+    <f:if condition="{currentPage} < 5">
+        <f:then><a href="{nextHref}" rel="next">Next</a></f:then>
+        <f:else><span aria-disabled="true">Next</span></f:else>
+    </f:if>
+</nav>
